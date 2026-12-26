@@ -454,14 +454,14 @@ def make_fig3() -> None:
 
     cats = [
         "RAW\n(12 pairs)", "LD base\nRAW", "ST addr\nRAW", "ST data\nRAW",
-        "BR cond\nRAW", "Indep ALU\n(9 ops)", "BR\nnon-RAW", "LD base\nindep"
+        "BR cond\nRAW", "Indep\n(all_ok+PC)", "BR\nnon-RAW", "LD base\nindep"
     ]
     h2_vals = extract_e6("S0.SA.H2")
     h7_vals = extract_e6("S0.SA.H7")
     x = np.arange(len(cats))
     w = 0.36
     b1 = ax.bar(x - w / 2, h2_vals, width=w, color=C_TEAL, label="S0.SA.H2 (RAW specialist)")
-    b2 = ax.bar(x + w / 2, h7_vals, width=w, color=C_PURPLE, label="S0.SA.H7 (indep ALU)")
+    b2 = ax.bar(x + w / 2, h7_vals, width=w, color=C_PURPLE, label="S0.SA.H7 (next_pc; all_ok drop)")
     for bars in (b1, b2):
         for bar in bars:
             hv = bar.get_height()
