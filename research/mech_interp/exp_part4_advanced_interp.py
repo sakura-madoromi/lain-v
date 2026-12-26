@@ -456,8 +456,8 @@ def _extract_final_probs_and_masks(
     p_alu, p_mw, p_com, p_we, p_mop, p_pc, p_halt = [], [], [], [], [], [], []
     m_alu, m_mw = [], []
     with torch.no_grad():
-        for s in range(0, n, eval_batch_size):
-            e = min(s + eval_batch_size, n)
+        for s in range(0, n, batch_size):
+            e = min(s + batch_size, n)
             bt = numpy_w4_batch_to_torch(slice_batch(batch_np, slice(s, e)), device)
             out = model(bt["pc_base"], bt["insts"], bt["rs1_vals"], bt["rs2_vals"])
             p_alu.append(torch.sigmoid(out.alu_out_logits.float()).cpu())
@@ -489,8 +489,8 @@ def _collect_states_after_s1(
     n = batch_np["pc_base"].shape[0]
     chunks: list[torch.Tensor] = []
     with torch.no_grad():
-        for s in range(0, n, eval_batch_size):
-            e = min(s + eval_batch_size, n)
+        for s in range(0, n, batch_size):
+            e = min(s + batch_size, n)
             bt = numpy_w4_batch_to_torch(slice_batch(batch_np, slice(s, e)), device)
             w, w0_reinj, pre_ca_kv = _prepare_w0(model, bt["pc_base"], bt["insts"], bt["rs1_vals"], bt["rs2_vals"])
             loop_embs = model.loop_step_emb(model._loop_ids[:loop_idx_1based])
@@ -527,8 +527,8 @@ def _eval_convergence_curves(
 
     shifts = model._bit_shifts
     with torch.no_grad():
-        for s in range(0, n, eval_batch_size):
-            e = min(s + eval_batch_size, n)
+        for s in range(0, n, batch_size):
+            e = min(s + batch_size, n)
             bt = numpy_w4_batch_to_torch(slice_batch(batch_np, slice(s, e)), device)
             w, w0_reinj, pre_ca_kv = _prepare_w0(model, bt["pc_base"], bt["insts"], bt["rs1_vals"], bt["rs2_vals"])
             loop_embs = model.loop_step_emb(model._loop_ids[:loops])
@@ -674,8 +674,8 @@ def _compute_exact_dla(
     shifts = model._bit_shifts
 
     with torch.no_grad():
-        for s in range(0, n, eval_batch_size):
-            e = min(s + eval_batch_size, n)
+        for s in range(0, n, batch_size):
+            e = min(s + batch_size, n)
             bsz = e - s
             bt = numpy_w4_batch_to_torch(slice_batch(batch_np, slice(s, e)), device)
             w, w0_reinj, pre_ca_kv = _prepare_w0(model, bt["pc_base"], bt["insts"], bt["rs1_vals"], bt["rs2_vals"])
@@ -2203,6 +2203,11 @@ def _train_das_subspace(
     if random_ctrl_only:
         return zero_proj.cpu().numpy(), {"rand_bit_iia_mean": float(np.mean(rand_bit_means))}
 
+    # Note: near-identity initialization (R = exp(A - A^T) ≈ I) starts both U0 and U1
+    # at the same canonical basis span(e_0..e_{d_sub-1}), so t=4,6 Grassmann cos_theta
+    # reflects initialization overlap rather than learned subspace collinearity (and at
+    # t=8 U0 remains near the no-intervention baseline). The valid causal finding is
+    # the t=8 U1 vs U0 bitIIA asymmetry, not early cos_theta overlap.
     a_param = nn.Parameter(torch.zeros((d_model, d_model), device=device))
     with torch.no_grad():
         a_param.copy_(0.01 * torch.randn((d_model, d_model), generator=g).to(device))
