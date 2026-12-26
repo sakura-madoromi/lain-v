@@ -1,0 +1,41 @@
+[workspace]
+
+[package]
+name = "navi-sdk"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Ergonomic no_std cooperative async SDK for NAVI OS apps on Lain-V RV32IM"
+
+[features]
+default = ["panic-handler"]
+panic-handler = []
+
+[dependencies]
+navi-abi = { path = "../navi-abi" }
+navi-macros = { path = "../navi-macros" }
+
+[lib]
+path = "src/lib.rs"
+
+[[example]]
+name = "hello_async"
+path = "examples/hello_async.rs"
+test = false
+
+[[example]]
+name = "hello_sync"
+path = "examples/hello_sync.rs"
+test = false
+
+[[example]]
+name = "api_smoke"
+path = "examples/api_smoke.rs"
+test = false
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = false

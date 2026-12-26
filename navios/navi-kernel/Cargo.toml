@@ -1,0 +1,28 @@
+[workspace]
+
+[package]
+name = "navi-kernel"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Bare-metal RV32IM no_std kernel for NAVI OS on Lain-V"
+
+[dependencies]
+navi-fs = { path = "../navi-fs", default-features = false }
+navi-abi = { path = "../navi-abi" }
+
+[[bin]]
+name = "navi_kernel"
+path = "src/main.rs"
+test = false
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = false
+
+[profile.dev]
+opt-level = "s"
+panic = "abort"

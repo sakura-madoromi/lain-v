@@ -1,0 +1,169 @@
+
+========================================================================
+Neural Run D: OI p7075_julian.elf (cuda-w8a16 + MDU)
+========================================================================
+[Lain-V Rust+CUDA W8A16] elf=examples/oi/build/rv32im/p7075_julian.elf gpu='NVIDIA GeForce RTX 2060 SUPER' grid=136 init=179.9ms backend_id=2 | windows=2035 (cpu=1980 mdu_ops=55) cycles=5834 ipc=2.87 | wall_s=3.989 (1.960 ms/win, 510 win/s, ips=1463) | halted=true final_pc=0x0000000c a0=1970154844 shadow_mismatches=0 idle_pauses=0 idle_ms=0 mdu=W8A16(ops=55, avg_cyc=11.80/18)
+--- UART OUTPUT ---
+P7075_julian: 1/1/4713BC 31/12/1BC 1/1/1 4/10/1582 15/10/1582 29/2/1600 1/3/1700 1/3/1900 29/2/2000 23/12/2026
+
+========================================================================
+Neural FP16 Smoke: Boot + uname + neural + shutdown
+========================================================================
+[Lain-V Disk] path=/tmp/navios_neural_accept_dqbh3e21/fp16_boot.img sectors=4096 size_kib=2048 mode=rw
+[Lain-V RAM] size_kib=2048 bytes=2097152
+NAVI OS 0.1.0 (riscv32im, 2048 KiB RAM, backend=CUDA-FP16)
+kernel image end: 0x00020f10 (app slots: 8 x 192 KiB @ 0x00080000)
+fs: mounted NAVIFS01 (4096 sectors, rw)
+net: down mac=02:4c:41:49:4e:01 ip=10.0.2.15
+navi:/$ uname
+NAVI OS 0.1.0 Lain-V riscv32im RAM=2048KiB FS=NAVIFS01 backend=CUDA-FP16
+navi:/$ neural
+backend=CUDA-FP16 (id=1) mdu_ops=535 cycles=62032 windows=18896 ram_bytes=2097152 idle_pauses=0 idle_ms=0
+navi:/$ shutdown
+NAVI OS shutting down (code=0)
+[Lain-V Rust+CUDA Fp16] elf=navios/build/navi_kernel.elf gpu='NVIDIA GeForce RTX 2060 SUPER' grid=102 init=133.3ms backend_id=1 | windows=21335 (cpu=20769 mdu_ops=566) cycles=67816 ipc=3.18 | wall_s=44.763 (2.098 ms/win, 477 win/s, ips=1515) | halted=true final_pc=0x0000f2f8 a0=0 shadow_mismatches=0 idle_pauses=0 idle_ms=0 shutdown_code=0 mdu=Fp16(ops=566, avg_cyc=17.35/18)
+
+========================================================================
+Neural Run A: Boot + Diag + FS Write + hello + calc 6*7 (cuda-w8a16)
+========================================================================
+[Lain-V Disk] path=/tmp/navios_neural_accept_dqbh3e21/neural_persist.img sectors=4096 size_kib=2048 mode=rw
+[Lain-V RAM] size_kib=2048 bytes=2097152
+NAVI OS 0.1.0 (riscv32im, 2048 KiB RAM, backend=CUDA-W8A16)
+kernel image end: 0x00020f10 (app slots: 8 x 192 KiB @ 0x00080000)
+fs: mounted NAVIFS01 (4096 sectors, rw)
+net: down mac=02:4c:41:49:4e:01 ip=10.0.2.15
+navi:/$ uname
+NAVI OS 0.1.0 Lain-V riscv32im RAM=2048KiB FS=NAVIFS01 backend=CUDA-W8A16
+navi:/$ neural
+backend=CUDA-W8A16 (id=2) mdu_ops=535 cycles=62042 windows=18900 ram_bytes=2097152 idle_pauses=0 idle_ms=0
+navi:/$ ipc
+ipc=3.17 cycles=68365 windows=21508 uptime_ms=42888 wall_ms=42892 inst_per_s=1593
+navi:/$ margin
+min_margin: N/A (CUDA-W8A16 backend, raw=0x7fffffff)
+navi:/$ shadow
+shadow: backend=CUDA-W8A16 mismatches=0 status=PASS
+navi:/$ free
+RAM: total=2097152 B (2048 KiB), kernel_reserved=524288 B (image=134928 B), app_slots_used=0 B, free=1572864 B (1536 KiB)
+Slots: 0/8 active (192 KiB each)
+FS (NAVIFS01): blocks=311/4061 (3750 free), inodes=11/256 (245 free), bytes=159232/2079232
+navi:/$ echo neural-persist-ok > /persist.txt
+navi:/$ cat /persist.txt
+neural-persist-ok
+navi:/$ run /bin/hello.elf
+Hello, Wired!
+pid=1 ppid=0 bg=0 cwd=/
+args=<none>
+backend=cuda-w8a16 (2) ram=720896/2097152 B procs=1
+uptime=468351ms cycles=782762
+slept=906ms
+navi:/$ run /bin/calc.elf 6*7
+42
+navi:/$ shutdown
+NAVI OS shutting down (code=0)
+[Lain-V Rust+CUDA W8A16] elf=navios/build/navi_kernel.elf gpu='NVIDIA GeForce RTX 2060 SUPER' grid=136 init=142.5ms backend_id=2 | windows=383465 (cpu=382158 mdu_ops=1307) cycles=1212937 ipc=3.16 | wall_s=728.490 (1.900 ms/win, 526 win/s, ips=1665) | halted=true final_pc=0x0000f2f8 a0=0 shadow_mismatches=0 idle_pauses=0 idle_ms=0 shutdown_code=0 mdu=W8A16(ops=1307, avg_cyc=11.68/18)
+
+========================================================================
+Neural Run B: Reboot Persistence Check (cuda-w8a16)
+========================================================================
+[Lain-V Disk] path=/tmp/navios_neural_accept_dqbh3e21/neural_persist.img sectors=4096 size_kib=2048 mode=rw
+[Lain-V RAM] size_kib=2048 bytes=2097152
+NAVI OS 0.1.0 (riscv32im, 2048 KiB RAM, backend=CUDA-W8A16)
+kernel image end: 0x00020f10 (app slots: 8 x 192 KiB @ 0x00080000)
+fs: mounted NAVIFS01 (4096 sectors, rw)
+net: down mac=02:4c:41:49:4e:01 ip=10.0.2.15
+navi:/$ cat /persist.txt
+neural-persist-ok
+navi:/$ shutdown
+NAVI OS shutting down (code=0)
+[Lain-V Rust+CUDA W8A16] elf=navios/build/navi_kernel.elf gpu='NVIDIA GeForce RTX 2060 SUPER' grid=136 init=127.1ms backend_id=2 | windows=29997 (cpu=29425 mdu_ops=572) cycles=98688 ipc=3.29 | wall_s=58.773 (1.959 ms/win, 510 win/s, ips=1679) | halted=true final_pc=0x0000f2f8 a0=0 shadow_mismatches=0 idle_pauses=0 idle_ms=0 shutdown_code=0 mdu=W8A16(ops=572, avg_cyc=16.80/18)
+
+========================================================================
+Neural Run C: Background httpd.elf & + Live curl + Live Edit + Kill (cuda-w8a16)
+========================================================================
+[Lain-V Disk] path=/tmp/navios_neural_accept_dqbh3e21/neural_http.img sectors=4096 size_kib=2048 mode=rw
+[Lain-V RAM] size_kib=2048 bytes=2097152
+[Lain-V Net] listening http=127.0.0.1:18088 udp=disabled tcp_timeout_s=240
+NAVI OS 0.1.0 (riscv32im, 2048 KiB RAM, backend=CUDA-W8A16)
+kernel image end: 0x00020f10 (app slots: 8 x 192 KiB @ 0x00080000)
+fs: mounted NAVIFS01 (4096 sectors, rw)
+net: up mac=02:4c:41:49:4e:01 ip=10.0.2.15
+navi:/$ run /bin/httpd.elf &
+[bg] pid=1
+navi:/$ [httpd] listening on port 80 (pid=1)
+ps
+PID  PPID  STATE    MODE  POLLS    MEM_B  WAIT    NAME
+0    0     Running  kern  0       134928  0x0000  navi-shell
+1    0     Waiting  bg    1        36484  0x0002  httpd.elf
+navi:/$ [httpd] GET /www/index.html -> 200 (504 B)
+[net-http] completed 603 bytes in 62552.96 ms
+echo "<h2>Neural Live Reload OK</h2>" > /www/index.html
+navi:/$ [httpd] GET /www/index.html -> 200 (31 B)
+[net-http] completed 129 bytes in 57996.68 ms
+kill 1
+killed pid=1
+navi:/$ ps
+PID  PPID  STATE    MODE  POLLS    MEM_B  WAIT    NAME
+0    0     Running  kern  0       134928  0x0000  navi-shell
+navi:/$ netstat
+link=UP mac=02:4c:41:49:4e:01 ip=10.0.2.15 gw=10.0.2.2
+rx_pkts=12 rx_bytes=806 tx_pkts=12 tx_bytes=1380 drops=0 listeners=0 conns=1
+arp=0 icmp=0 udp=0 tcp_syn=2
+navi:/$ free
+RAM: total=2097152 B (2048 KiB), kernel_reserved=524288 B (image=134928 B), app_slots_used=0 B, free=1572864 B (1536 KiB)
+Slots: 0/8 active (192 KiB each)
+FS (NAVIFS01): blocks=311/4061 (3750 free), inodes=11/256 (245 free), bytes=159232/2079232
+navi:/$ shutdown
+NAVI OS shutting down (code=0)
+[Lain-V Rust+CUDA W8A16] elf=navios/build/navi_kernel.elf gpu='NVIDIA GeForce RTX 2060 SUPER' grid=136 init=137.9ms backend_id=2 | windows=447252 (cpu=445908 mdu_ops=1344) cycles=1404425 ipc=3.14 | wall_s=849.229 (1.899 ms/win, 527 win/s, ips=1654) | halted=true final_pc=0x0000f2f8 a0=0 shadow_mismatches=0 idle_pauses=0 idle_ms=0 shutdown_code=0 mdu=W8A16(ops=1344, avg_cyc=11.08/18)
+[Lain-V Net] backend=user-bridge rx_pkts=12 tx_pkts=12
+UserNetBridge stats: rx_frames=12 tx_frames=12 arp=0 icmp=0 udp=0 tcp=2 checksum_errors=0
+
+--- GET / (62572.22 ms, rc=0) ---
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+Content-Length: 504
+Connection: close
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>NAVI OS</title>
+<style>
+body{font-family:sans-serif;max-width:600px;margin:2rem auto;padding:0 1rem;background:#101418;color:#e6edf3}
+h2{margin:0 0 .5rem;color:#7cc4ff}
+p{line-height:1.5;margin:.5rem 0}
+a{color:#7cc4ff}
+</style>
+</head>
+<body>
+<h2>Present day. Present times</h2>
+<p>欢迎访问 Lain-V 微型 HTTP 服务器测试页</p>
+<p><a href="/status">/status</a> | <a href="/about.html">/about.html</a></p>
+</body>
+</html>
+
+--- GET / after live edit (58016.35 ms, rc=0) ---
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+Content-Length: 31
+Connection: close
+
+<h2>Neural Live Reload OK</h2>
+
+========================================================================
+Bonus Neural Smoke: Boot + uname + neural + shutdown (cuda-w8a16-v2)
+========================================================================
+[Lain-V Disk] path=/tmp/navios_v2_smoke.img sectors=4096 size_kib=2048 mode=rw
+[Lain-V RAM] size_kib=2048 bytes=2097152
+NAVI OS 0.1.0 (riscv32im, 2048 KiB RAM, backend=CUDA-W8A16)
+kernel image end: 0x00020f10 (app slots: 8 x 192 KiB @ 0x00080000)
+fs: mounted NAVIFS01 (4096 sectors, rw)
+net: down mac=02:4c:41:49:4e:01 ip=10.0.2.15
+navi:/$ uname
+NAVI OS 0.1.0 Lain-V riscv32im RAM=2048KiB FS=NAVIFS01 backend=CUDA-W8A16
+navi:/$ neural
+backend=CUDA-W8A16 (id=2) mdu_ops=535 cycles=62042 windows=18900 ram_bytes=2097152 idle_pauses=0 idle_ms=0
+navi:/$ shutdown
+NAVI OS shutting down (code=0)
+[Lain-V Rust+CUDA-v2 W8A16] elf=navios/build/navi_kernel.elf gpu='NVIDIA GeForce RTX 2060 SUPER' grid=136 init=144.3ms backend_id=2 | windows=21341 (cpu=20775 mdu_ops=566) cycles=67831 ipc=3.18 | wall_s=33.908 (1.589 ms/win, 629 win/s, ips=2000) | halted=true final_pc=0x0000f2f8 a0=0 shadow_mismatches=0 idle_pauses=0 idle_ms=0 shutdown_code=0 mdu=W8A16(ops=566, avg_cyc=17.36/18)

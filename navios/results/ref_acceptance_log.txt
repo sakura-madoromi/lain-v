@@ -1,0 +1,473 @@
+
+========================================================================
+Scenarios 1-3: Boot, Diagnostics, FS Write + Shutdown
+========================================================================
+[Lain-V Disk] path=/tmp/navios_ref_accept_7k_ovkxd/core.img sectors=4096 size_kib=2048 mode=rw
+[Lain-V RAM] size_kib=2048 bytes=2097152
+NAVI OS 0.1.0 (riscv32im, 2048 KiB RAM, backend=Ref)
+kernel image end: 0x00020f10 (app slots: 8 x 192 KiB @ 0x00080000)
+fs: mounted NAVIFS01 (4096 sectors, rw)
+net: down mac=02:4c:41:49:4e:01 ip=10.0.2.15
+navi:/$ uname
+NAVI OS 0.1.0 Lain-V riscv32im RAM=2048KiB FS=NAVIFS01 backend=Ref
+navi:/$ free
+RAM: total=2097152 B (2048 KiB), kernel_reserved=524288 B (image=134928 B), app_slots_used=0 B, free=1572864 B (1536 KiB)
+Slots: 0/8 active (192 KiB each)
+FS (NAVIFS01): blocks=311/4061 (3750 free), inodes=11/256 (245 free), bytes=159232/2079232
+navi:/$ uptime
+uptime_ms=2 cycles=118125 windows=35892 mdu_ops=633 wall_ms=2 idle_pauses=1 idle_ms=0
+navi:/$ neural
+backend=Ref (id=0) mdu_ops=659 cycles=124909 windows=38688 ram_bytes=2097152 idle_pauses=1 idle_ms=0
+navi:/$ ipc
+ipc=3.17 cycles=131941 windows=41601 uptime_ms=3 wall_ms=3 inst_per_s=43980333
+navi:/$ margin
+min_margin: N/A (Ref backend, raw=0x7fffffff)
+navi:/$ shadow
+shadow: backend=Ref mismatches=0 status=PASS
+navi:/$ bench 50
+bench: iters=50 checksum=0x067d0b05 cycles=1672 windows=662 mdu_ops=250 ipc=2.52 elapsed_ms=1 inst_per_s=1672000
+navi:/$ mkdir /work
+navi:/$ echo hello-wired > /work/note.txt
+navi:/$ echo line2 >> /work/note.txt
+navi:/$ cat /work/note.txt
+hello-wired
+line2
+navi:/$ fsck
+fsck: CLEAN (files=9 dirs=4 live_inodes=13 claimed_blocks=313 dup=0 oor=0 leaked_blk=0 unmarked_blk=0 orphan=0)
+navi:/$ shutdown
+NAVI OS shutting down (code=0)
+[Lain-V Rust Reference SoC W=4] entry=0x00000000 backend_id=0 | windows=572730 (cpu=570170 mdu_ops=2560) cycles=1889945 ipc=3.30 | wall_s=0.039 ips=48731003 | halted=true final_pc=0x0000f2f8 a0=0 shadow_mismatches=0 idle_pauses=9 idle_ms=0 shutdown_code=0
+
+========================================================================
+Scenario 4: Reboot Persistence
+========================================================================
+[Lain-V Disk] path=/tmp/navios_ref_accept_7k_ovkxd/core.img sectors=4096 size_kib=2048 mode=rw
+[Lain-V RAM] size_kib=2048 bytes=2097152
+NAVI OS 0.1.0 (riscv32im, 2048 KiB RAM, backend=Ref)
+kernel image end: 0x00020f10 (app slots: 8 x 192 KiB @ 0x00080000)
+fs: mounted NAVIFS01 (4096 sectors, rw)
+net: down mac=02:4c:41:49:4e:01 ip=10.0.2.15
+navi:/$ cat /work/note.txt
+hello-wired
+line2
+navi:/$ fsck
+fsck: CLEAN (files=9 dirs=4 live_inodes=13 claimed_blocks=313 dup=0 oor=0 leaked_blk=0 unmarked_blk=0 orphan=0)
+navi:/$ shutdown
+NAVI OS shutting down (code=0)
+[Lain-V Rust Reference SoC W=4] entry=0x00000000 backend_id=0 | windows=395882 (cpu=394158 mdu_ops=1724) cycles=1343097 ipc=3.39 | wall_s=0.027 ips=50439644 | halted=true final_pc=0x0000f2f8 a0=0 shadow_mismatches=0 idle_pauses=0 idle_ms=0 shutdown_code=0
+
+--- navifs-mkfs cat ---
+hello-wired
+line2
+
+--- navifs-mkfs fsck ---
+fsck: CLEAN (live=13 files=9 dirs=4 claimed_blocks=313 dup=0 oor=0 leaked_blk=0 unmarked_blk=0 leaked_ino=0 unmarked_ino=0 orphan=0 bad_dir=0 link_err=0 cycles=0)
+
+========================================================================
+Scenario 5: Independent PIE ELFs
+========================================================================
+[Lain-V Disk] path=/tmp/navios_ref_accept_7k_ovkxd/apps.img sectors=4096 size_kib=2048 mode=rw
+[Lain-V RAM] size_kib=2048 bytes=2097152
+NAVI OS 0.1.0 (riscv32im, 2048 KiB RAM, backend=Ref)
+kernel image end: 0x00020f10 (app slots: 8 x 192 KiB @ 0x00080000)
+fs: mounted NAVIFS01 (4096 sectors, rw)
+net: down mac=02:4c:41:49:4e:01 ip=10.0.2.15
+navi:/$ run /bin/hello.elf
+Hello, Wired!
+pid=1 ppid=0 bg=0 cwd=/
+args=<none>
+backend=ref (0) ram=720896/2097152 B procs=1
+uptime=10ms cycles=494293
+slept=50ms
+navi:/$ run /bin/queens.elf 8
+queens n=8 solutions=92 nodes=2056 elapsed=3ms
+Q . . . . . . .
+. . . . Q . . .
+. . . . . . . Q
+. . . . . Q . .
+. . Q . . . . .
+. . . . . . Q .
+. Q . . . . . .
+. . . Q . . . .
+navi:/$ run /bin/calc.elf 2+3*4
+14
+navi:/$ run /bin/life.elf 2 blinker
+life 24x12 preset=blinker gens=2
+gen 0/2 alive=3
+........................
+........................
+........................
+........................
+........................
+...........###..........
+........................
+........................
+........................
+........................
+........................
+........................
+gen 1/2 alive=3
+........................
+........................
+........................
+........................
+............#...........
+............#...........
+............#...........
+........................
+........................
+........................
+........................
+........................
+gen 2/2 alive=3
+........................
+........................
+........................
+........................
+........................
+...........###..........
+........................
+........................
+........................
+........................
+........................
+........................
+navi:/$ shutdown
+NAVI OS shutting down (code=0)
+[Lain-V Rust Reference SoC W=4] entry=0x00000000 backend_id=0 | windows=764678 (cpu=760726 mdu_ops=3952) cycles=2386394 ipc=3.12 | wall_s=0.342 ips=6969796 | halted=true final_pc=0x0000f2f8 a0=0 shadow_mismatches=0 idle_pauses=5 idle_ms=289 shutdown_code=0
+
+========================================================================
+Scenarios 6-10: httpd.elf Background, Live curl, Live Edit, Kill & Reclaim
+========================================================================
+[Lain-V Disk] path=/tmp/navios_ref_accept_7k_ovkxd/httpd.img sectors=4096 size_kib=2048 mode=rw
+[Lain-V RAM] size_kib=2048 bytes=2097152
+[Lain-V Net] listening http=127.0.0.1:38461 udp=disabled tcp_timeout_s=30
+NAVI OS 0.1.0 (riscv32im, 2048 KiB RAM, backend=Ref)
+kernel image end: 0x00020f10 (app slots: 8 x 192 KiB @ 0x00080000)
+fs: mounted NAVIFS01 (4096 sectors, rw)
+net: up mac=02:4c:41:49:4e:01 ip=10.0.2.15
+navi:/$ free
+RAM: total=2097152 B (2048 KiB), kernel_reserved=524288 B (image=134928 B), app_slots_used=0 B, free=1572864 B (1536 KiB)
+Slots: 0/8 active (192 KiB each)
+FS (NAVIFS01): blocks=311/4061 (3750 free), inodes=11/256 (245 free), bytes=159232/2079232
+navi:/$ run /bin/httpd.elf &
+[bg] pid=1
+navi:/$ [httpd] listening on port 80 (pid=1)
+ps
+PID  PPID  STATE    MODE  POLLS    MEM_B  WAIT    NAME
+0    0     Running  kern  0       134928  0x0000  navi-shell
+1    0     Waiting  bg    1        36484  0x0002  httpd.elf
+navi:/$ netstat
+link=UP mac=02:4c:41:49:4e:01 ip=10.0.2.15 gw=10.0.2.2
+rx_pkts=0 rx_bytes=0 tx_pkts=0 tx_bytes=0 drops=0 listeners=1 conns=0
+arp=0 icmp=0 udp=0 tcp_syn=0
+navi:/$ echo alive
+alive
+navi:/$ [httpd] GET /www/index.html -> 200 (504 B)
+[net-http] completed 603 bytes in 2.58 ms
+[httpd] GET /status -> 200 (369 B)
+[net-http] completed 469 bytes in 1.87 ms
+[httpd] GET /www/about.html -> 200 (595 B)
+[net-http] completed 694 bytes in 3.20 ms
+echo "<h2>Wired Updated Live</h2>" > /www/index.html
+navi:/$ cat /www/index.html
+<h2>Wired Updated Live</h2>
+navi:/$ [httpd] GET /www/index.html -> 200 (28 B)
+[net-http] completed 126 bytes in 2.30 ms
+kill 1
+killed pid=1
+navi:/$ ps
+PID  PPID  STATE    MODE  POLLS    MEM_B  WAIT    NAME
+0    0     Running  kern  0       134928  0x0000  navi-shell
+navi:/$ netstat
+link=UP mac=02:4c:41:49:4e:01 ip=10.0.2.15 gw=10.0.2.2
+rx_pkts=25 rx_bytes=1682 tx_pkts=21 tx_bytes=3026 drops=0 listeners=0 conns=4
+arp=0 icmp=0 udp=0 tcp_syn=4
+navi:/$ free
+RAM: total=2097152 B (2048 KiB), kernel_reserved=524288 B (image=134928 B), app_slots_used=0 B, free=1572864 B (1536 KiB)
+Slots: 0/8 active (192 KiB each)
+FS (NAVIFS01): blocks=311/4061 (3750 free), inodes=11/256 (245 free), bytes=159232/2079232
+navi:/$ netstat
+link=UP mac=02:4c:41:49:4e:01 ip=10.0.2.15 gw=10.0.2.2
+rx_pkts=25 rx_bytes=1682 tx_pkts=25 tx_bytes=3242 drops=0 listeners=0 conns=4
+arp=0 icmp=0 udp=0 tcp_syn=4
+navi:/$ shutdown
+NAVI OS shutting down (code=0)
+[Lain-V Rust Reference SoC W=4] entry=0x00000000 backend_id=0 | windows=576649 (cpu=574727 mdu_ops=1922) cycles=1792102 ipc=3.11 | wall_s=0.883 ips=2028883 | halted=true final_pc=0x0000f2f8 a0=0 shadow_mismatches=0 idle_pauses=29 idle_ms=838 shutdown_code=0
+[Lain-V Net] backend=user-bridge rx_pkts=25 tx_pkts=25
+UserNetBridge stats: rx_frames=25 tx_frames=25 arp=0 icmp=0 udp=0 tcp=4 checksum_errors=0
+
+--- GET / (32.63 ms, rc=0) ---
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+Content-Length: 504
+Connection: close
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>NAVI OS</title>
+<style>
+body{font-family:sans-serif;max-width:600px;margin:2rem auto;padding:0 1rem;background:#101418;color:#e6edf3}
+h2{margin:0 0 .5rem;color:#7cc4ff}
+p{line-height:1.5;margin:.5rem 0}
+a{color:#7cc4ff}
+</style>
+</head>
+<body>
+<h2>Present day. Present times</h2>
+<p>欢迎访问 Lain-V 微型 HTTP 服务器测试页</p>
+<p><a href="/status">/status</a> | <a href="/about.html">/about.html</a></p>
+</body>
+</html>
+
+--- GET /status (24.92 ms, rc=0) ---
+HTTP/1.1 200 OK
+Content-Type: text/plain; charset=utf-8
+Content-Length: 369
+Connection: close
+
+NAVI OS httpd status
+pid=1 port=80 requests=2
+backend=ref (0)
+uptime_ms=127 wall_ms=127 idle_pauses=7 idle_ms=102
+cycles=1176781 windows=373098 mdu_ops=1195
+ram=720896/2097152 B procs=1
+fs_blocks=311/4061 fs_inodes=11/256
+shadow_mismatches=0 min_margin_q16=unset
+net link=1 ip=10.0.2.15 gw=10.0.2.2
+mac=02:4c:41:49:4e:01
+rx=9/650B tx=7/981B drops=0 conns=2 listeners=1
+
+--- GET /about.html (25.70 ms, rc=0) ---
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+Content-Length: 595
+Connection: close
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>About NAVI OS</title>
+<style>
+body{font-family:sans-serif;max-width:600px;margin:2rem auto;padding:0 1rem;background:#101418;color:#e6edf3}
+h2{margin:0 0 .5rem;color:#7cc4ff}
+p{line-height:1.5;margin:.5rem 0}
+a{color:#7cc4ff}
+</style>
+</head>
+<body>
+<h2>NAVI OS on Lain-V RV32IM</h2>
+<p>Static pages are read from NAVI FS on every request without caching.</p>
+<p>Edit <code>/www/index.html</code> from the shell and refresh to see changes live.</p>
+<p><a href="/">/</a> | <a href="/status">/status</a></p>
+</body>
+</html>
+
+--- GET / (after live edit, 19.23 ms, rc=0) ---
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+Content-Length: 28
+Connection: close
+
+<h2>Wired Updated Live</h2>
+
+========================================================================
+Extra: chat.elf smoke test via --net-http batch
+========================================================================
+[Lain-V Disk] path=/tmp/navios_ref_accept_7k_ovkxd/chat.img sectors=4096 size_kib=2048 mode=rw
+[Lain-V RAM] size_kib=2048 bytes=2097152
+[Lain-V Net] listening http=127.0.0.1:51483 udp=disabled tcp_timeout_s=30
+NAVI OS 0.1.0 (riscv32im, 2048 KiB RAM, backend=Ref)
+kernel image end: 0x00020f10 (app slots: 8 x 192 KiB @ 0x00080000)
+fs: mounted NAVIFS01 (4096 sectors, rw)
+net: up mac=02:4c:41:49:4e:01 ip=10.0.2.15
+navi:/$ run /bin/chat.elf 80 &
+[bg] pid=1
+navi:/$ [chat] listening on port 80 (pid=1)
+[chat] client #1 connected
+[chat] client #1 quit
+[net-http] completed 133 bytes in 1.55 ms
+kill 1
+killed pid=1
+navi:/$ shutdown
+NAVI OS shutting down (code=0)
+[Lain-V Rust Reference SoC W=4] entry=0x00000000 backend_id=0 | windows=275309 (cpu=274324 mdu_ops=985) cycles=870949 ipc=3.16 | wall_s=0.128 ips=6815264 | halted=true final_pc=0x0000f2f8 a0=0 shadow_mismatches=0 idle_pauses=5 idle_ms=108 shutdown_code=0
+[Lain-V Net] backend=user-bridge rx_pkts=8 tx_pkts=7
+UserNetBridge stats: rx_frames=8 tx_frames=7 arp=0 icmp=0 udp=0 tcp=1 checksum_errors=0
+
+reply='NAVI OS Chat (type /quit to exit)\n[#1:1] hello-wired\n[status] uptime=127ms cycles=848767 clients=1 seq=1\n[net] rx=3 tx=4 conns=1\nBYE\n'
+
+========================================================================
+Extra: Virtual Clock + Checkpoint Save/Load
+========================================================================
+--- SAVE (rc=1) ---
+[Lain-V Disk] path=/tmp/navios_ref_accept_7k_ovkxd/ckpt.img sectors=4096 size_kib=2048 mode=rw
+[Lain-V Clock] mode=virtual insts_per_ms=1000
+[Lain-V RAM] size_kib=2048 bytes=2097152
+NAVI OS 0.1.0 (riscv32im, 2048 KiB RAM, backend=Ref)
+kernel image end: 0x00020f10 (app slots: 8 x 192 KiB @ 0x00080000)
+fs: mounted NAVIFS01 (4096 sectors, rw)
+net: down mac=02:4c:41:49:4e:01 ip=10.0.2.15
+navi:/$ uname
+NAVI OS 0.1.0 Lain-V riscv32im RAM=2048KiB FS=NAVIFS01 backend=Ref
+navi:/$ 
+[Lain-V Rust Reference SoC W=4] entry=0x00000000 backend_id=0 | windows=80000 (cpu=77647 mdu_ops=2353) cycles=205046 ipc=2.56 | wall_s=0.005 ips=39466061 | halted=false final_pc=0x0000ee9c a0=1 shadow_mismatches=0 idle_pauses=202 idle_ms=10100
+[Lain-V Checkpoint] saved=/tmp/navios_ref_accept_7k_ovkxd/navios_mid.lvcp pc=0x0000ee9c cycles=205046 windows=80000 mdu_ops=2353
+
+--- LOAD (rc=0) ---
+[Lain-V Checkpoint] loaded=/tmp/navios_ref_accept_7k_ovkxd/navios_mid.lvcp pc=0x0000ee9c ram_kib=2048 cycles=205046 windows=80000 mdu_ops=2353
+uptime
+uptime_ms=10309 cycles=209011 windows=81543 mdu_ops=2362 wall_ms=5 idle_pauses=202 idle_ms=10100
+navi:/$ shutdown
+NAVI OS shutting down (code=0)
+[Lain-V Rust Reference SoC W=4] entry=0x0000ee9c backend_id=0 | windows=3952 (cpu=3902 mdu_ops=50) cycles=214743 ipc=54.34 | wall_s=0.000 ips=27971766 | halted=true final_pc=0x0000f2f8 a0=0 shadow_mismatches=0 idle_pauses=202 idle_ms=10100 shutdown_code=0
+
+========================================================================
+Scenario 11: OI RV32IM Test Programs
+========================================================================
+--- p7075_julian.elf ---
+[Lain-V Rust Reference SoC W=4] entry=0x00000000 backend_id=0 | windows=2035 (cpu=1980 mdu_ops=55) cycles=5834 ipc=2.87 | wall_s=0.000 ips=42402570 | halted=true final_pc=0x0000000c a0=1970154844 shadow_mismatches=0 idle_pauses=0 idle_ms=0
+--- UART OUTPUT ---
+P7075_julian: 1/1/4713BC 31/12/1BC 1/1/1 4/10/1582 15/10/1582 29/2/1600 1/3/1700 1/3/1900 29/2/2000 23/12/2026
+
+--- p1219_nqueens.elf ---
+[Lain-V Rust Reference SoC W=4] entry=0x00000000 backend_id=0 | windows=58225 (cpu=58225 mdu_ops=0) cycles=143245 ipc=2.46 | wall_s=0.004 ips=37795764 | halted=true final_pc=0x0000000c a0=92 shadow_mismatches=0 idle_pauses=0 idle_ms=0
+--- UART OUTPUT ---
+P1219_nqueens: [1,5,8,6,3,7,2,4] [1,6,8,3,7,4,2,5] [1,7,4,6,8,2,5,3] total=92
+
+========================================================================
+Scenario 12: Regression Verification
+========================================================================
+--- cargo test -p lainv-soc -p lainv-cli (rc=0) ---
+
+running 9 tests
+test tests::disk_defaults_ram_to_2mib_and_enables_live_uart ... ok
+test tests::checkpoint_load_allows_omitting_elf ... ok
+test tests::explicit_ram_flags_override_default ... ok
+test tests::decode_uart_escapes ... ok
+test tests::legacy_invocation_keeps_64k_and_single_cycle_default ... ok
+test tests::backend_resolution_and_validation ... ok
+test tests::net_http_and_disk_and_uart_flags_compose ... ok
+test tests::quiet_uart_suppresses_auto_live_but_conflicts_with_explicit_live ... ok
+test tests::tcp_timeout_defaults_by_backend_and_accepts_override ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 32 tests
+test block::tests::test_memory_block_device_rw_and_errors ... ok
+test block::tests::test_file_backed_block_device_persistence_and_readonly ... ok
+test datagen::tests::test_msb_conflict_pair_properties ... ok
+test net::tests::test_nic_mmio_registers_and_buffers ... ok
+test net::tests::test_rfc1071_checksums_and_odd_length ... ok
+test rv32i::tests::test_add_sub_carry_boundaries ... ok
+test net::tests::test_pcap_tap_wrapper_format ... ok
+test rv32i::tests::test_fence_and_disassemble_validation ... ok
+test net::tests::test_scripted_backend_full_protocol_flow ... ok
+test rv32i::tests::test_signed_vs_unsigned_branch ... ok
+test rv32i::tests::test_jalr_clears_lsb ... ok
+test soc::tests::test_bus_mmio_and_unlimited_window_loop ... ok
+test soc::tests::test_alignment_and_malformed_elf_rejected ... ok
+test soc::tests::test_block_device_mmio_and_evt_disk_latch ... ok
+test mdu::tests::test_generate_mdu_batch_shapes_and_phases ... ok
+test soc::tests::test_single_side_effect_and_shadow_consistency ... ok
+test datagen::tests::test_generate_all_40_ops_and_register_consistency ... ok
+test soc::tests::test_telemetry_and_shutdown ... ok
+test superscalar::tests::test_load_barrier_terminates_window ... ok
+test superscalar::tests::test_raw_forwarding_store_and_branch_squash ... ok
+test superscalar::tests::test_waw_override_and_x0_non_forwarding ... ok
+test soc::tests::test_uart_rx_fifo_eof_and_tx_hook ... ok
+test soc::tests::test_configurable_2mib_ram_and_elf_load ... ok
+test mdu::tests::test_radix4_mdu_matches_exact_oracle_across_all_8_ops_and_corners ... ok
+test soc::tests::test_checkpoint_save_and_restore ... ok
+test datagen_w4::tests::test_generate_window_batch_all_scenarios_and_ood_patterns ... ok
+test net::tests::test_e2e_guest_firmware_rv32im_and_rv32i ... ok
+test soc::tests::test_virtual_and_wall_timer ... ok
+test mdu::tests::test_radix4_mdu_lossless_skip_zero_50k_adversarial_pairs ... ok
+test mdu::tests::test_radix4_mdu_matches_exact_oracle_50k_adversarial_pairs ... ok
+test net::tests::test_user_net_bridge_http_and_udp_roundtrip ... ok
+test soc::tests::test_event_controller_zero_lost_wakeup_and_sw_wake ... ok
+
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s
+     Running unittests src/main.rs (target/debug/deps/lainv_cli-e8e0ba2ced928084)
+     Running unittests src/lib.rs (target/debug/deps/lainv_soc-0d90493c6fbef584)
+   Doc-tests lainv_soc
+
+--- cargo test -p lainv-cuda (rc=0) ---
+
+running 3 tests
+test gpu_vm_engine::tests::test_config_nvrtc_options ... ok
+test gpu_vm_engine::tests::test_window_trace_size_and_decoding ... ok
+test gpu_vm_engine::tests::test_stop_reason_mapping ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s
+     Running unittests src/lib.rs (target/debug/deps/lainv_cuda-a79d78d6eed08aba)
+   Doc-tests lainv_cuda
+
+--- pytest -v (rc=0) ---
+============================= test session starts ==============================
+platform linux -- Python 3.13.12, pytest-9.2.0, pluggy-1.7.0 -- <repo>/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: <repo>
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 15 items
+
+tests/test_model_and_train.py::test_u32_bit_roundtrip PASSED             [  6%]
+tests/test_model_and_train.py::test_core_forward_backward_margin_and_state_export PASSED [ 13%]
+tests/test_model_and_train.py::test_hard_example_buffer_eviction_and_state_roundtrip PASSED [ 20%]
+tests/test_model_and_train.py::test_run_elf_stop_on_mismatch_writes_failing_trace PASSED [ 26%]
+tests/test_model_and_train.py::test_trainer_two_phase_resume_and_missing_elf_error PASSED [ 33%]
+tests/test_rv32i_and_soc.py::test_datagen_covers_all_40_ops_and_matches_oracles PASSED [ 40%]
+tests/test_rv32i_and_soc.py::test_baremetal_elf_programs_and_snapshot_schema PASSED [ 46%]
+tests/test_rv32i_and_soc.py::test_soc_ram_overflow_and_bounds_safety PASSED [ 53%]
+tests/test_rv32m_mdu.py::test_mdu_oracle_and_datagen_bindings PASSED     [ 60%]
+tests/test_rv32m_mdu.py::test_mdu_neural_core_forward_backward_margin_and_closed_loop PASSED [ 66%]
+tests/test_rv32m_mdu.py::test_rv32im_elfs_match_rv32i_and_w1_bit_for_bit PASSED [ 73%]
+tests/test_w4_superscalar.py::test_w4_rust_reference_matches_w1_bit_for_bit_across_all_11_elfs PASSED [ 80%]
+tests/test_w4_superscalar.py::test_w4_datagen_9_scenarios_weights_and_2d_rope_invariants PASSED [ 86%]
+tests/test_w4_superscalar.py::test_w4_core_v2_forward_backward_masking_and_rust_shadow_guards PASSED [ 93%]
+tests/test_w4_superscalar.py::test_w4_hard_buffer_cursor_lr_continuity_and_two_phase_resume PASSED [100%]
+
+=============================== warnings summary ===============================
+tests/test_model_and_train.py::test_run_elf_stop_on_mismatch_writes_failing_trace
+  <repo>/python/lainv/model/rope.py:209: UserWarning: Flash Efficient attention on Current AMD GPU is still experimental. Enable it with TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:528.)
+    ctx = F.scaled_dot_product_attention(q, k, v, dropout_p=drop_p, is_causal=False)
+
+tests/test_model_and_train.py::test_run_elf_stop_on_mismatch_writes_failing_trace
+  <repo>/python/lainv/model/rope.py:209: UserWarning: Mem Efficient attention on Current AMD GPU is still experimental. Enable it with TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:588.)
+    ctx = F.scaled_dot_product_attention(q, k, v, dropout_p=drop_p, is_causal=False)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 15 passed, 2 warnings in 8.67s ========================
+
+--- lain_netd.elf --net-selftest (rc=0) ---
+[Lain-V Rust Reference SoC W=4] entry=0x00000000 backend_id=0 | windows=4535 (cpu=4503 mdu_ops=32) cycles=10644 ipc=2.35 | wall_s=0.000 ips=28662060 | halted=true final_pc=0x0000000c a0=0 shadow_mismatches=0 idle_pauses=0 idle_ms=0
+--- UART OUTPUT ---
+lain_netd: up 10.0.2.15
+lain_netd: bye
+[Lain-V Net] backend=scripted rx_pkts=11 tx_pkts=7
+=== Scripted Network Self-Test Report ===
+  [PASS] ARP                      0.02 ms  10.0.2.15 is at 02:4C:41:49:4E:01
+  [PASS] ICMP Echo                0.03 ms  seq=1 bytes=42 checksum=OK
+  [PASS] UDP Echo                 0.03 ms  :9000->40000 27 bytes checksum=OK
+  [PASS] TCP HTTP GET /           0.16 ms  HTTP/1.0 200 OK (186 bytes, checksum=OK)
+  [PASS] TCP HTTP GET /quit       0.11 ms  HTTP/1.0 200 OK (68 bytes, checksum=OK)
+Overall: PASS (completed=true)

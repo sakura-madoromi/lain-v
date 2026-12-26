@@ -1,0 +1,11 @@
+[workspace]
+
+[package]
+name = "navi-abi"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Stable C ABI types, constants, and syscall table for NAVI OS on Lain-V RV32IM"
+
+[lib]
+path = "src/lib.rs"

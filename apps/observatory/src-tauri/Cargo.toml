@@ -1,0 +1,18 @@
+[package]
+name = "lainv-observatory-desktop"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Lain-V Observatory Tauri 2 Desktop Shell"
+
+[workspace]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+lainv-observatory = { path = "../../../crates/lainv-observatory" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri = { version = "2", features = [] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }

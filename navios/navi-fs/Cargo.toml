@@ -1,0 +1,16 @@
+[package]
+name = "navi-fs"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Persistent no_std 512-byte-sector filesystem for NAVI OS on RV32IM"
+
+[workspace]
+
+[features]
+default = ["std"]
+std = []
+
+[lib]
+name = "navi_fs"
+path = "src/lib.rs"

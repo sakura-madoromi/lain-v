@@ -1,0 +1,271 @@
+{
+  "backend": "ref",
+  "timestamp": "2026-12-25T10:57:59Z",
+  "total_scenarios": 14,
+  "passed": 14,
+  "failed": 0,
+  "total_wall_s": 12.216,
+  "artifacts": {
+    "navi_kernel_elf_bytes": 216156,
+    "navios_disk_img_bytes": 2097152,
+    "lainv_cli_bytes": 1665816
+  },
+  "scenarios": [
+    {
+      "id": 1,
+      "name": "Boot NAVI OS into Shell",
+      "passed": true,
+      "boot_chars": 349
+    },
+    {
+      "id": 2,
+      "name": "Query system & neural diagnostics",
+      "passed": true,
+      "commands": [
+        "uname",
+        "free",
+        "uptime",
+        "neural",
+        "ipc",
+        "margin",
+        "shadow",
+        "bench 50"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Create directory, write/append file, cat, fsck",
+      "passed": true,
+      "fsck_clean": true,
+      "summary": {
+        "windows": 572730,
+        "cpu_windows": 570170,
+        "mdu_ops": 2560,
+        "cycles": 1889945,
+        "ipc": 3.3,
+        "wall_s": 0.039,
+        "ips": 48731003.0,
+        "halted": true,
+        "final_pc": "0x0000f2f8",
+        "a0": 0,
+        "shadow_mismatches": 0,
+        "idle_pauses": 9,
+        "idle_ms": 0,
+        "shutdown_code": 0
+      }
+    },
+    {
+      "id": 4,
+      "name": "Reboot persistence check (in-OS + navifs-mkfs)",
+      "passed": true,
+      "summary": {
+        "windows": 395882,
+        "cpu_windows": 394158,
+        "mdu_ops": 1724,
+        "cycles": 1343097,
+        "ipc": 3.39,
+        "wall_s": 0.027,
+        "ips": 50439644.0,
+        "halted": true,
+        "final_pc": "0x0000f2f8",
+        "a0": 0,
+        "shadow_mismatches": 0,
+        "idle_pauses": 0,
+        "idle_ms": 0,
+        "shutdown_code": 0
+      },
+      "mkfs_cat": "hello-wired\nline2"
+    },
+    {
+      "id": 5,
+      "name": "Execute hello, queens 8, calc 2+3*4, life 2 blinker",
+      "passed": true,
+      "summary": {
+        "windows": 764678,
+        "cpu_windows": 760726,
+        "mdu_ops": 3952,
+        "cycles": 2386394,
+        "ipc": 3.12,
+        "wall_s": 0.342,
+        "ips": 6969796.0,
+        "halted": true,
+        "final_pc": "0x0000f2f8",
+        "a0": 0,
+        "shadow_mismatches": 0,
+        "idle_pauses": 5,
+        "idle_ms": 289,
+        "shutdown_code": 0
+      }
+    },
+    {
+      "id": 6,
+      "name": "Background launch httpd.elf & and Shell responsive",
+      "passed": true,
+      "httpd_pid": 1,
+      "port": 38461
+    },
+    {
+      "id": 7,
+      "name": "Host curl GET /, /status, /about.html",
+      "passed": true,
+      "http_status": "HTTP/1.1 200 OK",
+      "get_root_ms": 32.63,
+      "get_status_ms": 24.92,
+      "get_about_ms": 25.7
+    },
+    {
+      "id": 8,
+      "name": "Live edit /www/index.html with httpd.elf running",
+      "passed": true
+    },
+    {
+      "id": 9,
+      "name": "Second curl reflects Wired Updated Live",
+      "passed": true,
+      "get_live_ms": 19.23
+    },
+    {
+      "id": 10,
+      "name": "Kill httpd.elf and verify PID, RAM, listener reclaimed",
+      "passed": true,
+      "httpd_pid": 1,
+      "listeners_after": 0,
+      "conns_immediately_time_wait": 4,
+      "conns_after_time_wait_ms": 4,
+      "app_slots_used_after": 0,
+      "active_slots_after": 0,
+      "ram_reclaimed": true,
+      "kill_out": [
+        "kill 1",
+        "killed pid=1",
+        "navi:/$"
+      ],
+      "summary": {
+        "windows": 576649,
+        "cpu_windows": 574727,
+        "mdu_ops": 1922,
+        "cycles": 1792102,
+        "ipc": 3.11,
+        "wall_s": 0.883,
+        "ips": 2028883.0,
+        "halted": true,
+        "final_pc": "0x0000f2f8",
+        "a0": 0,
+        "shadow_mismatches": 0,
+        "idle_pauses": 29,
+        "idle_ms": 838,
+        "shutdown_code": 0
+      }
+    },
+    {
+      "id": 101,
+      "name": "Extra: chat.elf listen + echo + /status + /quit + kill",
+      "passed": true,
+      "summary": {
+        "windows": 275309,
+        "cpu_windows": 274324,
+        "mdu_ops": 985,
+        "cycles": 870949,
+        "ipc": 3.16,
+        "wall_s": 0.128,
+        "ips": 6815264.0,
+        "halted": true,
+        "final_pc": "0x0000f2f8",
+        "a0": 0,
+        "shadow_mismatches": 0,
+        "idle_pauses": 5,
+        "idle_ms": 108,
+        "shutdown_code": 0
+      }
+    },
+    {
+      "id": 102,
+      "name": "Extra: --virtual-clock + --checkpoint-save/--checkpoint-load resume",
+      "passed": true,
+      "checkpoint_bytes": 2099332,
+      "save_cycles": 205046,
+      "load_cycles": 214743,
+      "load_summary": {
+        "windows": 3952,
+        "cpu_windows": 3902,
+        "mdu_ops": 50,
+        "cycles": 214743,
+        "ipc": 54.34,
+        "wall_s": 0.0,
+        "ips": 27971766.0,
+        "halted": true,
+        "final_pc": "0x0000f2f8",
+        "a0": 0,
+        "shadow_mismatches": 0,
+        "idle_pauses": 202,
+        "idle_ms": 10100,
+        "shutdown_code": 0
+      }
+    },
+    {
+      "id": 11,
+      "name": "Existing OI ELFs (p7075_julian, p1219_nqueens)",
+      "passed": true,
+      "p7075_julian.elf": {
+        "ok": true,
+        "summary": {
+          "windows": 2035,
+          "cpu_windows": 1980,
+          "mdu_ops": 55,
+          "cycles": 5834,
+          "ipc": 2.87,
+          "wall_s": 0.0,
+          "ips": 42402570.0,
+          "halted": true,
+          "final_pc": "0x0000000c",
+          "a0": 1970154844,
+          "shadow_mismatches": 0,
+          "idle_pauses": 0,
+          "idle_ms": 0
+        }
+      },
+      "p1219_nqueens.elf": {
+        "ok": true,
+        "summary": {
+          "windows": 58225,
+          "cpu_windows": 58225,
+          "mdu_ops": 0,
+          "cycles": 143245,
+          "ipc": 2.46,
+          "wall_s": 0.004,
+          "ips": 37795764.0,
+          "halted": true,
+          "final_pc": "0x0000000c",
+          "a0": 92,
+          "shadow_mismatches": 0,
+          "idle_pauses": 0,
+          "idle_ms": 0
+        }
+      }
+    },
+    {
+      "id": 12,
+      "name": "Regressions (cargo test soc/cli, pytest, lain_netd selftest)",
+      "passed": true,
+      "cargo_soc_cli_rc": 0,
+      "cargo_cuda_rc": 0,
+      "pytest_rc": 0,
+      "lain_netd_rc": 0,
+      "lain_netd_summary": {
+        "windows": 4535,
+        "cpu_windows": 4503,
+        "mdu_ops": 32,
+        "cycles": 10644,
+        "ipc": 2.35,
+        "wall_s": 0.0,
+        "ips": 28662060.0,
+        "halted": true,
+        "final_pc": "0x0000000c",
+        "a0": 0,
+        "shadow_mismatches": 0,
+        "idle_pauses": 0,
+        "idle_ms": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+[package]
+name = "navifs-mkfs"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Host disk image builder and inspector for NAVI OS NAVIFS01 images"
+
+[workspace]
+
+[[bin]]
+name = "navifs-mkfs"
+path = "src/main.rs"
+
+[dependencies]
+navi-fs = { path = "../navi-fs", features = ["std"] }

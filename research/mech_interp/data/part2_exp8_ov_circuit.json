@@ -1,0 +1,3545 @@
+{
+  "experiment": "Exp 8: OV Circuit Information Transfer Analysis",
+  "seed": 20260808,
+  "pilot_n": 512,
+  "pilot_baseline": {
+    "all_ok": 1.0,
+    "alu_ok": 1.0,
+    "raw_lane_ok": 1.0
+  },
+  "dataset_A_n_train": 1200,
+  "dataset_A_n_test": 400,
+  "dataset_A_opcodes": [
+    "add",
+    "sub",
+    "xor",
+    "or",
+    "and",
+    "addi",
+    "sll",
+    "srl"
+  ],
+  "dataset_B_lane_probe_n_train": 900,
+  "dataset_B_lane_probe_n_test": 300,
+  "swap_n_pairs": 400,
+  "swap_clean_baseline": {
+    "A_all_exact": 1.0,
+    "B_all_exact": 1.0
+  },
+  "architecture_note": "final_norm in LainVW4Core is LayerNorm(256), not RMSNorm. All three logit-lens variants (un-normed linear, final_norm(z_head), and marginalized LayerNorm delta) are reported.",
+  "all_sa_head_impacts": [
+    {
+      "label": "S1.H7",
+      "kind": "SA",
+      "sublayer": 1,
+      "head": 7,
+      "drop_all_ok": 0.73633,
+      "drop_alu_ok": 0.69727,
+      "drop_raw_lane_ok": 0.56506
+    },
+    {
+      "label": "S1.H1",
+      "kind": "SA",
+      "sublayer": 1,
+      "head": 1,
+      "drop_all_ok": 0.76758,
+      "drop_alu_ok": 0.70703,
+      "drop_raw_lane_ok": 0.44424
+    },
+    {
+      "label": "S0.H2",
+      "kind": "SA",
+      "sublayer": 0,
+      "head": 2,
+      "drop_all_ok": 0.52344,
+      "drop_alu_ok": 0.45898,
+      "drop_raw_lane_ok": 0.63941
+    },
+    {
+      "label": "S0.H7",
+      "kind": "SA",
+      "sublayer": 0,
+      "head": 7,
+      "drop_all_ok": 0.80859,
+      "drop_alu_ok": 0.0,
+      "drop_raw_lane_ok": 0.0
+    },
+    {
+      "label": "S0.H0",
+      "kind": "SA",
+      "sublayer": 0,
+      "head": 0,
+      "drop_all_ok": 0.52734,
+      "drop_alu_ok": 0.47461,
+      "drop_raw_lane_ok": 0.26208
+    },
+    {
+      "label": "S0.H3",
+      "kind": "SA",
+      "sublayer": 0,
+      "head": 3,
+      "drop_all_ok": 0.26172,
+      "drop_alu_ok": 0.25977,
+      "drop_raw_lane_ok": 0.11524
+    },
+    {
+      "label": "S0.H1",
+      "kind": "SA",
+      "sublayer": 0,
+      "head": 1,
+      "drop_all_ok": 0.23047,
+      "drop_alu_ok": 0.2168,
+      "drop_raw_lane_ok": 0.14498
+    },
+    {
+      "label": "S1.H4",
+      "kind": "SA",
+      "sublayer": 1,
+      "head": 4,
+      "drop_all_ok": 0.20508,
+      "drop_alu_ok": 0.1582,
+      "drop_raw_lane_ok": 0.08178
+    },
+    {
+      "label": "S0.H5",
+      "kind": "SA",
+      "sublayer": 0,
+      "head": 5,
+      "drop_all_ok": 0.17188,
+      "drop_alu_ok": 0.11719,
+      "drop_raw_lane_ok": 0.05576
+    },
+    {
+      "label": "S1.H0",
+      "kind": "SA",
+      "sublayer": 1,
+      "head": 0,
+      "drop_all_ok": 0.18945,
+      "drop_alu_ok": 0.00195,
+      "drop_raw_lane_ok": 0.00186
+    },
+    {
+      "label": "S1.H3",
+      "kind": "SA",
+      "sublayer": 1,
+      "head": 3,
+      "drop_all_ok": 0.05859,
+      "drop_alu_ok": 0.0,
+      "drop_raw_lane_ok": 0.0
+    },
+    {
+      "label": "S1.H6",
+      "kind": "SA",
+      "sublayer": 1,
+      "head": 6,
+      "drop_all_ok": 0.01172,
+      "drop_alu_ok": 0.00195,
+      "drop_raw_lane_ok": 0.00186
+    },
+    {
+      "label": "S0.H4",
+      "kind": "SA",
+      "sublayer": 0,
+      "head": 4,
+      "drop_all_ok": 0.00391,
+      "drop_alu_ok": 0.00391,
+      "drop_raw_lane_ok": 0.00186
+    },
+    {
+      "label": "S0.H6",
+      "kind": "SA",
+      "sublayer": 0,
+      "head": 6,
+      "drop_all_ok": 0.00391,
+      "drop_alu_ok": 0.0,
+      "drop_raw_lane_ok": 0.0
+    },
+    {
+      "label": "S1.H2",
+      "kind": "SA",
+      "sublayer": 1,
+      "head": 2,
+      "drop_all_ok": 0.00391,
+      "drop_alu_ok": 0.0,
+      "drop_raw_lane_ok": 0.0
+    },
+    {
+      "label": "S1.H5",
+      "kind": "SA",
+      "sublayer": 1,
+      "head": 5,
+      "drop_all_ok": 0.0,
+      "drop_alu_ok": 0.0,
+      "drop_raw_lane_ok": 0.0
+    }
+  ],
+  "all_ca_head_impacts": [
+    {
+      "label": "CA.H3",
+      "kind": "CA",
+      "sublayer": 0,
+      "head": 3,
+      "drop_all_ok": 0.91602,
+      "drop_alu_ok": 0.86523,
+      "drop_raw_lane_ok": 0.62454
+    },
+    {
+      "label": "CA.H6",
+      "kind": "CA",
+      "sublayer": 0,
+      "head": 6,
+      "drop_all_ok": 0.9043,
+      "drop_alu_ok": 0.75586,
+      "drop_raw_lane_ok": 0.60595
+    },
+    {
+      "label": "CA.H7",
+      "kind": "CA",
+      "sublayer": 0,
+      "head": 7,
+      "drop_all_ok": 0.80859,
+      "drop_alu_ok": 0.70508,
+      "drop_raw_lane_ok": 0.50372
+    },
+    {
+      "label": "CA.H5",
+      "kind": "CA",
+      "sublayer": 0,
+      "head": 5,
+      "drop_all_ok": 0.73633,
+      "drop_alu_ok": 0.49219,
+      "drop_raw_lane_ok": 0.54647
+    },
+    {
+      "label": "CA.H0",
+      "kind": "CA",
+      "sublayer": 0,
+      "head": 0,
+      "drop_all_ok": 0.66016,
+      "drop_alu_ok": 0.58984,
+      "drop_raw_lane_ok": 0.46097
+    },
+    {
+      "label": "CA.H2",
+      "kind": "CA",
+      "sublayer": 0,
+      "head": 2,
+      "drop_all_ok": 0.45898,
+      "drop_alu_ok": 0.375,
+      "drop_raw_lane_ok": 0.25465
+    },
+    {
+      "label": "CA.H4",
+      "kind": "CA",
+      "sublayer": 0,
+      "head": 4,
+      "drop_all_ok": 0.58594,
+      "drop_alu_ok": 0.11914,
+      "drop_raw_lane_ok": 0.10595
+    },
+    {
+      "label": "CA.H1",
+      "kind": "CA",
+      "sublayer": 0,
+      "head": 1,
+      "drop_all_ok": 0.27344,
+      "drop_alu_ok": 0.21484,
+      "drop_raw_lane_ok": 0.21375
+    }
+  ],
+  "selected_head_analyses": [
+    {
+      "label": "S0.H2",
+      "kind": "SA",
+      "sublayer": 0,
+      "head": 2,
+      "rep_loop": 7,
+      "ridge_probes": {
+        "src_alu_32bits_local": {
+          "mean_bit_acc": 1.0,
+          "ci_across_32_bits": {
+            "mean": 1.0,
+            "std": 0.0,
+            "lo": 1.0,
+            "hi": 1.0,
+            "n": 32
+          },
+          "min_bit_acc": 1.0,
+          "max_bit_acc": 1.0,
+          "per_bit_acc": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "dst_alu_32bits_local": {
+          "mean_bit_acc": 0.73141,
+          "ci_across_32_bits": {
+            "mean": 0.731406,
+            "std": 0.032003,
+            "lo": 0.720855,
+            "hi": 0.74243,
+            "n": 32
+          }
+        },
+        "old_rs1_32bits_control": {
+          "mean_bit_acc": 0.705,
+          "ci_across_32_bits": {
+            "mean": 0.705,
+            "std": 0.02559,
+            "lo": 0.696639,
+            "hi": 0.713752,
+            "n": 32
+          }
+        },
+        "src_rd_5bits_from_C1": {
+          "alpha": 0.1,
+          "mean_acc": 0.9135,
+          "min_acc": 0.685,
+          "max_acc": 1.0,
+          "per_bit_acc": [
+            0.8825,
+            1.0,
+            0.685,
+            1.0,
+            1.0
+          ],
+          "mean_r2": 0.745015,
+          "n_train": 1200,
+          "n_test": 400
+        },
+        "src_rd_5bits_from_Bmean": {
+          "alpha": 0.1,
+          "mean_acc": 0.7775,
+          "min_acc": 0.595,
+          "max_acc": 0.935,
+          "per_bit_acc": [
+            0.72,
+            0.8675,
+            0.595,
+            0.77,
+            0.935
+          ],
+          "mean_r2": 0.3854,
+          "n_train": 1200,
+          "n_test": 400
+        },
+        "src_opcode_8cls_from_C1": {
+          "alpha": 0.1,
+          "acc": 0.4675,
+          "ci_lo": 0.419146,
+          "ci_hi": 0.516473,
+          "chance": 0.125,
+          "n_train": 1200,
+          "n_test": 400
+        },
+        "src_opcode_8cls_from_Bmean": {
+          "alpha": 0.1,
+          "acc": 0.9975,
+          "ci_lo": 0.985977,
+          "ci_hi": 0.999559,
+          "chance": 0.125,
+          "n_train": 1200,
+          "n_test": 400
+        },
+        "src_lane_3cls_from_C1": {
+          "alpha": 0.1,
+          "acc": 0.993333,
+          "ci_lo": 0.976022,
+          "ci_hi": 0.99817,
+          "chance": 0.333333,
+          "n_train": 900,
+          "n_test": 300
+        },
+        "src_lane_3cls_from_Bmean": {
+          "alpha": 0.1,
+          "acc": 0.953333,
+          "ci_lo": 0.923203,
+          "ci_hi": 0.972001,
+          "chance": 0.333333,
+          "n_train": 900,
+          "n_test": 300
+        }
+      },
+      "logit_lens_projection": {
+        "vs_src_alu_out": {
+          "unnorm_acc": 1.0,
+          "unnorm_signed_align": 4.75951,
+          "mean_signed_cos_W_alu": 0.04549,
+          "final_norm_single_head_acc": 1.0,
+          "final_norm_single_head_align": 1.07641,
+          "marginal_ln_delta_acc": 0.55242,
+          "marginal_ln_delta_align": 0.10855
+        },
+        "vs_dst_alu_out": {
+          "unnorm_acc": 0.55422,
+          "unnorm_signed_align": 0.82023,
+          "mean_signed_cos_W_alu": 0.00454,
+          "final_norm_single_head_acc": 0.55422,
+          "final_norm_single_head_align": 0.03622,
+          "marginal_ln_delta_acc": 0.10664,
+          "marginal_ln_delta_align": -0.17428
+        },
+        "vs_old_rs1_control": {
+          "unnorm_acc": 0.49008,
+          "unnorm_signed_align": -0.03275,
+          "mean_signed_cos_W_alu": -0.00084,
+          "final_norm_single_head_acc": 0.49008,
+          "final_norm_single_head_align": -0.01221,
+          "marginal_ln_delta_acc": 0.45719,
+          "marginal_ln_delta_align": -0.0089
+        }
+      },
+      "causal_ov_value_swap": [
+        {
+          "mode": "v_src_B0",
+          "loops": [
+            7
+          ],
+          "bit_flip_rate_toward_B": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "collateral_flip_same_bits": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "L1_exact_B": {
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.009512,
+            "k": 0,
+            "n": 400
+          },
+          "L1_exact_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          },
+          "L0_still_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          }
+        },
+        {
+          "mode": "z_dst_B1",
+          "loops": [
+            7
+          ],
+          "bit_flip_rate_toward_B": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "collateral_flip_same_bits": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "L1_exact_B": {
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.009512,
+            "k": 0,
+            "n": 400
+          },
+          "L1_exact_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          },
+          "L0_still_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          }
+        },
+        {
+          "mode": "v_src_B0",
+          "loops": "4..11(8)",
+          "bit_flip_rate_toward_B": {
+            "mean": 1.0,
+            "std": 0.0,
+            "lo": 1.0,
+            "hi": 1.0,
+            "n": 400
+          },
+          "collateral_flip_same_bits": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "L1_exact_B": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          },
+          "L1_exact_A": {
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.009512,
+            "k": 0,
+            "n": 400
+          },
+          "L0_still_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          }
+        },
+        {
+          "mode": "z_dst_B1",
+          "loops": "4..11(8)",
+          "bit_flip_rate_toward_B": {
+            "mean": 1.0,
+            "std": 0.0,
+            "lo": 1.0,
+            "hi": 1.0,
+            "n": 400
+          },
+          "collateral_flip_same_bits": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "L1_exact_B": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          },
+          "L1_exact_A": {
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.009512,
+            "k": 0,
+            "n": 400
+          },
+          "L0_still_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          }
+        },
+        {
+          "mode": "v_src_B0",
+          "loops": "0..11(12)",
+          "bit_flip_rate_toward_B": {
+            "mean": 1.0,
+            "std": 0.0,
+            "lo": 1.0,
+            "hi": 1.0,
+            "n": 400
+          },
+          "collateral_flip_same_bits": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "L1_exact_B": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          },
+          "L1_exact_A": {
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.009512,
+            "k": 0,
+            "n": 400
+          },
+          "L0_still_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          }
+        },
+        {
+          "mode": "z_dst_B1",
+          "loops": "0..11(12)",
+          "bit_flip_rate_toward_B": {
+            "mean": 1.0,
+            "std": 0.0,
+            "lo": 1.0,
+            "hi": 1.0,
+            "n": 400
+          },
+          "collateral_flip_same_bits": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "L1_exact_B": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          },
+          "L1_exact_A": {
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.009512,
+            "k": 0,
+            "n": 400
+          },
+          "L0_still_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          }
+        }
+      ]
+    },
+    {
+      "label": "S1.H7",
+      "kind": "SA",
+      "sublayer": 1,
+      "head": 7,
+      "rep_loop": 7,
+      "ridge_probes": {
+        "src_alu_32bits_local": {
+          "mean_bit_acc": 0.78711,
+          "ci_across_32_bits": {
+            "mean": 0.787109,
+            "std": 0.033288,
+            "lo": 0.776717,
+            "hi": 0.797971,
+            "n": 32
+          },
+          "min_bit_acc": 0.7025,
+          "max_bit_acc": 0.8525,
+          "per_bit_acc": [
+            0.835,
+            0.79,
+            0.765,
+            0.7475,
+            0.755,
+            0.78,
+            0.7925,
+            0.7575,
+            0.7925,
+            0.8,
+            0.7725,
+            0.7375,
+            0.785,
+            0.78,
+            0.7775,
+            0.7875,
+            0.81,
+            0.81,
+            0.83,
+            0.825,
+            0.82,
+            0.8175,
+            0.8525,
+            0.845,
+            0.79,
+            0.7975,
+            0.775,
+            0.7525,
+            0.76,
+            0.7975,
+            0.7475,
+            0.7025
+          ]
+        },
+        "dst_alu_32bits_local": {
+          "mean_bit_acc": 0.56508,
+          "ci_across_32_bits": {
+            "mean": 0.565078,
+            "std": 0.031962,
+            "lo": 0.553594,
+            "hi": 0.575863,
+            "n": 32
+          }
+        },
+        "old_rs1_32bits_control": {
+          "mean_bit_acc": 0.53625,
+          "ci_across_32_bits": {
+            "mean": 0.53625,
+            "std": 0.023954,
+            "lo": 0.52742,
+            "hi": 0.543594,
+            "n": 32
+          }
+        },
+        "src_rd_5bits_from_C1": {
+          "alpha": 0.1,
+          "mean_acc": 0.95,
+          "min_acc": 0.7725,
+          "max_acc": 1.0,
+          "per_bit_acc": [
+            1.0,
+            0.9925,
+            0.7725,
+            0.985,
+            1.0
+          ],
+          "mean_r2": 0.763131,
+          "n_train": 1200,
+          "n_test": 400
+        },
+        "src_rd_5bits_from_Bmean": {
+          "alpha": 0.1,
+          "mean_acc": 0.9645,
+          "min_acc": 0.8275,
+          "max_acc": 1.0,
+          "per_bit_acc": [
+            1.0,
+            0.9975,
+            0.8275,
+            0.9975,
+            1.0
+          ],
+          "mean_r2": 0.807166,
+          "n_train": 1200,
+          "n_test": 400
+        },
+        "src_opcode_8cls_from_C1": {
+          "alpha": 0.1,
+          "acc": 0.3,
+          "ci_lo": 0.257168,
+          "ci_hi": 0.346637,
+          "chance": 0.125,
+          "n_train": 1200,
+          "n_test": 400
+        },
+        "src_opcode_8cls_from_Bmean": {
+          "alpha": 1.0,
+          "acc": 0.3075,
+          "ci_lo": 0.264287,
+          "ci_hi": 0.354375,
+          "chance": 0.125,
+          "n_train": 1200,
+          "n_test": 400
+        },
+        "src_lane_3cls_from_C1": {
+          "alpha": 0.1,
+          "acc": 1.0,
+          "ci_lo": 0.987357,
+          "ci_hi": 1.0,
+          "chance": 0.333333,
+          "n_train": 900,
+          "n_test": 300
+        },
+        "src_lane_3cls_from_Bmean": {
+          "alpha": 0.1,
+          "acc": 1.0,
+          "ci_lo": 0.987357,
+          "ci_hi": 1.0,
+          "chance": 0.333333,
+          "n_train": 900,
+          "n_test": 300
+        }
+      },
+      "logit_lens_projection": {
+        "vs_src_alu_out": {
+          "unnorm_acc": 0.5657,
+          "unnorm_signed_align": 0.85028,
+          "mean_signed_cos_W_alu": 0.00434,
+          "final_norm_single_head_acc": 0.5657,
+          "final_norm_single_head_align": 0.23019,
+          "marginal_ln_delta_acc": 0.39617,
+          "marginal_ln_delta_align": -0.01445
+        },
+        "vs_dst_alu_out": {
+          "unnorm_acc": 0.43898,
+          "unnorm_signed_align": -0.48816,
+          "mean_signed_cos_W_alu": -0.00416,
+          "final_norm_single_head_acc": 0.43898,
+          "final_norm_single_head_align": -0.21798,
+          "marginal_ln_delta_acc": 0.13883,
+          "marginal_ln_delta_align": -0.27599
+        },
+        "vs_old_rs1_control": {
+          "unnorm_acc": 0.505,
+          "unnorm_signed_align": 0.09069,
+          "mean_signed_cos_W_alu": 0.00037,
+          "final_norm_single_head_acc": 0.505,
+          "final_norm_single_head_align": 0.01907,
+          "marginal_ln_delta_acc": 0.49984,
+          "marginal_ln_delta_align": -6e-05
+        }
+      },
+      "causal_ov_value_swap": [
+        {
+          "mode": "v_src_B0",
+          "loops": [
+            7
+          ],
+          "bit_flip_rate_toward_B": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "collateral_flip_same_bits": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "L1_exact_B": {
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.009512,
+            "k": 0,
+            "n": 400
+          },
+          "L1_exact_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          },
+          "L0_still_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          }
+        },
+        {
+          "mode": "z_dst_B1",
+          "loops": [
+            7
+          ],
+          "bit_flip_rate_toward_B": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "collateral_flip_same_bits": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "L1_exact_B": {
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.009512,
+            "k": 0,
+            "n": 400
+          },
+          "L1_exact_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          },
+          "L0_still_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          }
+        },
+        {
+          "mode": "v_src_B0",
+          "loops": "4..11(8)",
+          "bit_flip_rate_toward_B": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "collateral_flip_same_bits": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "L1_exact_B": {
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.009512,
+            "k": 0,
+            "n": 400
+          },
+          "L1_exact_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          },
+          "L0_still_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          }
+        },
+        {
+          "mode": "z_dst_B1",
+          "loops": "4..11(8)",
+          "bit_flip_rate_toward_B": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "collateral_flip_same_bits": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "L1_exact_B": {
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.009512,
+            "k": 0,
+            "n": 400
+          },
+          "L1_exact_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          },
+          "L0_still_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          }
+        },
+        {
+          "mode": "v_src_B0",
+          "loops": "0..11(12)",
+          "bit_flip_rate_toward_B": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "collateral_flip_same_bits": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "L1_exact_B": {
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.009512,
+            "k": 0,
+            "n": 400
+          },
+          "L1_exact_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          },
+          "L0_still_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          }
+        },
+        {
+          "mode": "z_dst_B1",
+          "loops": "0..11(12)",
+          "bit_flip_rate_toward_B": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "collateral_flip_same_bits": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "L1_exact_B": {
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.009512,
+            "k": 0,
+            "n": 400
+          },
+          "L1_exact_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          },
+          "L0_still_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          }
+        }
+      ]
+    },
+    {
+      "label": "S1.H1",
+      "kind": "SA",
+      "sublayer": 1,
+      "head": 1,
+      "rep_loop": 7,
+      "ridge_probes": {
+        "src_alu_32bits_local": {
+          "mean_bit_acc": 0.69453,
+          "ci_across_32_bits": {
+            "mean": 0.694531,
+            "std": 0.057169,
+            "lo": 0.679295,
+            "hi": 0.717891,
+            "n": 32
+          },
+          "min_bit_acc": 0.63,
+          "max_bit_acc": 0.965,
+          "per_bit_acc": [
+            0.965,
+            0.7725,
+            0.7325,
+            0.6625,
+            0.6675,
+            0.6425,
+            0.6625,
+            0.63,
+            0.6825,
+            0.6925,
+            0.6875,
+            0.6525,
+            0.665,
+            0.68,
+            0.6925,
+            0.6825,
+            0.6975,
+            0.7075,
+            0.735,
+            0.7075,
+            0.69,
+            0.675,
+            0.68,
+            0.68,
+            0.665,
+            0.71,
+            0.7175,
+            0.7125,
+            0.6675,
+            0.6825,
+            0.6525,
+            0.675
+          ]
+        },
+        "dst_alu_32bits_local": {
+          "mean_bit_acc": 0.68656,
+          "ci_across_32_bits": {
+            "mean": 0.686562,
+            "std": 0.054472,
+            "lo": 0.672338,
+            "hi": 0.707279,
+            "n": 32
+          }
+        },
+        "old_rs1_32bits_control": {
+          "mean_bit_acc": 0.55461,
+          "ci_across_32_bits": {
+            "mean": 0.554609,
+            "std": 0.054344,
+            "lo": 0.537264,
+            "hi": 0.573127,
+            "n": 32
+          }
+        },
+        "src_rd_5bits_from_C1": {
+          "alpha": 1.0,
+          "mean_acc": 0.9345,
+          "min_acc": 0.72,
+          "max_acc": 1.0,
+          "per_bit_acc": [
+            0.9725,
+            0.9975,
+            0.72,
+            0.9825,
+            1.0
+          ],
+          "mean_r2": 0.734206,
+          "n_train": 1200,
+          "n_test": 400
+        },
+        "src_rd_5bits_from_Bmean": {
+          "alpha": 0.1,
+          "mean_acc": 0.735,
+          "min_acc": 0.6375,
+          "max_acc": 0.8825,
+          "per_bit_acc": [
+            0.685,
+            0.8175,
+            0.6375,
+            0.6525,
+            0.8825
+          ],
+          "mean_r2": 0.299195,
+          "n_train": 1200,
+          "n_test": 400
+        },
+        "src_opcode_8cls_from_C1": {
+          "alpha": 10.0,
+          "acc": 0.1975,
+          "ci_lo": 0.161443,
+          "ci_hi": 0.239312,
+          "chance": 0.125,
+          "n_train": 1200,
+          "n_test": 400
+        },
+        "src_opcode_8cls_from_Bmean": {
+          "alpha": 0.1,
+          "acc": 0.5075,
+          "ci_lo": 0.458669,
+          "ci_hi": 0.556189,
+          "chance": 0.125,
+          "n_train": 1200,
+          "n_test": 400
+        },
+        "src_lane_3cls_from_C1": {
+          "alpha": 1.0,
+          "acc": 0.993333,
+          "ci_lo": 0.976022,
+          "ci_hi": 0.99817,
+          "chance": 0.333333,
+          "n_train": 900,
+          "n_test": 300
+        },
+        "src_lane_3cls_from_Bmean": {
+          "alpha": 0.1,
+          "acc": 0.99,
+          "ci_lo": 0.971017,
+          "ci_hi": 0.996593,
+          "chance": 0.333333,
+          "n_train": 900,
+          "n_test": 300
+        }
+      },
+      "logit_lens_projection": {
+        "vs_src_alu_out": {
+          "unnorm_acc": 0.4075,
+          "unnorm_signed_align": -7.06587,
+          "mean_signed_cos_W_alu": -0.0741,
+          "final_norm_single_head_acc": 0.40727,
+          "final_norm_single_head_align": -2.20094,
+          "marginal_ln_delta_acc": 0.40734,
+          "marginal_ln_delta_align": -0.3172
+        },
+        "vs_dst_alu_out": {
+          "unnorm_acc": 0.57266,
+          "unnorm_signed_align": 3.94655,
+          "mean_signed_cos_W_alu": 0.05262,
+          "final_norm_single_head_acc": 0.57242,
+          "final_norm_single_head_align": 1.55664,
+          "marginal_ln_delta_acc": 0.57172,
+          "marginal_ln_delta_align": 0.08218
+        },
+        "vs_old_rs1_control": {
+          "unnorm_acc": 0.49648,
+          "unnorm_signed_align": 0.08649,
+          "mean_signed_cos_W_alu": -0.00239,
+          "final_norm_single_head_acc": 0.49641,
+          "final_norm_single_head_align": -0.06907,
+          "marginal_ln_delta_acc": 0.49633,
+          "marginal_ln_delta_align": 0.0112
+        }
+      },
+      "causal_ov_value_swap": [
+        {
+          "mode": "v_src_B0",
+          "loops": [
+            7
+          ],
+          "bit_flip_rate_toward_B": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "collateral_flip_same_bits": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "L1_exact_B": {
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.009512,
+            "k": 0,
+            "n": 400
+          },
+          "L1_exact_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          },
+          "L0_still_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          }
+        },
+        {
+          "mode": "z_dst_B1",
+          "loops": [
+            7
+          ],
+          "bit_flip_rate_toward_B": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "collateral_flip_same_bits": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "L1_exact_B": {
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.009512,
+            "k": 0,
+            "n": 400
+          },
+          "L1_exact_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          },
+          "L0_still_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          }
+        },
+        {
+          "mode": "v_src_B0",
+          "loops": "4..11(8)",
+          "bit_flip_rate_toward_B": {
+            "mean": 0.042692,
+            "std": 0.074144,
+            "lo": 0.035606,
+            "hi": 0.049997,
+            "n": 400
+          },
+          "collateral_flip_same_bits": {
+            "mean": 0.046424,
+            "std": 0.081588,
+            "lo": 0.03809,
+            "hi": 0.05454,
+            "n": 400
+          },
+          "L1_exact_B": {
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.009512,
+            "k": 0,
+            "n": 400
+          },
+          "L1_exact_A": {
+            "p": 0.555,
+            "lo": 0.506004,
+            "hi": 0.602949,
+            "k": 222,
+            "n": 400
+          },
+          "L0_still_A": {
+            "p": 0.56,
+            "lo": 0.511013,
+            "hi": 0.607846,
+            "k": 224,
+            "n": 400
+          }
+        },
+        {
+          "mode": "z_dst_B1",
+          "loops": "4..11(8)",
+          "bit_flip_rate_toward_B": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "collateral_flip_same_bits": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "L1_exact_B": {
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.009512,
+            "k": 0,
+            "n": 400
+          },
+          "L1_exact_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          },
+          "L0_still_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          }
+        },
+        {
+          "mode": "v_src_B0",
+          "loops": "0..11(12)",
+          "bit_flip_rate_toward_B": {
+            "mean": 0.14582,
+            "std": 0.123056,
+            "lo": 0.134511,
+            "hi": 0.157793,
+            "n": 400
+          },
+          "collateral_flip_same_bits": {
+            "mean": 0.156305,
+            "std": 0.128327,
+            "lo": 0.144082,
+            "hi": 0.169416,
+            "n": 400
+          },
+          "L1_exact_B": {
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.009512,
+            "k": 0,
+            "n": 400
+          },
+          "L1_exact_A": {
+            "p": 0.105,
+            "lo": 0.078624,
+            "hi": 0.138891,
+            "k": 42,
+            "n": 400
+          },
+          "L0_still_A": {
+            "p": 0.115,
+            "lo": 0.087333,
+            "hi": 0.149992,
+            "k": 46,
+            "n": 400
+          }
+        },
+        {
+          "mode": "z_dst_B1",
+          "loops": "0..11(12)",
+          "bit_flip_rate_toward_B": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "collateral_flip_same_bits": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "L1_exact_B": {
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.009512,
+            "k": 0,
+            "n": 400
+          },
+          "L1_exact_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          },
+          "L0_still_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          }
+        }
+      ]
+    },
+    {
+      "label": "S0.H7",
+      "kind": "SA",
+      "sublayer": 0,
+      "head": 7,
+      "rep_loop": 7,
+      "ridge_probes": {
+        "src_alu_32bits_local": {
+          "mean_bit_acc": 0.83516,
+          "ci_across_32_bits": {
+            "mean": 0.835156,
+            "std": 0.02685,
+            "lo": 0.826092,
+            "hi": 0.844377,
+            "n": 32
+          },
+          "min_bit_acc": 0.7675,
+          "max_bit_acc": 0.8725,
+          "per_bit_acc": [
+            0.865,
+            0.8675,
+            0.8725,
+            0.7675,
+            0.77,
+            0.8075,
+            0.8225,
+            0.8325,
+            0.845,
+            0.8375,
+            0.8225,
+            0.85,
+            0.8125,
+            0.825,
+            0.8475,
+            0.815,
+            0.8675,
+            0.8675,
+            0.8525,
+            0.855,
+            0.825,
+            0.84,
+            0.835,
+            0.8325,
+            0.86,
+            0.835,
+            0.785,
+            0.85,
+            0.8525,
+            0.81,
+            0.845,
+            0.8525
+          ]
+        },
+        "dst_alu_32bits_local": {
+          "mean_bit_acc": 0.87461,
+          "ci_across_32_bits": {
+            "mean": 0.874609,
+            "std": 0.030468,
+            "lo": 0.864607,
+            "hi": 0.884924,
+            "n": 32
+          }
+        },
+        "old_rs1_32bits_control": {
+          "mean_bit_acc": 0.65828,
+          "ci_across_32_bits": {
+            "mean": 0.658281,
+            "std": 0.031085,
+            "lo": 0.647025,
+            "hi": 0.668125,
+            "n": 32
+          }
+        },
+        "src_rd_5bits_from_C1": {
+          "alpha": 10.0,
+          "mean_acc": 0.767,
+          "min_acc": 0.5275,
+          "max_acc": 0.9025,
+          "per_bit_acc": [
+            0.9025,
+            0.8525,
+            0.5275,
+            0.6725,
+            0.88
+          ],
+          "mean_r2": 0.338147,
+          "n_train": 1200,
+          "n_test": 400
+        },
+        "src_rd_5bits_from_Bmean": {
+          "alpha": 1.0,
+          "mean_acc": 0.723,
+          "min_acc": 0.6,
+          "max_acc": 0.855,
+          "per_bit_acc": [
+            0.66,
+            0.855,
+            0.6,
+            0.6675,
+            0.8325
+          ],
+          "mean_r2": 0.258167,
+          "n_train": 1200,
+          "n_test": 400
+        },
+        "src_opcode_8cls_from_C1": {
+          "alpha": 0.1,
+          "acc": 0.205,
+          "ci_lo": 0.168333,
+          "ci_hi": 0.247279,
+          "chance": 0.125,
+          "n_train": 1200,
+          "n_test": 400
+        },
+        "src_opcode_8cls_from_Bmean": {
+          "alpha": 0.1,
+          "acc": 0.605,
+          "ci_lo": 0.556313,
+          "ci_hi": 0.65169,
+          "chance": 0.125,
+          "n_train": 1200,
+          "n_test": 400
+        },
+        "src_lane_3cls_from_C1": {
+          "alpha": 0.1,
+          "acc": 0.97,
+          "ci_lo": 0.943977,
+          "ci_hi": 0.984138,
+          "chance": 0.333333,
+          "n_train": 900,
+          "n_test": 300
+        },
+        "src_lane_3cls_from_Bmean": {
+          "alpha": 0.1,
+          "acc": 0.976667,
+          "ci_lo": 0.952628,
+          "ci_hi": 0.988652,
+          "chance": 0.333333,
+          "n_train": 900,
+          "n_test": 300
+        }
+      },
+      "logit_lens_projection": {
+        "vs_src_alu_out": {
+          "unnorm_acc": 0.39289,
+          "unnorm_signed_align": -0.46319,
+          "mean_signed_cos_W_alu": -0.01566,
+          "final_norm_single_head_acc": 0.37539,
+          "final_norm_single_head_align": -0.50871,
+          "marginal_ln_delta_acc": 0.39016,
+          "marginal_ln_delta_align": -0.02292
+        },
+        "vs_dst_alu_out": {
+          "unnorm_acc": 0.54711,
+          "unnorm_signed_align": -0.16306,
+          "mean_signed_cos_W_alu": 0.00532,
+          "final_norm_single_head_acc": 0.52742,
+          "final_norm_single_head_align": 0.09018,
+          "marginal_ln_delta_acc": 0.52656,
+          "marginal_ln_delta_align": -0.01294
+        },
+        "vs_old_rs1_control": {
+          "unnorm_acc": 0.51391,
+          "unnorm_signed_align": 0.12689,
+          "mean_signed_cos_W_alu": 0.00339,
+          "final_norm_single_head_acc": 0.51953,
+          "final_norm_single_head_align": 0.12717,
+          "marginal_ln_delta_acc": 0.51398,
+          "marginal_ln_delta_align": 0.00773
+        }
+      },
+      "causal_ov_value_swap": [
+        {
+          "mode": "v_src_B0",
+          "loops": [
+            7
+          ],
+          "bit_flip_rate_toward_B": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "collateral_flip_same_bits": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "L1_exact_B": {
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.009512,
+            "k": 0,
+            "n": 400
+          },
+          "L1_exact_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          },
+          "L0_still_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          }
+        },
+        {
+          "mode": "z_dst_B1",
+          "loops": [
+            7
+          ],
+          "bit_flip_rate_toward_B": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "collateral_flip_same_bits": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "L1_exact_B": {
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.009512,
+            "k": 0,
+            "n": 400
+          },
+          "L1_exact_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          },
+          "L0_still_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          }
+        },
+        {
+          "mode": "v_src_B0",
+          "loops": "4..11(8)",
+          "bit_flip_rate_toward_B": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "collateral_flip_same_bits": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "L1_exact_B": {
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.009512,
+            "k": 0,
+            "n": 400
+          },
+          "L1_exact_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          },
+          "L0_still_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          }
+        },
+        {
+          "mode": "z_dst_B1",
+          "loops": "4..11(8)",
+          "bit_flip_rate_toward_B": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "collateral_flip_same_bits": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "L1_exact_B": {
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.009512,
+            "k": 0,
+            "n": 400
+          },
+          "L1_exact_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          },
+          "L0_still_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          }
+        },
+        {
+          "mode": "v_src_B0",
+          "loops": "0..11(12)",
+          "bit_flip_rate_toward_B": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "collateral_flip_same_bits": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "L1_exact_B": {
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.009512,
+            "k": 0,
+            "n": 400
+          },
+          "L1_exact_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          },
+          "L0_still_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          }
+        },
+        {
+          "mode": "z_dst_B1",
+          "loops": "0..11(12)",
+          "bit_flip_rate_toward_B": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "collateral_flip_same_bits": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "L1_exact_B": {
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.009512,
+            "k": 0,
+            "n": 400
+          },
+          "L1_exact_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          },
+          "L0_still_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          }
+        }
+      ]
+    },
+    {
+      "label": "S0.H0",
+      "kind": "SA",
+      "sublayer": 0,
+      "head": 0,
+      "rep_loop": 7,
+      "ridge_probes": {
+        "src_alu_32bits_local": {
+          "mean_bit_acc": 0.67813,
+          "ci_across_32_bits": {
+            "mean": 0.678125,
+            "std": 0.045054,
+            "lo": 0.664844,
+            "hi": 0.696172,
+            "n": 32
+          },
+          "min_bit_acc": 0.62,
+          "max_bit_acc": 0.88,
+          "per_bit_acc": [
+            0.88,
+            0.7175,
+            0.6675,
+            0.69,
+            0.715,
+            0.7025,
+            0.705,
+            0.6775,
+            0.6725,
+            0.6975,
+            0.6825,
+            0.6425,
+            0.6925,
+            0.69,
+            0.665,
+            0.6325,
+            0.6575,
+            0.655,
+            0.685,
+            0.685,
+            0.6725,
+            0.635,
+            0.62,
+            0.67,
+            0.65,
+            0.6625,
+            0.675,
+            0.655,
+            0.655,
+            0.62,
+            0.66,
+            0.7125
+          ]
+        },
+        "dst_alu_32bits_local": {
+          "mean_bit_acc": 0.66484,
+          "ci_across_32_bits": {
+            "mean": 0.664844,
+            "std": 0.05722,
+            "lo": 0.65,
+            "hi": 0.685939,
+            "n": 32
+          }
+        },
+        "old_rs1_32bits_control": {
+          "mean_bit_acc": 0.5768,
+          "ci_across_32_bits": {
+            "mean": 0.576797,
+            "std": 0.043092,
+            "lo": 0.564061,
+            "hi": 0.592346,
+            "n": 32
+          }
+        },
+        "src_rd_5bits_from_C1": {
+          "alpha": 1.0,
+          "mean_acc": 0.8705,
+          "min_acc": 0.6975,
+          "max_acc": 0.995,
+          "per_bit_acc": [
+            0.8675,
+            0.925,
+            0.6975,
+            0.8675,
+            0.995
+          ],
+          "mean_r2": 0.571169,
+          "n_train": 1200,
+          "n_test": 400
+        },
+        "src_rd_5bits_from_Bmean": {
+          "alpha": 0.1,
+          "mean_acc": 0.728,
+          "min_acc": 0.6325,
+          "max_acc": 0.8425,
+          "per_bit_acc": [
+            0.6325,
+            0.7775,
+            0.7,
+            0.6875,
+            0.8425
+          ],
+          "mean_r2": 0.26551,
+          "n_train": 1200,
+          "n_test": 400
+        },
+        "src_opcode_8cls_from_C1": {
+          "alpha": 0.1,
+          "acc": 0.1925,
+          "ci_lo": 0.156861,
+          "ci_hi": 0.233989,
+          "chance": 0.125,
+          "n_train": 1200,
+          "n_test": 400
+        },
+        "src_opcode_8cls_from_Bmean": {
+          "alpha": 1.0,
+          "acc": 0.5875,
+          "ci_lo": 0.538647,
+          "ci_hi": 0.634688,
+          "chance": 0.125,
+          "n_train": 1200,
+          "n_test": 400
+        },
+        "src_lane_3cls_from_C1": {
+          "alpha": 10.0,
+          "acc": 0.896667,
+          "ci_lo": 0.85706,
+          "ci_hi": 0.926243,
+          "chance": 0.333333,
+          "n_train": 900,
+          "n_test": 300
+        },
+        "src_lane_3cls_from_Bmean": {
+          "alpha": 0.1,
+          "acc": 0.993333,
+          "ci_lo": 0.976022,
+          "ci_hi": 0.99817,
+          "chance": 0.333333,
+          "n_train": 900,
+          "n_test": 300
+        }
+      },
+      "logit_lens_projection": {
+        "vs_src_alu_out": {
+          "unnorm_acc": 0.56852,
+          "unnorm_signed_align": 0.82494,
+          "mean_signed_cos_W_alu": 0.02109,
+          "final_norm_single_head_acc": 0.55906,
+          "final_norm_single_head_align": 0.71446,
+          "marginal_ln_delta_acc": 0.56711,
+          "marginal_ln_delta_align": 0.0483
+        },
+        "vs_dst_alu_out": {
+          "unnorm_acc": 0.44836,
+          "unnorm_signed_align": -0.13074,
+          "mean_signed_cos_W_alu": -0.01329,
+          "final_norm_single_head_acc": 0.43,
+          "final_norm_single_head_align": -0.51665,
+          "marginal_ln_delta_acc": 0.4243,
+          "marginal_ln_delta_align": -0.04385
+        },
+        "vs_old_rs1_control": {
+          "unnorm_acc": 0.53234,
+          "unnorm_signed_align": 0.12846,
+          "mean_signed_cos_W_alu": 0.01003,
+          "final_norm_single_head_acc": 0.53117,
+          "final_norm_single_head_align": 0.31827,
+          "marginal_ln_delta_acc": 0.5275,
+          "marginal_ln_delta_align": 0.00087
+        }
+      },
+      "causal_ov_value_swap": [
+        {
+          "mode": "v_src_B0",
+          "loops": [
+            7
+          ],
+          "bit_flip_rate_toward_B": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "collateral_flip_same_bits": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "L1_exact_B": {
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.009512,
+            "k": 0,
+            "n": 400
+          },
+          "L1_exact_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          },
+          "L0_still_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          }
+        },
+        {
+          "mode": "z_dst_B1",
+          "loops": [
+            7
+          ],
+          "bit_flip_rate_toward_B": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "collateral_flip_same_bits": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "L1_exact_B": {
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.009512,
+            "k": 0,
+            "n": 400
+          },
+          "L1_exact_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          },
+          "L0_still_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          }
+        },
+        {
+          "mode": "v_src_B0",
+          "loops": "4..11(8)",
+          "bit_flip_rate_toward_B": {
+            "mean": 0.141184,
+            "std": 0.095545,
+            "lo": 0.132149,
+            "hi": 0.150674,
+            "n": 400
+          },
+          "collateral_flip_same_bits": {
+            "mean": 0.149728,
+            "std": 0.098881,
+            "lo": 0.139969,
+            "hi": 0.159556,
+            "n": 400
+          },
+          "L1_exact_B": {
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.009512,
+            "k": 0,
+            "n": 400
+          },
+          "L1_exact_A": {
+            "p": 0.01,
+            "lo": 0.003895,
+            "hi": 0.025427,
+            "k": 4,
+            "n": 400
+          },
+          "L0_still_A": {
+            "p": 0.0125,
+            "lo": 0.005351,
+            "hi": 0.028924,
+            "k": 5,
+            "n": 400
+          }
+        },
+        {
+          "mode": "z_dst_B1",
+          "loops": "4..11(8)",
+          "bit_flip_rate_toward_B": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "collateral_flip_same_bits": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "L1_exact_B": {
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.009512,
+            "k": 0,
+            "n": 400
+          },
+          "L1_exact_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          },
+          "L0_still_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          }
+        },
+        {
+          "mode": "v_src_B0",
+          "loops": "0..11(12)",
+          "bit_flip_rate_toward_B": {
+            "mean": 0.201637,
+            "std": 0.109854,
+            "lo": 0.190531,
+            "hi": 0.212904,
+            "n": 400
+          },
+          "collateral_flip_same_bits": {
+            "mean": 0.225294,
+            "std": 0.113967,
+            "lo": 0.214631,
+            "hi": 0.236294,
+            "n": 400
+          },
+          "L1_exact_B": {
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.009512,
+            "k": 0,
+            "n": 400
+          },
+          "L1_exact_A": {
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.009512,
+            "k": 0,
+            "n": 400
+          },
+          "L0_still_A": {
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.009512,
+            "k": 0,
+            "n": 400
+          }
+        },
+        {
+          "mode": "z_dst_B1",
+          "loops": "0..11(12)",
+          "bit_flip_rate_toward_B": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "collateral_flip_same_bits": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "L1_exact_B": {
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.009512,
+            "k": 0,
+            "n": 400
+          },
+          "L1_exact_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          },
+          "L0_still_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          }
+        }
+      ]
+    },
+    {
+      "label": "S0.H3",
+      "kind": "SA",
+      "sublayer": 0,
+      "head": 3,
+      "rep_loop": 7,
+      "ridge_probes": {
+        "src_alu_32bits_local": {
+          "mean_bit_acc": 0.76031,
+          "ci_across_32_bits": {
+            "mean": 0.760312,
+            "std": 0.034929,
+            "lo": 0.749061,
+            "hi": 0.773754,
+            "n": 32
+          },
+          "min_bit_acc": 0.7025,
+          "max_bit_acc": 0.8475,
+          "per_bit_acc": [
+            0.8475,
+            0.845,
+            0.8225,
+            0.78,
+            0.8025,
+            0.755,
+            0.7425,
+            0.73,
+            0.765,
+            0.7775,
+            0.735,
+            0.805,
+            0.7475,
+            0.7375,
+            0.7325,
+            0.7075,
+            0.7475,
+            0.7275,
+            0.775,
+            0.7225,
+            0.7325,
+            0.75,
+            0.7575,
+            0.765,
+            0.7725,
+            0.78,
+            0.7525,
+            0.745,
+            0.7025,
+            0.7625,
+            0.7375,
+            0.7675
+          ]
+        },
+        "dst_alu_32bits_local": {
+          "mean_bit_acc": 0.70297,
+          "ci_across_32_bits": {
+            "mean": 0.702969,
+            "std": 0.04184,
+            "lo": 0.689449,
+            "hi": 0.718676,
+            "n": 32
+          }
+        },
+        "old_rs1_32bits_control": {
+          "mean_bit_acc": 0.52461,
+          "ci_across_32_bits": {
+            "mean": 0.524609,
+            "std": 0.043898,
+            "lo": 0.511016,
+            "hi": 0.539457,
+            "n": 32
+          }
+        },
+        "src_rd_5bits_from_C1": {
+          "alpha": 1.0,
+          "mean_acc": 0.786,
+          "min_acc": 0.645,
+          "max_acc": 0.9525,
+          "per_bit_acc": [
+            0.765,
+            0.86,
+            0.645,
+            0.7075,
+            0.9525
+          ],
+          "mean_r2": 0.398615,
+          "n_train": 1200,
+          "n_test": 400
+        },
+        "src_rd_5bits_from_Bmean": {
+          "alpha": 0.1,
+          "mean_acc": 0.761,
+          "min_acc": 0.6775,
+          "max_acc": 0.915,
+          "per_bit_acc": [
+            0.685,
+            0.8225,
+            0.705,
+            0.6775,
+            0.915
+          ],
+          "mean_r2": 0.33878,
+          "n_train": 1200,
+          "n_test": 400
+        },
+        "src_opcode_8cls_from_C1": {
+          "alpha": 0.1,
+          "acc": 0.5525,
+          "ci_lo": 0.503502,
+          "ci_hi": 0.600499,
+          "chance": 0.125,
+          "n_train": 1200,
+          "n_test": 400
+        },
+        "src_opcode_8cls_from_Bmean": {
+          "alpha": 0.1,
+          "acc": 0.53,
+          "ci_lo": 0.481036,
+          "ci_hi": 0.578393,
+          "chance": 0.125,
+          "n_train": 1200,
+          "n_test": 400
+        },
+        "src_lane_3cls_from_C1": {
+          "alpha": 0.1,
+          "acc": 0.91,
+          "ci_lo": 0.872223,
+          "ci_hi": 0.93741,
+          "chance": 0.333333,
+          "n_train": 900,
+          "n_test": 300
+        },
+        "src_lane_3cls_from_Bmean": {
+          "alpha": 0.1,
+          "acc": 0.996667,
+          "ci_lo": 0.981363,
+          "ci_hi": 0.999411,
+          "chance": 0.333333,
+          "n_train": 900,
+          "n_test": 300
+        }
+      },
+      "logit_lens_projection": {
+        "vs_src_alu_out": {
+          "unnorm_acc": 0.42938,
+          "unnorm_signed_align": -0.34651,
+          "mean_signed_cos_W_alu": -0.01301,
+          "final_norm_single_head_acc": 0.43594,
+          "final_norm_single_head_align": -0.3037,
+          "marginal_ln_delta_acc": 0.43125,
+          "marginal_ln_delta_align": -0.01682
+        },
+        "vs_dst_alu_out": {
+          "unnorm_acc": 0.55406,
+          "unnorm_signed_align": 0.2384,
+          "mean_signed_cos_W_alu": 0.0127,
+          "final_norm_single_head_acc": 0.55375,
+          "final_norm_single_head_align": 0.30494,
+          "marginal_ln_delta_acc": 0.54766,
+          "marginal_ln_delta_align": -0.01377
+        },
+        "vs_old_rs1_control": {
+          "unnorm_acc": 0.49727,
+          "unnorm_signed_align": 0.00764,
+          "mean_signed_cos_W_alu": 0.00037,
+          "final_norm_single_head_acc": 0.4982,
+          "final_norm_single_head_align": 0.01723,
+          "marginal_ln_delta_acc": 0.49695,
+          "marginal_ln_delta_align": 0.0004
+        }
+      },
+      "causal_ov_value_swap": [
+        {
+          "mode": "v_src_B0",
+          "loops": [
+            7
+          ],
+          "bit_flip_rate_toward_B": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "collateral_flip_same_bits": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "L1_exact_B": {
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.009512,
+            "k": 0,
+            "n": 400
+          },
+          "L1_exact_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          },
+          "L0_still_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          }
+        },
+        {
+          "mode": "z_dst_B1",
+          "loops": [
+            7
+          ],
+          "bit_flip_rate_toward_B": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "collateral_flip_same_bits": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "L1_exact_B": {
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.009512,
+            "k": 0,
+            "n": 400
+          },
+          "L1_exact_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          },
+          "L0_still_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          }
+        },
+        {
+          "mode": "v_src_B0",
+          "loops": "4..11(8)",
+          "bit_flip_rate_toward_B": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "collateral_flip_same_bits": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "L1_exact_B": {
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.009512,
+            "k": 0,
+            "n": 400
+          },
+          "L1_exact_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          },
+          "L0_still_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          }
+        },
+        {
+          "mode": "z_dst_B1",
+          "loops": "4..11(8)",
+          "bit_flip_rate_toward_B": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "collateral_flip_same_bits": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "L1_exact_B": {
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.009512,
+            "k": 0,
+            "n": 400
+          },
+          "L1_exact_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          },
+          "L0_still_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          }
+        },
+        {
+          "mode": "v_src_B0",
+          "loops": "0..11(12)",
+          "bit_flip_rate_toward_B": {
+            "mean": 0.005243,
+            "std": 0.025377,
+            "lo": 0.003009,
+            "hi": 0.00778,
+            "n": 400
+          },
+          "collateral_flip_same_bits": {
+            "mean": 0.004447,
+            "std": 0.021102,
+            "lo": 0.002585,
+            "hi": 0.006555,
+            "n": 400
+          },
+          "L1_exact_B": {
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.009512,
+            "k": 0,
+            "n": 400
+          },
+          "L1_exact_A": {
+            "p": 0.9125,
+            "lo": 0.880739,
+            "hi": 0.936413,
+            "k": 365,
+            "n": 400
+          },
+          "L0_still_A": {
+            "p": 0.9175,
+            "lo": 0.886403,
+            "hi": 0.940654,
+            "k": 367,
+            "n": 400
+          }
+        },
+        {
+          "mode": "z_dst_B1",
+          "loops": "0..11(12)",
+          "bit_flip_rate_toward_B": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "collateral_flip_same_bits": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "L1_exact_B": {
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.009512,
+            "k": 0,
+            "n": 400
+          },
+          "L1_exact_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          },
+          "L0_still_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          }
+        }
+      ]
+    },
+    {
+      "label": "CA.H3",
+      "kind": "CA",
+      "sublayer": 0,
+      "head": 3,
+      "rep_loop": 1,
+      "ridge_probes": {
+        "src_alu_32bits_local": {
+          "mean_bit_acc": 0.5775,
+          "ci_across_32_bits": {
+            "mean": 0.5775,
+            "std": 0.032022,
+            "lo": 0.56617,
+            "hi": 0.588049,
+            "n": 32
+          },
+          "min_bit_acc": 0.505,
+          "max_bit_acc": 0.635,
+          "per_bit_acc": [
+            0.5875,
+            0.5925,
+            0.545,
+            0.5625,
+            0.5625,
+            0.55,
+            0.545,
+            0.545,
+            0.575,
+            0.5675,
+            0.5275,
+            0.5775,
+            0.615,
+            0.5825,
+            0.57,
+            0.5425,
+            0.635,
+            0.585,
+            0.505,
+            0.57,
+            0.5775,
+            0.6025,
+            0.59,
+            0.5575,
+            0.5275,
+            0.6175,
+            0.6225,
+            0.62,
+            0.6275,
+            0.5875,
+            0.6025,
+            0.605
+          ]
+        },
+        "dst_alu_32bits_local": {
+          "mean_bit_acc": 0.58273,
+          "ci_across_32_bits": {
+            "mean": 0.582734,
+            "std": 0.026261,
+            "lo": 0.573904,
+            "hi": 0.592113,
+            "n": 32
+          }
+        },
+        "old_rs1_32bits_control": {
+          "mean_bit_acc": 0.91359,
+          "ci_across_32_bits": {
+            "mean": 0.913594,
+            "std": 0.042383,
+            "lo": 0.89867,
+            "hi": 0.927031,
+            "n": 32
+          }
+        },
+        "src_rd_5bits_from_C1": {
+          "alpha": 0.1,
+          "mean_acc": 0.9395,
+          "min_acc": 0.825,
+          "max_acc": 1.0,
+          "per_bit_acc": [
+            0.875,
+            0.9975,
+            1.0,
+            1.0,
+            0.825
+          ],
+          "mean_r2": 0.755921,
+          "n_train": 1200,
+          "n_test": 400
+        },
+        "src_rd_5bits_from_Bmean": {
+          "alpha": 0.1,
+          "mean_acc": 0.9995,
+          "min_acc": 0.9975,
+          "max_acc": 1.0,
+          "per_bit_acc": [
+            1.0,
+            0.9975,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mean_r2": 0.923051,
+          "n_train": 1200,
+          "n_test": 400
+        },
+        "src_opcode_8cls_from_C1": {
+          "alpha": 0.1,
+          "acc": 0.195,
+          "ci_lo": 0.159151,
+          "ci_hi": 0.236652,
+          "chance": 0.125,
+          "n_train": 1200,
+          "n_test": 400
+        },
+        "src_opcode_8cls_from_Bmean": {
+          "alpha": 0.1,
+          "acc": 0.2275,
+          "ci_lo": 0.189123,
+          "ci_hi": 0.271061,
+          "chance": 0.125,
+          "n_train": 1200,
+          "n_test": 400
+        },
+        "src_lane_3cls_from_C1": {
+          "alpha": 0.1,
+          "acc": 0.316667,
+          "ci_lo": 0.266628,
+          "ci_hi": 0.371341,
+          "chance": 0.333333,
+          "n_train": 900,
+          "n_test": 300
+        },
+        "src_lane_3cls_from_Bmean": {
+          "alpha": 10.0,
+          "acc": 0.386667,
+          "ci_lo": 0.333324,
+          "ci_hi": 0.442875,
+          "chance": 0.333333,
+          "n_train": 900,
+          "n_test": 300
+        }
+      },
+      "logit_lens_projection": {
+        "vs_src_alu_out": {
+          "unnorm_acc": 0.4618,
+          "unnorm_signed_align": -0.03147,
+          "mean_signed_cos_W_alu": -0.00259,
+          "final_norm_single_head_acc": 0.4657,
+          "final_norm_single_head_align": -0.01369,
+          "marginal_ln_delta_acc": 0.46313,
+          "marginal_ln_delta_align": -0.00374
+        },
+        "vs_dst_alu_out": {
+          "unnorm_acc": 0.54664,
+          "unnorm_signed_align": 0.02663,
+          "mean_signed_cos_W_alu": 0.00235,
+          "final_norm_single_head_acc": 0.52789,
+          "final_norm_single_head_align": 0.01045,
+          "marginal_ln_delta_acc": 0.54469,
+          "marginal_ln_delta_align": 0.00319
+        },
+        "vs_old_rs1_control": {
+          "unnorm_acc": 0.50062,
+          "unnorm_signed_align": -0.00244,
+          "mean_signed_cos_W_alu": 0.0004,
+          "final_norm_single_head_acc": 0.49969,
+          "final_norm_single_head_align": 0.01417,
+          "marginal_ln_delta_acc": 0.50102,
+          "marginal_ln_delta_align": 0.00011
+        }
+      },
+      "causal_ov_value_swap": [
+        {
+          "mode": "z_dst_B1",
+          "loops": "0..11(12)",
+          "bit_flip_rate_toward_B": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "collateral_flip_same_bits": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "L1_exact_B": {
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.009512,
+            "k": 0,
+            "n": 400
+          },
+          "L1_exact_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          },
+          "L0_still_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          }
+        }
+      ]
+    },
+    {
+      "label": "CA.H6",
+      "kind": "CA",
+      "sublayer": 0,
+      "head": 6,
+      "rep_loop": 1,
+      "ridge_probes": {
+        "src_alu_32bits_local": {
+          "mean_bit_acc": 0.58273,
+          "ci_across_32_bits": {
+            "mean": 0.582734,
+            "std": 0.032648,
+            "lo": 0.57273,
+            "hi": 0.594299,
+            "n": 32
+          },
+          "min_bit_acc": 0.535,
+          "max_bit_acc": 0.6625,
+          "per_bit_acc": [
+            0.5675,
+            0.6125,
+            0.56,
+            0.57,
+            0.55,
+            0.575,
+            0.545,
+            0.56,
+            0.57,
+            0.5625,
+            0.545,
+            0.5825,
+            0.58,
+            0.5475,
+            0.5575,
+            0.5875,
+            0.535,
+            0.62,
+            0.5425,
+            0.59,
+            0.6625,
+            0.5825,
+            0.62,
+            0.655,
+            0.59,
+            0.635,
+            0.605,
+            0.565,
+            0.6125,
+            0.6175,
+            0.5725,
+            0.57
+          ]
+        },
+        "dst_alu_32bits_local": {
+          "mean_bit_acc": 0.57031,
+          "ci_across_32_bits": {
+            "mean": 0.570312,
+            "std": 0.023372,
+            "lo": 0.562184,
+            "hi": 0.577818,
+            "n": 32
+          }
+        },
+        "old_rs1_32bits_control": {
+          "mean_bit_acc": 0.97133,
+          "ci_across_32_bits": {
+            "mean": 0.971328,
+            "std": 0.040615,
+            "lo": 0.955391,
+            "hi": 0.982578,
+            "n": 32
+          }
+        },
+        "src_rd_5bits_from_C1": {
+          "alpha": 0.1,
+          "mean_acc": 0.881,
+          "min_acc": 0.59,
+          "max_acc": 1.0,
+          "per_bit_acc": [
+            0.9775,
+            0.8525,
+            1.0,
+            0.59,
+            0.985
+          ],
+          "mean_r2": 0.51254,
+          "n_train": 1200,
+          "n_test": 400
+        },
+        "src_rd_5bits_from_Bmean": {
+          "alpha": 0.1,
+          "mean_acc": 0.9945,
+          "min_acc": 0.9725,
+          "max_acc": 1.0,
+          "per_bit_acc": [
+            0.9725,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mean_r2": 0.888027,
+          "n_train": 1200,
+          "n_test": 400
+        },
+        "src_opcode_8cls_from_C1": {
+          "alpha": 0.1,
+          "acc": 0.17,
+          "ci_lo": 0.136369,
+          "ci_hi": 0.209909,
+          "chance": 0.125,
+          "n_train": 1200,
+          "n_test": 400
+        },
+        "src_opcode_8cls_from_Bmean": {
+          "alpha": 0.1,
+          "acc": 0.235,
+          "ci_lo": 0.196091,
+          "ci_hi": 0.278951,
+          "chance": 0.125,
+          "n_train": 1200,
+          "n_test": 400
+        },
+        "src_lane_3cls_from_C1": {
+          "alpha": 10.0,
+          "acc": 0.35,
+          "ci_lo": 0.298232,
+          "ci_hi": 0.405561,
+          "chance": 0.333333,
+          "n_train": 900,
+          "n_test": 300
+        },
+        "src_lane_3cls_from_Bmean": {
+          "alpha": 10.0,
+          "acc": 0.333333,
+          "ci_lo": 0.282393,
+          "ci_hi": 0.388488,
+          "chance": 0.333333,
+          "n_train": 900,
+          "n_test": 300
+        }
+      },
+      "logit_lens_projection": {
+        "vs_src_alu_out": {
+          "unnorm_acc": 0.55047,
+          "unnorm_signed_align": 0.09219,
+          "mean_signed_cos_W_alu": 0.00584,
+          "final_norm_single_head_acc": 0.55812,
+          "final_norm_single_head_align": 0.26093,
+          "marginal_ln_delta_acc": 0.55273,
+          "marginal_ln_delta_align": 0.01106
+        },
+        "vs_dst_alu_out": {
+          "unnorm_acc": 0.46781,
+          "unnorm_signed_align": -0.05582,
+          "mean_signed_cos_W_alu": -0.00341,
+          "final_norm_single_head_acc": 0.45375,
+          "final_norm_single_head_align": -0.18104,
+          "marginal_ln_delta_acc": 0.46695,
+          "marginal_ln_delta_align": -0.00725
+        },
+        "vs_old_rs1_control": {
+          "unnorm_acc": 0.45133,
+          "unnorm_signed_align": -0.00018,
+          "mean_signed_cos_W_alu": -0.00156,
+          "final_norm_single_head_acc": 0.47133,
+          "final_norm_single_head_align": -0.03684,
+          "marginal_ln_delta_acc": 0.4475,
+          "marginal_ln_delta_align": -0.00206
+        }
+      },
+      "causal_ov_value_swap": [
+        {
+          "mode": "z_dst_B1",
+          "loops": "0..11(12)",
+          "bit_flip_rate_toward_B": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "collateral_flip_same_bits": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "L1_exact_B": {
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.009512,
+            "k": 0,
+            "n": 400
+          },
+          "L1_exact_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          },
+          "L0_still_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          }
+        }
+      ]
+    },
+    {
+      "label": "CA.H7",
+      "kind": "CA",
+      "sublayer": 0,
+      "head": 7,
+      "rep_loop": 1,
+      "ridge_probes": {
+        "src_alu_32bits_local": {
+          "mean_bit_acc": 0.58273,
+          "ci_across_32_bits": {
+            "mean": 0.582734,
+            "std": 0.03142,
+            "lo": 0.571717,
+            "hi": 0.593049,
+            "n": 32
+          },
+          "min_bit_acc": 0.5225,
+          "max_bit_acc": 0.63,
+          "per_bit_acc": [
+            0.555,
+            0.5775,
+            0.5225,
+            0.545,
+            0.5575,
+            0.565,
+            0.5425,
+            0.5925,
+            0.5825,
+            0.6175,
+            0.5275,
+            0.5875,
+            0.53,
+            0.55,
+            0.5325,
+            0.59,
+            0.6,
+            0.6075,
+            0.5925,
+            0.5975,
+            0.63,
+            0.6225,
+            0.625,
+            0.5825,
+            0.6075,
+            0.62,
+            0.605,
+            0.5925,
+            0.615,
+            0.6125,
+            0.5775,
+            0.585
+          ]
+        },
+        "dst_alu_32bits_local": {
+          "mean_bit_acc": 0.58937,
+          "ci_across_32_bits": {
+            "mean": 0.589375,
+            "std": 0.022647,
+            "lo": 0.581717,
+            "hi": 0.596801,
+            "n": 32
+          }
+        },
+        "old_rs1_32bits_control": {
+          "mean_bit_acc": 0.965,
+          "ci_across_32_bits": {
+            "mean": 0.965,
+            "std": 0.021449,
+            "lo": 0.957652,
+            "hi": 0.971643,
+            "n": 32
+          }
+        },
+        "src_rd_5bits_from_C1": {
+          "alpha": 0.1,
+          "mean_acc": 1.0,
+          "min_acc": 1.0,
+          "max_acc": 1.0,
+          "per_bit_acc": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mean_r2": 0.901632,
+          "n_train": 1200,
+          "n_test": 400
+        },
+        "src_rd_5bits_from_Bmean": {
+          "alpha": 0.1,
+          "mean_acc": 1.0,
+          "min_acc": 1.0,
+          "max_acc": 1.0,
+          "per_bit_acc": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mean_r2": 0.980726,
+          "n_train": 1200,
+          "n_test": 400
+        },
+        "src_opcode_8cls_from_C1": {
+          "alpha": 1.0,
+          "acc": 0.265,
+          "ci_lo": 0.224134,
+          "ci_hi": 0.310337,
+          "chance": 0.125,
+          "n_train": 1200,
+          "n_test": 400
+        },
+        "src_opcode_8cls_from_Bmean": {
+          "alpha": 0.1,
+          "acc": 0.28,
+          "ci_lo": 0.238251,
+          "ci_hi": 0.325934,
+          "chance": 0.125,
+          "n_train": 1200,
+          "n_test": 400
+        },
+        "src_lane_3cls_from_C1": {
+          "alpha": 0.1,
+          "acc": 0.346667,
+          "ci_lo": 0.295059,
+          "ci_hi": 0.402152,
+          "chance": 0.333333,
+          "n_train": 900,
+          "n_test": 300
+        },
+        "src_lane_3cls_from_Bmean": {
+          "alpha": 1.0,
+          "acc": 0.313333,
+          "ci_lo": 0.263484,
+          "ci_hi": 0.367902,
+          "chance": 0.333333,
+          "n_train": 900,
+          "n_test": 300
+        }
+      },
+      "logit_lens_projection": {
+        "vs_src_alu_out": {
+          "unnorm_acc": 0.52305,
+          "unnorm_signed_align": 0.01503,
+          "mean_signed_cos_W_alu": 0.00143,
+          "final_norm_single_head_acc": 0.55867,
+          "final_norm_single_head_align": 0.10342,
+          "marginal_ln_delta_acc": 0.51945,
+          "marginal_ln_delta_align": 0.00142
+        },
+        "vs_dst_alu_out": {
+          "unnorm_acc": 0.44367,
+          "unnorm_signed_align": -0.05471,
+          "mean_signed_cos_W_alu": -0.00436,
+          "final_norm_single_head_acc": 0.4407,
+          "final_norm_single_head_align": -0.1756,
+          "marginal_ln_delta_acc": 0.4418,
+          "marginal_ln_delta_align": -0.00539
+        },
+        "vs_old_rs1_control": {
+          "unnorm_acc": 0.49141,
+          "unnorm_signed_align": 0.00498,
+          "mean_signed_cos_W_alu": -0.00015,
+          "final_norm_single_head_acc": 0.50156,
+          "final_norm_single_head_align": 0.00231,
+          "marginal_ln_delta_acc": 0.49797,
+          "marginal_ln_delta_align": 0.00029
+        }
+      },
+      "causal_ov_value_swap": [
+        {
+          "mode": "z_dst_B1",
+          "loops": "0..11(12)",
+          "bit_flip_rate_toward_B": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "collateral_flip_same_bits": {
+            "mean": 0.0,
+            "std": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 400
+          },
+          "L1_exact_B": {
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.009512,
+            "k": 0,
+            "n": 400
+          },
+          "L1_exact_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          },
+          "L0_still_A": {
+            "p": 1.0,
+            "lo": 0.990488,
+            "hi": 1.0,
+            "k": 400,
+            "n": 400
+          }
+        }
+      ]
+    }
+  ],
+  "s0h2_loop_sweep": [
+    {
+      "loop": 0,
+      "ridge_src_alu_8bit_mean_acc": 0.625,
+      "logit_lens_vs_src_alu": {
+        "unnorm_acc": 0.55109,
+        "unnorm_signed_align": 0.06185,
+        "mean_signed_cos_W_alu": 0.00319,
+        "final_norm_single_head_acc": 0.56836,
+        "final_norm_single_head_align": 0.16936,
+        "marginal_ln_delta_acc": 0.55539,
+        "marginal_ln_delta_align": 0.01139
+      },
+      "single_loop_v_swap_bit_flip": 0.0,
+      "single_loop_v_swap_L1_exact_B": 0.0
+    },
+    {
+      "loop": 1,
+      "ridge_src_alu_8bit_mean_acc": 0.75625,
+      "logit_lens_vs_src_alu": {
+        "unnorm_acc": 0.46648,
+        "unnorm_signed_align": -0.02401,
+        "mean_signed_cos_W_alu": -0.00144,
+        "final_norm_single_head_acc": 0.48438,
+        "final_norm_single_head_align": 0.01081,
+        "marginal_ln_delta_acc": 0.45672,
+        "marginal_ln_delta_align": -0.00328
+      },
+      "single_loop_v_swap_bit_flip": 0.0,
+      "single_loop_v_swap_L1_exact_B": 0.0
+    },
+    {
+      "loop": 2,
+      "ridge_src_alu_8bit_mean_acc": 0.83563,
+      "logit_lens_vs_src_alu": {
+        "unnorm_acc": 0.60516,
+        "unnorm_signed_align": 0.10164,
+        "mean_signed_cos_W_alu": 0.00507,
+        "final_norm_single_head_acc": 0.58937,
+        "final_norm_single_head_align": 0.17405,
+        "marginal_ln_delta_acc": 0.58156,
+        "marginal_ln_delta_align": 0.00531
+      },
+      "single_loop_v_swap_bit_flip": 0.0,
+      "single_loop_v_swap_L1_exact_B": 0.0
+    },
+    {
+      "loop": 3,
+      "ridge_src_alu_8bit_mean_acc": 0.93031,
+      "logit_lens_vs_src_alu": {
+        "unnorm_acc": 0.84094,
+        "unnorm_signed_align": 1.02652,
+        "mean_signed_cos_W_alu": 0.02807,
+        "final_norm_single_head_acc": 0.82258,
+        "final_norm_single_head_align": 0.67464,
+        "marginal_ln_delta_acc": 0.81992,
+        "marginal_ln_delta_align": 0.06254
+      },
+      "single_loop_v_swap_bit_flip": 0.0,
+      "single_loop_v_swap_L1_exact_B": 0.0
+    },
+    {
+      "loop": 4,
+      "ridge_src_alu_8bit_mean_acc": 0.9975,
+      "logit_lens_vs_src_alu": {
+        "unnorm_acc": 0.99383,
+        "unnorm_signed_align": 3.27021,
+        "mean_signed_cos_W_alu": 0.04446,
+        "final_norm_single_head_acc": 0.98922,
+        "final_norm_single_head_align": 1.05492,
+        "marginal_ln_delta_acc": 0.99156,
+        "marginal_ln_delta_align": 0.17367
+      },
+      "single_loop_v_swap_bit_flip": 0.0,
+      "single_loop_v_swap_L1_exact_B": 0.0
+    },
+    {
+      "loop": 5,
+      "ridge_src_alu_8bit_mean_acc": 1.0,
+      "logit_lens_vs_src_alu": {
+        "unnorm_acc": 0.99984,
+        "unnorm_signed_align": 4.17062,
+        "mean_signed_cos_W_alu": 0.04541,
+        "final_norm_single_head_acc": 0.99852,
+        "final_norm_single_head_align": 1.07305,
+        "marginal_ln_delta_acc": 0.89797,
+        "marginal_ln_delta_align": 0.17666
+      },
+      "single_loop_v_swap_bit_flip": 0.0,
+      "single_loop_v_swap_L1_exact_B": 0.0
+    },
+    {
+      "loop": 6,
+      "ridge_src_alu_8bit_mean_acc": 1.0,
+      "logit_lens_vs_src_alu": {
+        "unnorm_acc": 0.99953,
+        "unnorm_signed_align": 4.22714,
+        "mean_signed_cos_W_alu": 0.04563,
+        "final_norm_single_head_acc": 0.99961,
+        "final_norm_single_head_align": 1.08016,
+        "marginal_ln_delta_acc": 0.68555,
+        "marginal_ln_delta_align": 0.12732
+      },
+      "single_loop_v_swap_bit_flip": 0.0,
+      "single_loop_v_swap_L1_exact_B": 0.0
+    },
+    {
+      "loop": 7,
+      "ridge_src_alu_8bit_mean_acc": 1.0,
+      "logit_lens_vs_src_alu": {
+        "unnorm_acc": 1.0,
+        "unnorm_signed_align": 4.75951,
+        "mean_signed_cos_W_alu": 0.04549,
+        "final_norm_single_head_acc": 1.0,
+        "final_norm_single_head_align": 1.07641,
+        "marginal_ln_delta_acc": 0.55242,
+        "marginal_ln_delta_align": 0.10855
+      },
+      "single_loop_v_swap_bit_flip": 0.0,
+      "single_loop_v_swap_L1_exact_B": 0.0
+    },
+    {
+      "loop": 8,
+      "ridge_src_alu_8bit_mean_acc": 1.0,
+      "logit_lens_vs_src_alu": {
+        "unnorm_acc": 1.0,
+        "unnorm_signed_align": 4.71528,
+        "mean_signed_cos_W_alu": 0.0452,
+        "final_norm_single_head_acc": 1.0,
+        "final_norm_single_head_align": 1.06906,
+        "marginal_ln_delta_acc": 0.47641,
+        "marginal_ln_delta_align": 0.07713
+      },
+      "single_loop_v_swap_bit_flip": 0.0,
+      "single_loop_v_swap_L1_exact_B": 0.0
+    },
+    {
+      "loop": 9,
+      "ridge_src_alu_8bit_mean_acc": 1.0,
+      "logit_lens_vs_src_alu": {
+        "unnorm_acc": 0.99992,
+        "unnorm_signed_align": 4.54588,
+        "mean_signed_cos_W_alu": 0.04499,
+        "final_norm_single_head_acc": 0.99945,
+        "final_norm_single_head_align": 1.06432,
+        "marginal_ln_delta_acc": 0.46383,
+        "marginal_ln_delta_align": 0.05295
+      },
+      "single_loop_v_swap_bit_flip": 0.0,
+      "single_loop_v_swap_L1_exact_B": 0.0
+    },
+    {
+      "loop": 10,
+      "ridge_src_alu_8bit_mean_acc": 1.0,
+      "logit_lens_vs_src_alu": {
+        "unnorm_acc": 0.99992,
+        "unnorm_signed_align": 4.29339,
+        "mean_signed_cos_W_alu": 0.04479,
+        "final_norm_single_head_acc": 0.99789,
+        "final_norm_single_head_align": 1.06047,
+        "marginal_ln_delta_acc": 0.46461,
+        "marginal_ln_delta_align": 0.03669
+      },
+      "single_loop_v_swap_bit_flip": 0.0,
+      "single_loop_v_swap_L1_exact_B": 0.0
+    },
+    {
+      "loop": 11,
+      "ridge_src_alu_8bit_mean_acc": 1.0,
+      "logit_lens_vs_src_alu": {
+        "unnorm_acc": 0.99969,
+        "unnorm_signed_align": 4.06624,
+        "mean_signed_cos_W_alu": 0.04463,
+        "final_norm_single_head_acc": 0.99594,
+        "final_norm_single_head_align": 1.05746,
+        "marginal_ln_delta_acc": 0.46625,
+        "marginal_ln_delta_align": 0.02696
+      },
+      "single_loop_v_swap_bit_flip": 0.0,
+      "single_loop_v_swap_L1_exact_B": 0.0
+    }
+  ]
+}

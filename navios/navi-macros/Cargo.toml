@@ -1,0 +1,12 @@
+[workspace]
+
+[package]
+name = "navi-macros"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Zero-dependency #[navi_sdk::main] procedural macro for NAVI OS apps"
+
+[lib]
+proc-macro = true
+path = "src/lib.rs"

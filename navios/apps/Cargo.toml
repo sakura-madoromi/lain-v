@@ -1,0 +1,52 @@
+[workspace]
+
+[package]
+name = "navi-apps"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Independent RV32IM PIE applications for NAVI OS on Lain-V"
+
+[dependencies]
+navi-sdk = { path = "../navi-sdk" }
+
+[lib]
+name = "navi_apps"
+path = "src/lib.rs"
+
+[[bin]]
+name = "httpd"
+path = "src/bin/httpd.rs"
+test = false
+
+[[bin]]
+name = "hello"
+path = "src/bin/hello.rs"
+test = false
+
+[[bin]]
+name = "queens"
+path = "src/bin/queens.rs"
+test = false
+
+[[bin]]
+name = "calc"
+path = "src/bin/calc.rs"
+test = false
+
+[[bin]]
+name = "life"
+path = "src/bin/life.rs"
+test = false
+
+[[bin]]
+name = "chat"
+path = "src/bin/chat.rs"
+test = false
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = false

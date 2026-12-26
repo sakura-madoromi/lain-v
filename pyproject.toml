@@ -1,0 +1,56 @@
+[build-system]
+requires = ["maturin>=1.8,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "lainv"
+version = "0.1.0"
+description = "Lain-V: A 4-Wide Superscalar Neural RV32IM Processor, Rust Virtual SoC, NAVI OS, and Mechanistic Interpretability Lab"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+cpu = ["torch>=2.5"]
+cuda = ["torch>=2.5"]
+viz = ["matplotlib>=3.8"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+lainv-train = "lainv.train.trainer:main"
+lainv-run = "lainv.run_elf:main"
+
+[tool.uv]
+conflicts = [
+    [
+        { extra = "cpu" },
+        { extra = "cuda" },
+    ],
+]
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cpu", extra = "cpu" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.maturin]
+manifest-path = "crates/lainv-py/Cargo.toml"
+python-source = "python"
+module-name = "lainv._soc"
+features = ["pyo3/extension-module"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

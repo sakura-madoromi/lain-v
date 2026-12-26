@@ -1,0 +1,1644 @@
+{
+  "timestamp_utc": "2026-12-25T06:41:30Z",
+  "checkpoint": "runs/rv32i_w4_d256_h8_l2_t12_brnofwd4k/soup_80_20_slim.pt",
+  "has_triton": true,
+  "torch_version": "2.14.1+cu126",
+  "cuda_version": "12.6",
+  "gpu_name": "NVIDIA GeForce RTX 2060 SUPER",
+  "elfs": {
+    "quicksort": {
+      "path": "examples/build/quicksort.elf",
+      "windows": 866,
+      "retired_insts": 2450,
+      "ipc": 2.829,
+      "ref_a0": 105
+    },
+    "p7075_julian": {
+      "path": "examples/oi/build/rv32i/p7075_julian.elf",
+      "windows": 4484,
+      "retired_insts": 14126,
+      "ipc": 3.15,
+      "ref_a0": 1970154844
+    },
+    "p1219_nqueens": {
+      "path": "examples/oi/build/rv32i/p1219_nqueens.elf",
+      "windows": 58225,
+      "retired_insts": 143245,
+      "ipc": 2.46,
+      "ref_a0": 92
+    },
+    "p18118_bomb": {
+      "path": "examples/oi/build/rv32i/p18118_bomb.elf",
+      "windows": 35395,
+      "retired_insts": 92229,
+      "ipc": 2.606,
+      "ref_a0": 1998231508
+    }
+  },
+  "pytorch_modes": {
+    "A_eager_fp32": {
+      "status": "ok",
+      "precision_key": "fp32",
+      "setup": {},
+      "micro_ms_per_win": 20.6886,
+      "elfs": {
+        "quicksort": {
+          "windows": 866,
+          "retired_insts": 2450,
+          "ipc": 2.829,
+          "halted": true,
+          "truncated": false,
+          "max_windows_cap": 200000,
+          "a0": 105,
+          "shadow_mismatches": 0,
+          "runtime_error": null,
+          "elapsed_sec": 17.968,
+          "ms_per_win": 20.7483,
+          "win_per_s": 48.2,
+          "inst_per_s": 136.35,
+          "min_margin_info": {
+            "min_margin": 5.9168,
+            "margin_check_windows": 866,
+            "margin_check_sampled": false,
+            "margin_nonpos_count": 0,
+            "worst_window_idx": 0
+          }
+        },
+        "p7075_julian": {
+          "windows": 400,
+          "retired_insts": 1277,
+          "ipc": 3.192,
+          "halted": false,
+          "truncated": true,
+          "max_windows_cap": 400,
+          "a0": 0,
+          "shadow_mismatches": 0,
+          "runtime_error": null,
+          "elapsed_sec": 8.3074,
+          "ms_per_win": 20.7684,
+          "win_per_s": 48.15,
+          "inst_per_s": 153.72,
+          "min_margin_info": {
+            "min_margin": 2.8063,
+            "margin_check_windows": 4484,
+            "margin_check_sampled": false,
+            "margin_nonpos_count": 0,
+            "worst_window_idx": 776
+          }
+        },
+        "p1219_nqueens": {
+          "windows": 400,
+          "retired_insts": 1059,
+          "ipc": 2.647,
+          "halted": false,
+          "truncated": true,
+          "max_windows_cap": 400,
+          "a0": 5,
+          "shadow_mismatches": 0,
+          "runtime_error": null,
+          "elapsed_sec": 8.2988,
+          "ms_per_win": 20.7469,
+          "win_per_s": 48.2,
+          "inst_per_s": 127.61,
+          "min_margin_info": {
+            "min_margin": 4.5221,
+            "margin_check_windows": 8192,
+            "margin_check_sampled": true,
+            "margin_nonpos_count": 0,
+            "worst_window_idx": 39152
+          }
+        },
+        "p18118_bomb": {
+          "windows": 400,
+          "retired_insts": 975,
+          "ipc": 2.438,
+          "halted": false,
+          "truncated": true,
+          "max_windows_cap": 400,
+          "a0": 0,
+          "shadow_mismatches": 0,
+          "runtime_error": null,
+          "elapsed_sec": 8.3001,
+          "ms_per_win": 20.7502,
+          "win_per_s": 48.19,
+          "inst_per_s": 117.47,
+          "min_margin_info": {
+            "min_margin": 0.6354,
+            "margin_check_windows": 8192,
+            "margin_check_sampled": true,
+            "margin_nonpos_count": 0,
+            "worst_window_idx": 250
+          }
+        }
+      }
+    },
+    "B1_eager_fp16_amp": {
+      "status": "ok",
+      "precision_key": "fp16_amp",
+      "setup": {},
+      "micro_ms_per_win": 25.0319,
+      "elfs": {
+        "quicksort": {
+          "windows": 866,
+          "retired_insts": 2450,
+          "ipc": 2.829,
+          "halted": true,
+          "truncated": false,
+          "max_windows_cap": 200000,
+          "a0": 105,
+          "shadow_mismatches": 0,
+          "runtime_error": null,
+          "elapsed_sec": 21.6844,
+          "ms_per_win": 25.0398,
+          "win_per_s": 39.94,
+          "inst_per_s": 112.98,
+          "min_margin_info": {
+            "min_margin": 5.9141,
+            "margin_check_windows": 866,
+            "margin_check_sampled": false,
+            "margin_nonpos_count": 0,
+            "worst_window_idx": 0
+          }
+        },
+        "p7075_julian": {
+          "windows": 400,
+          "retired_insts": 1277,
+          "ipc": 3.192,
+          "halted": false,
+          "truncated": true,
+          "max_windows_cap": 400,
+          "a0": 0,
+          "shadow_mismatches": 0,
+          "runtime_error": null,
+          "elapsed_sec": 10.0113,
+          "ms_per_win": 25.0283,
+          "win_per_s": 39.95,
+          "inst_per_s": 127.56,
+          "min_margin_info": {
+            "min_margin": 2.8066,
+            "margin_check_windows": 4484,
+            "margin_check_sampled": false,
+            "margin_nonpos_count": 0,
+            "worst_window_idx": 776
+          }
+        },
+        "p1219_nqueens": {
+          "windows": 400,
+          "retired_insts": 1059,
+          "ipc": 2.647,
+          "halted": false,
+          "truncated": true,
+          "max_windows_cap": 400,
+          "a0": 5,
+          "shadow_mismatches": 0,
+          "runtime_error": null,
+          "elapsed_sec": 10.0127,
+          "ms_per_win": 25.0318,
+          "win_per_s": 39.95,
+          "inst_per_s": 105.77,
+          "min_margin_info": {
+            "min_margin": 4.5,
+            "margin_check_windows": 8192,
+            "margin_check_sampled": true,
+            "margin_nonpos_count": 0,
+            "worst_window_idx": 39152
+          }
+        },
+        "p18118_bomb": {
+          "windows": 400,
+          "retired_insts": 975,
+          "ipc": 2.438,
+          "halted": false,
+          "truncated": true,
+          "max_windows_cap": 400,
+          "a0": 0,
+          "shadow_mismatches": 0,
+          "runtime_error": null,
+          "elapsed_sec": 10.0219,
+          "ms_per_win": 25.0549,
+          "win_per_s": 39.91,
+          "inst_per_s": 97.29,
+          "min_margin_info": {
+            "min_margin": 0.6504,
+            "margin_check_windows": 8192,
+            "margin_check_sampled": true,
+            "margin_nonpos_count": 0,
+            "worst_window_idx": 250
+          }
+        }
+      }
+    },
+    "B2_eager_fp16_pure": {
+      "status": "ok",
+      "precision_key": "fp16_pure",
+      "setup": {},
+      "micro_ms_per_win": 23.2167,
+      "elfs": {
+        "quicksort": {
+          "windows": 866,
+          "retired_insts": 2450,
+          "ipc": 2.829,
+          "halted": true,
+          "truncated": false,
+          "max_windows_cap": 200000,
+          "a0": 105,
+          "shadow_mismatches": 0,
+          "runtime_error": null,
+          "elapsed_sec": 20.1033,
+          "ms_per_win": 23.214,
+          "win_per_s": 43.08,
+          "inst_per_s": 121.87,
+          "min_margin_info": {
+            "min_margin": 5.918,
+            "margin_check_windows": 866,
+            "margin_check_sampled": false,
+            "margin_nonpos_count": 0,
+            "worst_window_idx": 0
+          }
+        },
+        "p7075_julian": {
+          "windows": 400,
+          "retired_insts": 1277,
+          "ipc": 3.192,
+          "halted": false,
+          "truncated": true,
+          "max_windows_cap": 400,
+          "a0": 0,
+          "shadow_mismatches": 0,
+          "runtime_error": null,
+          "elapsed_sec": 9.2916,
+          "ms_per_win": 23.2289,
+          "win_per_s": 43.05,
+          "inst_per_s": 137.44,
+          "min_margin_info": {
+            "min_margin": 2.8027,
+            "margin_check_windows": 4484,
+            "margin_check_sampled": false,
+            "margin_nonpos_count": 0,
+            "worst_window_idx": 776
+          }
+        },
+        "p1219_nqueens": {
+          "windows": 400,
+          "retired_insts": 1059,
+          "ipc": 2.647,
+          "halted": false,
+          "truncated": true,
+          "max_windows_cap": 400,
+          "a0": 5,
+          "shadow_mismatches": 0,
+          "runtime_error": null,
+          "elapsed_sec": 9.3078,
+          "ms_per_win": 23.2695,
+          "win_per_s": 42.97,
+          "inst_per_s": 113.78,
+          "min_margin_info": {
+            "min_margin": 4.5312,
+            "margin_check_windows": 8192,
+            "margin_check_sampled": true,
+            "margin_nonpos_count": 0,
+            "worst_window_idx": 39152
+          }
+        },
+        "p18118_bomb": {
+          "windows": 400,
+          "retired_insts": 975,
+          "ipc": 2.438,
+          "halted": false,
+          "truncated": true,
+          "max_windows_cap": 400,
+          "a0": 0,
+          "shadow_mismatches": 0,
+          "runtime_error": null,
+          "elapsed_sec": 9.3089,
+          "ms_per_win": 23.2722,
+          "win_per_s": 42.97,
+          "inst_per_s": 104.74,
+          "min_margin_info": {
+            "min_margin": 0.6504,
+            "margin_check_windows": 8192,
+            "margin_check_sampled": true,
+            "margin_nonpos_count": 0,
+            "worst_window_idx": 250
+          }
+        }
+      }
+    },
+    "C1_cudagraph_fp32": {
+      "status": "ok",
+      "precision_key": "fp32",
+      "setup": {
+        "graph_capture_ms": 128.38
+      },
+      "micro_ms_per_win": 6.5933,
+      "elfs": {
+        "quicksort": {
+          "windows": 866,
+          "retired_insts": 2450,
+          "ipc": 2.829,
+          "halted": true,
+          "truncated": false,
+          "max_windows_cap": 200000,
+          "a0": 105,
+          "shadow_mismatches": 0,
+          "runtime_error": null,
+          "elapsed_sec": 5.7247,
+          "ms_per_win": 6.6105,
+          "win_per_s": 151.27,
+          "inst_per_s": 427.97,
+          "min_margin_info": {
+            "min_margin": 5.9168,
+            "margin_check_windows": 866,
+            "margin_check_sampled": false,
+            "margin_nonpos_count": 0,
+            "worst_window_idx": 0
+          }
+        },
+        "p7075_julian": {
+          "windows": 4484,
+          "retired_insts": 14126,
+          "ipc": 3.15,
+          "halted": true,
+          "truncated": false,
+          "max_windows_cap": 200000,
+          "a0": 1970154844,
+          "shadow_mismatches": 0,
+          "runtime_error": null,
+          "elapsed_sec": 29.7177,
+          "ms_per_win": 6.6275,
+          "win_per_s": 150.89,
+          "inst_per_s": 475.34,
+          "min_margin_info": {
+            "min_margin": 2.8063,
+            "margin_check_windows": 4484,
+            "margin_check_sampled": false,
+            "margin_nonpos_count": 0,
+            "worst_window_idx": 776
+          }
+        },
+        "p1219_nqueens": {
+          "windows": 2000,
+          "retired_insts": 5007,
+          "ipc": 2.503,
+          "halted": false,
+          "truncated": true,
+          "max_windows_cap": 2000,
+          "a0": 8,
+          "shadow_mismatches": 0,
+          "runtime_error": null,
+          "elapsed_sec": 13.2383,
+          "ms_per_win": 6.6191,
+          "win_per_s": 151.08,
+          "inst_per_s": 378.22,
+          "min_margin_info": {
+            "min_margin": 4.5221,
+            "margin_check_windows": 8192,
+            "margin_check_sampled": true,
+            "margin_nonpos_count": 0,
+            "worst_window_idx": 39152
+          }
+        },
+        "p18118_bomb": {
+          "windows": 2000,
+          "retired_insts": 4999,
+          "ipc": 2.499,
+          "halted": false,
+          "truncated": true,
+          "max_windows_cap": 2000,
+          "a0": 0,
+          "shadow_mismatches": 0,
+          "runtime_error": null,
+          "elapsed_sec": 13.2482,
+          "ms_per_win": 6.6241,
+          "win_per_s": 150.96,
+          "inst_per_s": 377.33,
+          "min_margin_info": {
+            "min_margin": 0.6354,
+            "margin_check_windows": 8192,
+            "margin_check_sampled": true,
+            "margin_nonpos_count": 0,
+            "worst_window_idx": 250
+          }
+        }
+      }
+    },
+    "C2_cudagraph_fp16_amp": {
+      "status": "ok",
+      "precision_key": "fp16_amp",
+      "setup": {
+        "graph_capture_ms": 151.79
+      },
+      "micro_ms_per_win": 5.7651,
+      "elfs": {
+        "quicksort": {
+          "windows": 866,
+          "retired_insts": 2450,
+          "ipc": 2.829,
+          "halted": true,
+          "truncated": false,
+          "max_windows_cap": 200000,
+          "a0": 105,
+          "shadow_mismatches": 0,
+          "runtime_error": null,
+          "elapsed_sec": 4.9956,
+          "ms_per_win": 5.7686,
+          "win_per_s": 173.35,
+          "inst_per_s": 490.43,
+          "min_margin_info": {
+            "min_margin": 5.9141,
+            "margin_check_windows": 866,
+            "margin_check_sampled": false,
+            "margin_nonpos_count": 0,
+            "worst_window_idx": 0
+          }
+        },
+        "p7075_julian": {
+          "windows": 4484,
+          "retired_insts": 14126,
+          "ipc": 3.15,
+          "halted": true,
+          "truncated": false,
+          "max_windows_cap": 200000,
+          "a0": 1970154844,
+          "shadow_mismatches": 0,
+          "runtime_error": null,
+          "elapsed_sec": 25.8658,
+          "ms_per_win": 5.7685,
+          "win_per_s": 173.36,
+          "inst_per_s": 546.13,
+          "min_margin_info": {
+            "min_margin": 2.8066,
+            "margin_check_windows": 4484,
+            "margin_check_sampled": false,
+            "margin_nonpos_count": 0,
+            "worst_window_idx": 776
+          }
+        },
+        "p1219_nqueens": {
+          "windows": 2000,
+          "retired_insts": 5007,
+          "ipc": 2.503,
+          "halted": false,
+          "truncated": true,
+          "max_windows_cap": 2000,
+          "a0": 8,
+          "shadow_mismatches": 0,
+          "runtime_error": null,
+          "elapsed_sec": 11.4862,
+          "ms_per_win": 5.7431,
+          "win_per_s": 174.12,
+          "inst_per_s": 435.91,
+          "min_margin_info": {
+            "min_margin": 4.5,
+            "margin_check_windows": 8192,
+            "margin_check_sampled": true,
+            "margin_nonpos_count": 0,
+            "worst_window_idx": 39152
+          }
+        },
+        "p18118_bomb": {
+          "windows": 2000,
+          "retired_insts": 4999,
+          "ipc": 2.499,
+          "halted": false,
+          "truncated": true,
+          "max_windows_cap": 2000,
+          "a0": 0,
+          "shadow_mismatches": 0,
+          "runtime_error": null,
+          "elapsed_sec": 11.4861,
+          "ms_per_win": 5.743,
+          "win_per_s": 174.12,
+          "inst_per_s": 435.22,
+          "min_margin_info": {
+            "min_margin": 0.6504,
+            "margin_check_windows": 8192,
+            "margin_check_sampled": true,
+            "margin_nonpos_count": 0,
+            "worst_window_idx": 250
+          }
+        }
+      }
+    },
+    "C3_cudagraph_fp16_pure": {
+      "status": "ok",
+      "precision_key": "fp16_pure",
+      "setup": {
+        "graph_capture_ms": 139.3
+      },
+      "micro_ms_per_win": 5.7172,
+      "elfs": {
+        "quicksort": {
+          "windows": 866,
+          "retired_insts": 2450,
+          "ipc": 2.829,
+          "halted": true,
+          "truncated": false,
+          "max_windows_cap": 200000,
+          "a0": 105,
+          "shadow_mismatches": 0,
+          "runtime_error": null,
+          "elapsed_sec": 4.9826,
+          "ms_per_win": 5.7536,
+          "win_per_s": 173.81,
+          "inst_per_s": 491.71,
+          "min_margin_info": {
+            "min_margin": 5.918,
+            "margin_check_windows": 866,
+            "margin_check_sampled": false,
+            "margin_nonpos_count": 0,
+            "worst_window_idx": 0
+          }
+        },
+        "p7075_julian": {
+          "windows": 4484,
+          "retired_insts": 14126,
+          "ipc": 3.15,
+          "halted": true,
+          "truncated": false,
+          "max_windows_cap": 200000,
+          "a0": 1970154844,
+          "shadow_mismatches": 0,
+          "runtime_error": null,
+          "elapsed_sec": 25.6626,
+          "ms_per_win": 5.7231,
+          "win_per_s": 174.73,
+          "inst_per_s": 550.45,
+          "min_margin_info": {
+            "min_margin": 2.8027,
+            "margin_check_windows": 4484,
+            "margin_check_sampled": false,
+            "margin_nonpos_count": 0,
+            "worst_window_idx": 776
+          }
+        },
+        "p1219_nqueens": {
+          "windows": 2000,
+          "retired_insts": 5007,
+          "ipc": 2.503,
+          "halted": false,
+          "truncated": true,
+          "max_windows_cap": 2000,
+          "a0": 8,
+          "shadow_mismatches": 0,
+          "runtime_error": null,
+          "elapsed_sec": 11.3915,
+          "ms_per_win": 5.6958,
+          "win_per_s": 175.57,
+          "inst_per_s": 439.54,
+          "min_margin_info": {
+            "min_margin": 4.5312,
+            "margin_check_windows": 8192,
+            "margin_check_sampled": true,
+            "margin_nonpos_count": 0,
+            "worst_window_idx": 39152
+          }
+        },
+        "p18118_bomb": {
+          "windows": 2000,
+          "retired_insts": 4999,
+          "ipc": 2.499,
+          "halted": false,
+          "truncated": true,
+          "max_windows_cap": 2000,
+          "a0": 0,
+          "shadow_mismatches": 0,
+          "runtime_error": null,
+          "elapsed_sec": 11.392,
+          "ms_per_win": 5.696,
+          "win_per_s": 175.56,
+          "inst_per_s": 438.82,
+          "min_margin_info": {
+            "min_margin": 0.6504,
+            "margin_check_windows": 8192,
+            "margin_check_sampled": true,
+            "margin_nonpos_count": 0,
+            "worst_window_idx": 250
+          }
+        }
+      }
+    },
+    "D1_cg_zerosync_fused_fp32": {
+      "status": "ok",
+      "precision_key": "fp32",
+      "setup": {
+        "setup_ms": 480.51
+      },
+      "micro_ms_per_win": 6.4929,
+      "elfs": {
+        "quicksort": {
+          "windows": 866,
+          "retired_insts": 2450,
+          "ipc": 2.829,
+          "halted": true,
+          "truncated": false,
+          "max_windows_cap": 200000,
+          "a0": 105,
+          "shadow_mismatches": 0,
+          "runtime_error": null,
+          "elapsed_sec": 5.6261,
+          "ms_per_win": 6.4967,
+          "win_per_s": 153.92,
+          "inst_per_s": 435.47,
+          "min_margin_info": {
+            "min_margin": 5.9168,
+            "margin_check_windows": 866,
+            "margin_check_sampled": false,
+            "margin_nonpos_count": 0,
+            "worst_window_idx": 0
+          }
+        },
+        "p7075_julian": {
+          "windows": 4484,
+          "retired_insts": 14126,
+          "ipc": 3.15,
+          "halted": true,
+          "truncated": false,
+          "max_windows_cap": 200000,
+          "a0": 1970154844,
+          "shadow_mismatches": 0,
+          "runtime_error": null,
+          "elapsed_sec": 29.1329,
+          "ms_per_win": 6.4971,
+          "win_per_s": 153.92,
+          "inst_per_s": 484.88,
+          "min_margin_info": {
+            "min_margin": 2.8063,
+            "margin_check_windows": 4484,
+            "margin_check_sampled": false,
+            "margin_nonpos_count": 0,
+            "worst_window_idx": 776
+          }
+        },
+        "p1219_nqueens": {
+          "windows": 2000,
+          "retired_insts": 5007,
+          "ipc": 2.503,
+          "halted": false,
+          "truncated": true,
+          "max_windows_cap": 2000,
+          "a0": 8,
+          "shadow_mismatches": 0,
+          "runtime_error": null,
+          "elapsed_sec": 12.9359,
+          "ms_per_win": 6.468,
+          "win_per_s": 154.61,
+          "inst_per_s": 387.06,
+          "min_margin_info": {
+            "min_margin": 4.5221,
+            "margin_check_windows": 8192,
+            "margin_check_sampled": true,
+            "margin_nonpos_count": 0,
+            "worst_window_idx": 39152
+          }
+        },
+        "p18118_bomb": {
+          "windows": 2000,
+          "retired_insts": 4999,
+          "ipc": 2.499,
+          "halted": false,
+          "truncated": true,
+          "max_windows_cap": 2000,
+          "a0": 0,
+          "shadow_mismatches": 0,
+          "runtime_error": null,
+          "elapsed_sec": 12.9571,
+          "ms_per_win": 6.4786,
+          "win_per_s": 154.36,
+          "inst_per_s": 385.81,
+          "min_margin_info": {
+            "min_margin": 0.6354,
+            "margin_check_windows": 8192,
+            "margin_check_sampled": true,
+            "margin_nonpos_count": 0,
+            "worst_window_idx": 250
+          }
+        }
+      }
+    },
+    "D2_cg_zerosync_fused_fp16_amp": {
+      "status": "ok",
+      "precision_key": "fp16_amp",
+      "setup": {
+        "setup_ms": 147.63
+      },
+      "micro_ms_per_win": 5.5658,
+      "elfs": {
+        "quicksort": {
+          "windows": 866,
+          "retired_insts": 2450,
+          "ipc": 2.829,
+          "halted": true,
+          "truncated": false,
+          "max_windows_cap": 200000,
+          "a0": 105,
+          "shadow_mismatches": 0,
+          "runtime_error": null,
+          "elapsed_sec": 4.8241,
+          "ms_per_win": 5.5705,
+          "win_per_s": 179.52,
+          "inst_per_s": 507.87,
+          "min_margin_info": {
+            "min_margin": 5.9141,
+            "margin_check_windows": 866,
+            "margin_check_sampled": false,
+            "margin_nonpos_count": 0,
+            "worst_window_idx": 0
+          }
+        },
+        "p7075_julian": {
+          "windows": 4484,
+          "retired_insts": 14126,
+          "ipc": 3.15,
+          "halted": true,
+          "truncated": false,
+          "max_windows_cap": 200000,
+          "a0": 1970154844,
+          "shadow_mismatches": 0,
+          "runtime_error": null,
+          "elapsed_sec": 24.9759,
+          "ms_per_win": 5.57,
+          "win_per_s": 179.53,
+          "inst_per_s": 565.59,
+          "min_margin_info": {
+            "min_margin": 2.8066,
+            "margin_check_windows": 4484,
+            "margin_check_sampled": false,
+            "margin_nonpos_count": 0,
+            "worst_window_idx": 776
+          }
+        },
+        "p1219_nqueens": {
+          "windows": 2000,
+          "retired_insts": 5007,
+          "ipc": 2.503,
+          "halted": false,
+          "truncated": true,
+          "max_windows_cap": 2000,
+          "a0": 8,
+          "shadow_mismatches": 0,
+          "runtime_error": null,
+          "elapsed_sec": 11.1496,
+          "ms_per_win": 5.5748,
+          "win_per_s": 179.38,
+          "inst_per_s": 449.08,
+          "min_margin_info": {
+            "min_margin": 4.5,
+            "margin_check_windows": 8192,
+            "margin_check_sampled": true,
+            "margin_nonpos_count": 0,
+            "worst_window_idx": 39152
+          }
+        },
+        "p18118_bomb": {
+          "windows": 2000,
+          "retired_insts": 4999,
+          "ipc": 2.499,
+          "halted": false,
+          "truncated": true,
+          "max_windows_cap": 2000,
+          "a0": 0,
+          "shadow_mismatches": 0,
+          "runtime_error": null,
+          "elapsed_sec": 11.1724,
+          "ms_per_win": 5.5862,
+          "win_per_s": 179.01,
+          "inst_per_s": 447.44,
+          "min_margin_info": {
+            "min_margin": 0.6504,
+            "margin_check_windows": 8192,
+            "margin_check_sampled": true,
+            "margin_nonpos_count": 0,
+            "worst_window_idx": 250
+          }
+        }
+      }
+    },
+    "D3_cg_zerosync_fused_fp16_pure": {
+      "status": "ok",
+      "precision_key": "fp16_pure",
+      "setup": {
+        "setup_ms": 133.9
+      },
+      "micro_ms_per_win": 5.5564,
+      "elfs": {
+        "quicksort": {
+          "windows": 866,
+          "retired_insts": 2450,
+          "ipc": 2.829,
+          "halted": true,
+          "truncated": false,
+          "max_windows_cap": 200000,
+          "a0": 105,
+          "shadow_mismatches": 0,
+          "runtime_error": null,
+          "elapsed_sec": 4.8148,
+          "ms_per_win": 5.5598,
+          "win_per_s": 179.86,
+          "inst_per_s": 508.85,
+          "min_margin_info": {
+            "min_margin": 5.918,
+            "margin_check_windows": 866,
+            "margin_check_sampled": false,
+            "margin_nonpos_count": 0,
+            "worst_window_idx": 0
+          }
+        },
+        "p7075_julian": {
+          "windows": 4484,
+          "retired_insts": 14126,
+          "ipc": 3.15,
+          "halted": true,
+          "truncated": false,
+          "max_windows_cap": 200000,
+          "a0": 1970154844,
+          "shadow_mismatches": 0,
+          "runtime_error": null,
+          "elapsed_sec": 24.9261,
+          "ms_per_win": 5.5589,
+          "win_per_s": 179.89,
+          "inst_per_s": 566.72,
+          "min_margin_info": {
+            "min_margin": 2.8027,
+            "margin_check_windows": 4484,
+            "margin_check_sampled": false,
+            "margin_nonpos_count": 0,
+            "worst_window_idx": 776
+          }
+        },
+        "p1219_nqueens": {
+          "windows": 2000,
+          "retired_insts": 5007,
+          "ipc": 2.503,
+          "halted": false,
+          "truncated": true,
+          "max_windows_cap": 2000,
+          "a0": 8,
+          "shadow_mismatches": 0,
+          "runtime_error": null,
+          "elapsed_sec": 11.1459,
+          "ms_per_win": 5.5729,
+          "win_per_s": 179.44,
+          "inst_per_s": 449.23,
+          "min_margin_info": {
+            "min_margin": 4.5312,
+            "margin_check_windows": 8192,
+            "margin_check_sampled": true,
+            "margin_nonpos_count": 0,
+            "worst_window_idx": 39152
+          }
+        },
+        "p18118_bomb": {
+          "windows": 2000,
+          "retired_insts": 4999,
+          "ipc": 2.499,
+          "halted": false,
+          "truncated": true,
+          "max_windows_cap": 2000,
+          "a0": 0,
+          "shadow_mismatches": 0,
+          "runtime_error": null,
+          "elapsed_sec": 11.1446,
+          "ms_per_win": 5.5723,
+          "win_per_s": 179.46,
+          "inst_per_s": 448.56,
+          "min_margin_info": {
+            "min_margin": 0.6504,
+            "margin_check_windows": 8192,
+            "margin_check_sampled": true,
+            "margin_nonpos_count": 0,
+            "worst_window_idx": 250
+          }
+        }
+      }
+    },
+    "E1_compile_reduce_overhead_fp32": {
+      "status": "ok",
+      "precision_key": "fp32",
+      "setup": {
+        "compile_warmup_sec": 24.108
+      },
+      "micro_ms_per_win": 4.6853,
+      "elfs": {
+        "quicksort": {
+          "windows": 866,
+          "retired_insts": 2450,
+          "ipc": 2.829,
+          "halted": true,
+          "truncated": false,
+          "max_windows_cap": 200000,
+          "a0": 105,
+          "shadow_mismatches": 0,
+          "runtime_error": null,
+          "elapsed_sec": 3.9722,
+          "ms_per_win": 4.5868,
+          "win_per_s": 218.02,
+          "inst_per_s": 616.79,
+          "min_margin_info": {
+            "min_margin": 5.9168,
+            "margin_check_windows": 866,
+            "margin_check_sampled": false,
+            "margin_nonpos_count": 0,
+            "worst_window_idx": 0
+          }
+        },
+        "p7075_julian": {
+          "windows": 4484,
+          "retired_insts": 14126,
+          "ipc": 3.15,
+          "halted": true,
+          "truncated": false,
+          "max_windows_cap": 200000,
+          "a0": 1970154844,
+          "shadow_mismatches": 0,
+          "runtime_error": null,
+          "elapsed_sec": 20.6907,
+          "ms_per_win": 4.6143,
+          "win_per_s": 216.72,
+          "inst_per_s": 682.72,
+          "min_margin_info": {
+            "min_margin": 2.8063,
+            "margin_check_windows": 4484,
+            "margin_check_sampled": false,
+            "margin_nonpos_count": 0,
+            "worst_window_idx": 776
+          }
+        },
+        "p1219_nqueens": {
+          "windows": 2000,
+          "retired_insts": 5007,
+          "ipc": 2.503,
+          "halted": false,
+          "truncated": true,
+          "max_windows_cap": 2000,
+          "a0": 8,
+          "shadow_mismatches": 0,
+          "runtime_error": null,
+          "elapsed_sec": 9.231,
+          "ms_per_win": 4.6155,
+          "win_per_s": 216.66,
+          "inst_per_s": 542.41,
+          "min_margin_info": {
+            "min_margin": 4.5221,
+            "margin_check_windows": 8192,
+            "margin_check_sampled": true,
+            "margin_nonpos_count": 0,
+            "worst_window_idx": 39152
+          }
+        },
+        "p18118_bomb": {
+          "windows": 2000,
+          "retired_insts": 4999,
+          "ipc": 2.499,
+          "halted": false,
+          "truncated": true,
+          "max_windows_cap": 2000,
+          "a0": 0,
+          "shadow_mismatches": 0,
+          "runtime_error": null,
+          "elapsed_sec": 9.234,
+          "ms_per_win": 4.617,
+          "win_per_s": 216.59,
+          "inst_per_s": 541.37,
+          "min_margin_info": {
+            "min_margin": 0.6354,
+            "margin_check_windows": 8192,
+            "margin_check_sampled": true,
+            "margin_nonpos_count": 0,
+            "worst_window_idx": 250
+          }
+        }
+      }
+    },
+    "E2_compile_reduce_overhead_fp16_amp": {
+      "status": "ok",
+      "precision_key": "fp16_amp",
+      "setup": {
+        "compile_warmup_sec": 22.708
+      },
+      "micro_ms_per_win": 3.5801,
+      "elfs": {
+        "quicksort": {
+          "windows": 866,
+          "retired_insts": 2450,
+          "ipc": 2.829,
+          "halted": true,
+          "truncated": false,
+          "max_windows_cap": 200000,
+          "a0": 105,
+          "shadow_mismatches": 0,
+          "runtime_error": null,
+          "elapsed_sec": 3.042,
+          "ms_per_win": 3.5127,
+          "win_per_s": 284.68,
+          "inst_per_s": 805.39,
+          "min_margin_info": {
+            "min_margin": 5.9141,
+            "margin_check_windows": 866,
+            "margin_check_sampled": false,
+            "margin_nonpos_count": 0,
+            "worst_window_idx": 0
+          }
+        },
+        "p7075_julian": {
+          "windows": 4484,
+          "retired_insts": 14126,
+          "ipc": 3.15,
+          "halted": true,
+          "truncated": false,
+          "max_windows_cap": 200000,
+          "a0": 1970154844,
+          "shadow_mismatches": 0,
+          "runtime_error": null,
+          "elapsed_sec": 15.8274,
+          "ms_per_win": 3.5298,
+          "win_per_s": 283.31,
+          "inst_per_s": 892.5,
+          "min_margin_info": {
+            "min_margin": 2.8066,
+            "margin_check_windows": 4484,
+            "margin_check_sampled": false,
+            "margin_nonpos_count": 0,
+            "worst_window_idx": 776
+          }
+        },
+        "p1219_nqueens": {
+          "windows": 2000,
+          "retired_insts": 5007,
+          "ipc": 2.503,
+          "halted": false,
+          "truncated": true,
+          "max_windows_cap": 2000,
+          "a0": 8,
+          "shadow_mismatches": 0,
+          "runtime_error": null,
+          "elapsed_sec": 7.0598,
+          "ms_per_win": 3.5299,
+          "win_per_s": 283.29,
+          "inst_per_s": 709.22,
+          "min_margin_info": {
+            "min_margin": 4.5,
+            "margin_check_windows": 8192,
+            "margin_check_sampled": true,
+            "margin_nonpos_count": 0,
+            "worst_window_idx": 39152
+          }
+        },
+        "p18118_bomb": {
+          "windows": 2000,
+          "retired_insts": 4999,
+          "ipc": 2.499,
+          "halted": false,
+          "truncated": true,
+          "max_windows_cap": 2000,
+          "a0": 0,
+          "shadow_mismatches": 0,
+          "runtime_error": null,
+          "elapsed_sec": 7.0616,
+          "ms_per_win": 3.5308,
+          "win_per_s": 283.22,
+          "inst_per_s": 707.92,
+          "min_margin_info": {
+            "min_margin": 0.6504,
+            "margin_check_windows": 8192,
+            "margin_check_sampled": true,
+            "margin_nonpos_count": 0,
+            "worst_window_idx": 250
+          }
+        }
+      }
+    },
+    "E3_compile_reduce_overhead_fp16_pure": {
+      "status": "ok",
+      "precision_key": "fp16_pure",
+      "setup": {
+        "compile_warmup_sec": 19.513
+      },
+      "micro_ms_per_win": 2.9294,
+      "elfs": {
+        "quicksort": {
+          "windows": 866,
+          "retired_insts": 2450,
+          "ipc": 2.829,
+          "halted": true,
+          "truncated": false,
+          "max_windows_cap": 200000,
+          "a0": 105,
+          "shadow_mismatches": 0,
+          "runtime_error": null,
+          "elapsed_sec": 2.38,
+          "ms_per_win": 2.7483,
+          "win_per_s": 363.86,
+          "inst_per_s": 1029.41,
+          "min_margin_info": {
+            "min_margin": 5.918,
+            "margin_check_windows": 866,
+            "margin_check_sampled": false,
+            "margin_nonpos_count": 0,
+            "worst_window_idx": 0
+          }
+        },
+        "p7075_julian": {
+          "windows": 4484,
+          "retired_insts": 14126,
+          "ipc": 3.15,
+          "halted": true,
+          "truncated": false,
+          "max_windows_cap": 200000,
+          "a0": 1970154844,
+          "shadow_mismatches": 0,
+          "runtime_error": null,
+          "elapsed_sec": 12.3327,
+          "ms_per_win": 2.7504,
+          "win_per_s": 363.59,
+          "inst_per_s": 1145.41,
+          "min_margin_info": {
+            "min_margin": 2.8027,
+            "margin_check_windows": 4484,
+            "margin_check_sampled": false,
+            "margin_nonpos_count": 0,
+            "worst_window_idx": 776
+          }
+        },
+        "p1219_nqueens": {
+          "windows": 2000,
+          "retired_insts": 5007,
+          "ipc": 2.503,
+          "halted": false,
+          "truncated": true,
+          "max_windows_cap": 2000,
+          "a0": 8,
+          "shadow_mismatches": 0,
+          "runtime_error": null,
+          "elapsed_sec": 5.497,
+          "ms_per_win": 2.7485,
+          "win_per_s": 363.84,
+          "inst_per_s": 910.87,
+          "min_margin_info": {
+            "min_margin": 4.5312,
+            "margin_check_windows": 8192,
+            "margin_check_sampled": true,
+            "margin_nonpos_count": 0,
+            "worst_window_idx": 39152
+          }
+        },
+        "p18118_bomb": {
+          "windows": 2000,
+          "retired_insts": 4999,
+          "ipc": 2.499,
+          "halted": false,
+          "truncated": true,
+          "max_windows_cap": 2000,
+          "a0": 0,
+          "shadow_mismatches": 0,
+          "runtime_error": null,
+          "elapsed_sec": 5.4984,
+          "ms_per_win": 2.7492,
+          "win_per_s": 363.75,
+          "inst_per_s": 909.18,
+          "min_margin_info": {
+            "min_margin": 0.6504,
+            "margin_check_windows": 8192,
+            "margin_check_sampled": true,
+            "margin_nonpos_count": 0,
+            "worst_window_idx": 250
+          }
+        }
+      }
+    }
+  },
+  "native_cuda_modes": {
+    "F1_lainv_cli_fp16": {
+      "quicksort": {
+        "shadow_on": {
+          "raw_line": "[Lain-V Rust+CUDA Fp16] elf=examples/build/quicksort.elf gpu='NVIDIA GeForce RTX 2060 SUPER' grid=102 init=126.4ms backend_id=1 | windows=866 (cpu=866 mdu_ops=0) cycles=2450 ipc=2.83 | wall_s=1.692 (1.954 ms/win, 512 win/s, ips=1448) | halted=true final_pc=0x0000000c a0=105 shadow_mismatches=0 idle_pauses=0 idle_ms=0",
+          "windows": 866,
+          "retired_insts": 2450,
+          "ipc": 2.83,
+          "elapsed_sec": 1.692,
+          "ms_per_win": 1.954,
+          "win_per_s": 512.0,
+          "inst_per_s": 1448.0,
+          "init_ms": 126.4,
+          "grid_blocks": 102,
+          "shadow_mismatches": 0,
+          "halted": true,
+          "a0": 105,
+          "backend_id": 1,
+          "subprocess_wall_sec": 1.9134,
+          "returncode": 0
+        },
+        "shadow_off": {
+          "raw_line": "[Lain-V Rust+CUDA Fp16] elf=examples/build/quicksort.elf gpu='NVIDIA GeForce RTX 2060 SUPER' grid=102 init=131.3ms backend_id=1 | windows=866 (cpu=866 mdu_ops=0) cycles=2450 ipc=2.83 | wall_s=1.692 (1.954 ms/win, 512 win/s, ips=1448) | halted=true final_pc=0x0000000c a0=105 shadow_mismatches=0 idle_pauses=0 idle_ms=0",
+          "windows": 866,
+          "retired_insts": 2450,
+          "ipc": 2.83,
+          "elapsed_sec": 1.692,
+          "ms_per_win": 1.954,
+          "win_per_s": 512.0,
+          "inst_per_s": 1448.0,
+          "init_ms": 131.3,
+          "grid_blocks": 102,
+          "shadow_mismatches": 0,
+          "halted": true,
+          "a0": 105,
+          "backend_id": 1,
+          "subprocess_wall_sec": 1.9192,
+          "returncode": 0
+        },
+        "shadow_delta_exact_wall_us_per_win": 0.0,
+        "shadow_pct_exact_wall": 0.0,
+        "shadow_delta_us_per_win": 0.0,
+        "shadow_pct_of_total": 0.0
+      },
+      "p7075_julian": {
+        "shadow_on": {
+          "raw_line": "[Lain-V Rust+CUDA Fp16] elf=examples/oi/build/rv32i/p7075_julian.elf gpu='NVIDIA GeForce RTX 2060 SUPER' grid=102 init=133.2ms backend_id=1 | windows=4484 (cpu=4484 mdu_ops=0) cycles=14126 ipc=3.15 | wall_s=8.764 (1.954 ms/win, 512 win/s, ips=1612) | halted=true final_pc=0x0000000c a0=1970154844 shadow_mismatches=0 idle_pauses=0 idle_ms=0",
+          "windows": 4484,
+          "retired_insts": 14126,
+          "ipc": 3.15,
+          "elapsed_sec": 8.764,
+          "ms_per_win": 1.954,
+          "win_per_s": 512.0,
+          "inst_per_s": 1612.0,
+          "init_ms": 133.2,
+          "grid_blocks": 102,
+          "shadow_mismatches": 0,
+          "halted": true,
+          "a0": 1970154844,
+          "backend_id": 1,
+          "subprocess_wall_sec": 8.994,
+          "returncode": 0
+        },
+        "shadow_off": {
+          "raw_line": "[Lain-V Rust+CUDA Fp16] elf=examples/oi/build/rv32i/p7075_julian.elf gpu='NVIDIA GeForce RTX 2060 SUPER' grid=102 init=126.3ms backend_id=1 | windows=4484 (cpu=4484 mdu_ops=0) cycles=14126 ipc=3.15 | wall_s=8.804 (1.963 ms/win, 509 win/s, ips=1604) | halted=true final_pc=0x0000000c a0=1970154844 shadow_mismatches=0 idle_pauses=0 idle_ms=0",
+          "windows": 4484,
+          "retired_insts": 14126,
+          "ipc": 3.15,
+          "elapsed_sec": 8.804,
+          "ms_per_win": 1.963,
+          "win_per_s": 509.0,
+          "inst_per_s": 1604.0,
+          "init_ms": 126.3,
+          "grid_blocks": 102,
+          "shadow_mismatches": 0,
+          "halted": true,
+          "a0": 1970154844,
+          "backend_id": 1,
+          "subprocess_wall_sec": 9.0279,
+          "returncode": 0
+        },
+        "shadow_delta_exact_wall_us_per_win": -8.921,
+        "shadow_pct_exact_wall": -0.4564,
+        "shadow_delta_us_per_win": -9.0,
+        "shadow_pct_of_total": -0.4606
+      },
+      "p1219_nqueens": {
+        "shadow_on": {
+          "raw_line": "[Lain-V Rust+CUDA Fp16] elf=examples/oi/build/rv32i/p1219_nqueens.elf gpu='NVIDIA GeForce RTX 2060 SUPER' grid=102 init=132.1ms backend_id=1 | windows=58225 (cpu=58225 mdu_ops=0) cycles=143245 ipc=2.46 | wall_s=114.883 (1.973 ms/win, 507 win/s, ips=1247) | halted=true final_pc=0x0000000c a0=92 shadow_mismatches=0 idle_pauses=0 idle_ms=0",
+          "windows": 58225,
+          "retired_insts": 143245,
+          "ipc": 2.46,
+          "elapsed_sec": 114.883,
+          "ms_per_win": 1.973,
+          "win_per_s": 507.0,
+          "inst_per_s": 1247.0,
+          "init_ms": 132.1,
+          "grid_blocks": 102,
+          "shadow_mismatches": 0,
+          "halted": true,
+          "a0": 92,
+          "backend_id": 1,
+          "subprocess_wall_sec": 115.1079,
+          "returncode": 0
+        },
+        "shadow_off": {
+          "raw_line": "[Lain-V Rust+CUDA Fp16] elf=examples/oi/build/rv32i/p1219_nqueens.elf gpu='NVIDIA GeForce RTX 2060 SUPER' grid=102 init=123.3ms backend_id=1 | windows=58225 (cpu=58225 mdu_ops=0) cycles=143245 ipc=2.46 | wall_s=115.798 (1.989 ms/win, 503 win/s, ips=1237) | halted=true final_pc=0x0000000c a0=92 shadow_mismatches=0 idle_pauses=0 idle_ms=0",
+          "windows": 58225,
+          "retired_insts": 143245,
+          "ipc": 2.46,
+          "elapsed_sec": 115.798,
+          "ms_per_win": 1.989,
+          "win_per_s": 503.0,
+          "inst_per_s": 1237.0,
+          "init_ms": 123.3,
+          "grid_blocks": 102,
+          "shadow_mismatches": 0,
+          "halted": true,
+          "a0": 92,
+          "backend_id": 1,
+          "subprocess_wall_sec": 116.022,
+          "returncode": 0
+        },
+        "shadow_delta_exact_wall_us_per_win": -15.715,
+        "shadow_pct_exact_wall": -0.7965,
+        "shadow_delta_us_per_win": -16.0,
+        "shadow_pct_of_total": -0.8109
+      },
+      "p18118_bomb": {
+        "shadow_on": {
+          "raw_line": "[Lain-V Rust+CUDA Fp16] elf=examples/oi/build/rv32i/p18118_bomb.elf gpu='NVIDIA GeForce RTX 2060 SUPER' grid=102 init=126.7ms backend_id=1 | windows=35395 (cpu=35395 mdu_ops=0) cycles=92229 ipc=2.61 | wall_s=70.520 (1.992 ms/win, 502 win/s, ips=1308) | halted=true final_pc=0x0000000c a0=1998231508 shadow_mismatches=0 idle_pauses=0 idle_ms=0",
+          "windows": 35395,
+          "retired_insts": 92229,
+          "ipc": 2.61,
+          "elapsed_sec": 70.52,
+          "ms_per_win": 1.992,
+          "win_per_s": 502.0,
+          "inst_per_s": 1308.0,
+          "init_ms": 126.7,
+          "grid_blocks": 102,
+          "shadow_mismatches": 0,
+          "halted": true,
+          "a0": 1998231508,
+          "backend_id": 1,
+          "subprocess_wall_sec": 70.7462,
+          "returncode": 0
+        },
+        "shadow_off": {
+          "raw_line": "[Lain-V Rust+CUDA Fp16] elf=examples/oi/build/rv32i/p18118_bomb.elf gpu='NVIDIA GeForce RTX 2060 SUPER' grid=102 init=136.7ms backend_id=1 | windows=35395 (cpu=35395 mdu_ops=0) cycles=92229 ipc=2.61 | wall_s=70.821 (2.001 ms/win, 500 win/s, ips=1302) | halted=true final_pc=0x0000000c a0=1998231508 shadow_mismatches=0 idle_pauses=0 idle_ms=0",
+          "windows": 35395,
+          "retired_insts": 92229,
+          "ipc": 2.61,
+          "elapsed_sec": 70.821,
+          "ms_per_win": 2.001,
+          "win_per_s": 500.0,
+          "inst_per_s": 1302.0,
+          "init_ms": 136.7,
+          "grid_blocks": 102,
+          "shadow_mismatches": 0,
+          "halted": true,
+          "a0": 1998231508,
+          "backend_id": 1,
+          "subprocess_wall_sec": 71.0508,
+          "returncode": 0
+        },
+        "shadow_delta_exact_wall_us_per_win": -8.504,
+        "shadow_pct_exact_wall": -0.4268,
+        "shadow_delta_us_per_win": -9.0,
+        "shadow_pct_of_total": -0.4518
+      }
+    },
+    "F2_lainv_cli_w8a16": {
+      "quicksort": {
+        "shadow_on": {
+          "raw_line": "[Lain-V Rust+CUDA W8A16] elf=examples/build/quicksort.elf gpu='NVIDIA GeForce RTX 2060 SUPER' grid=136 init=141.6ms backend_id=2 | windows=866 (cpu=866 mdu_ops=0) cycles=2450 ipc=2.83 | wall_s=1.643 (1.897 ms/win, 527 win/s, ips=1491) | halted=true final_pc=0x0000000c a0=105 shadow_mismatches=0 idle_pauses=0 idle_ms=0",
+          "windows": 866,
+          "retired_insts": 2450,
+          "ipc": 2.83,
+          "elapsed_sec": 1.643,
+          "ms_per_win": 1.897,
+          "win_per_s": 527.0,
+          "inst_per_s": 1491.0,
+          "init_ms": 141.6,
+          "grid_blocks": 136,
+          "shadow_mismatches": 0,
+          "halted": true,
+          "a0": 105,
+          "backend_id": 2,
+          "subprocess_wall_sec": 1.8808,
+          "returncode": 0
+        },
+        "shadow_off": {
+          "raw_line": "[Lain-V Rust+CUDA W8A16] elf=examples/build/quicksort.elf gpu='NVIDIA GeForce RTX 2060 SUPER' grid=136 init=134.7ms backend_id=2 | windows=866 (cpu=866 mdu_ops=0) cycles=2450 ipc=2.83 | wall_s=1.642 (1.896 ms/win, 527 win/s, ips=1492) | halted=true final_pc=0x0000000c a0=105 shadow_mismatches=0 idle_pauses=0 idle_ms=0",
+          "windows": 866,
+          "retired_insts": 2450,
+          "ipc": 2.83,
+          "elapsed_sec": 1.642,
+          "ms_per_win": 1.896,
+          "win_per_s": 527.0,
+          "inst_per_s": 1492.0,
+          "init_ms": 134.7,
+          "grid_blocks": 136,
+          "shadow_mismatches": 0,
+          "halted": true,
+          "a0": 105,
+          "backend_id": 2,
+          "subprocess_wall_sec": 1.8708,
+          "returncode": 0
+        },
+        "shadow_delta_exact_wall_us_per_win": 1.155,
+        "shadow_pct_exact_wall": 0.0609,
+        "shadow_delta_us_per_win": 1.0,
+        "shadow_pct_of_total": 0.0527
+      },
+      "p7075_julian": {
+        "shadow_on": {
+          "raw_line": "[Lain-V Rust+CUDA W8A16] elf=examples/oi/build/rv32i/p7075_julian.elf gpu='NVIDIA GeForce RTX 2060 SUPER' grid=136 init=125.3ms backend_id=2 | windows=4484 (cpu=4484 mdu_ops=0) cycles=14126 ipc=3.15 | wall_s=8.501 (1.896 ms/win, 527 win/s, ips=1662) | halted=true final_pc=0x0000000c a0=1970154844 shadow_mismatches=0 idle_pauses=0 idle_ms=0",
+          "windows": 4484,
+          "retired_insts": 14126,
+          "ipc": 3.15,
+          "elapsed_sec": 8.501,
+          "ms_per_win": 1.896,
+          "win_per_s": 527.0,
+          "inst_per_s": 1662.0,
+          "init_ms": 125.3,
+          "grid_blocks": 136,
+          "shadow_mismatches": 0,
+          "halted": true,
+          "a0": 1970154844,
+          "backend_id": 2,
+          "subprocess_wall_sec": 8.7261,
+          "returncode": 0
+        },
+        "shadow_off": {
+          "raw_line": "[Lain-V Rust+CUDA W8A16] elf=examples/oi/build/rv32i/p7075_julian.elf gpu='NVIDIA GeForce RTX 2060 SUPER' grid=136 init=122.9ms backend_id=2 | windows=4484 (cpu=4484 mdu_ops=0) cycles=14126 ipc=3.15 | wall_s=8.500 (1.896 ms/win, 528 win/s, ips=1662) | halted=true final_pc=0x0000000c a0=1970154844 shadow_mismatches=0 idle_pauses=0 idle_ms=0",
+          "windows": 4484,
+          "retired_insts": 14126,
+          "ipc": 3.15,
+          "elapsed_sec": 8.5,
+          "ms_per_win": 1.896,
+          "win_per_s": 528.0,
+          "inst_per_s": 1662.0,
+          "init_ms": 122.9,
+          "grid_blocks": 136,
+          "shadow_mismatches": 0,
+          "halted": true,
+          "a0": 1970154844,
+          "backend_id": 2,
+          "subprocess_wall_sec": 8.7118,
+          "returncode": 0
+        },
+        "shadow_delta_exact_wall_us_per_win": 0.223,
+        "shadow_pct_exact_wall": 0.0118,
+        "shadow_delta_us_per_win": 0.0,
+        "shadow_pct_of_total": 0.0
+      },
+      "p1219_nqueens": {
+        "shadow_on": {
+          "raw_line": "[Lain-V Rust+CUDA W8A16] elf=examples/oi/build/rv32i/p1219_nqueens.elf gpu='NVIDIA GeForce RTX 2060 SUPER' grid=136 init=137.5ms backend_id=2 | windows=58225 (cpu=58225 mdu_ops=0) cycles=143245 ipc=2.46 | wall_s=110.381 (1.896 ms/win, 527 win/s, ips=1298) | halted=true final_pc=0x0000000c a0=92 shadow_mismatches=0 idle_pauses=0 idle_ms=0",
+          "windows": 58225,
+          "retired_insts": 143245,
+          "ipc": 2.46,
+          "elapsed_sec": 110.381,
+          "ms_per_win": 1.896,
+          "win_per_s": 527.0,
+          "inst_per_s": 1298.0,
+          "init_ms": 137.5,
+          "grid_blocks": 136,
+          "shadow_mismatches": 0,
+          "halted": true,
+          "a0": 92,
+          "backend_id": 2,
+          "subprocess_wall_sec": 110.615,
+          "returncode": 0
+        },
+        "shadow_off": {
+          "raw_line": "[Lain-V Rust+CUDA W8A16] elf=examples/oi/build/rv32i/p1219_nqueens.elf gpu='NVIDIA GeForce RTX 2060 SUPER' grid=136 init=124.5ms backend_id=2 | windows=58225 (cpu=58225 mdu_ops=0) cycles=143245 ipc=2.46 | wall_s=110.378 (1.896 ms/win, 528 win/s, ips=1298) | halted=true final_pc=0x0000000c a0=92 shadow_mismatches=0 idle_pauses=0 idle_ms=0",
+          "windows": 58225,
+          "retired_insts": 143245,
+          "ipc": 2.46,
+          "elapsed_sec": 110.378,
+          "ms_per_win": 1.896,
+          "win_per_s": 528.0,
+          "inst_per_s": 1298.0,
+          "init_ms": 124.5,
+          "grid_blocks": 136,
+          "shadow_mismatches": 0,
+          "halted": true,
+          "a0": 92,
+          "backend_id": 2,
+          "subprocess_wall_sec": 110.6049,
+          "returncode": 0
+        },
+        "shadow_delta_exact_wall_us_per_win": 0.052,
+        "shadow_pct_exact_wall": 0.0027,
+        "shadow_delta_us_per_win": 0.0,
+        "shadow_pct_of_total": 0.0
+      },
+      "p18118_bomb": {
+        "shadow_on": {
+          "raw_line": "[Lain-V Rust+CUDA W8A16] elf=examples/oi/build/rv32i/p18118_bomb.elf gpu='NVIDIA GeForce RTX 2060 SUPER' grid=136 init=124.1ms backend_id=2 | windows=35395 (cpu=35395 mdu_ops=0) cycles=92229 ipc=2.61 | wall_s=67.109 (1.896 ms/win, 527 win/s, ips=1374) | halted=true final_pc=0x0000000c a0=1998231508 shadow_mismatches=0 idle_pauses=0 idle_ms=0",
+          "windows": 35395,
+          "retired_insts": 92229,
+          "ipc": 2.61,
+          "elapsed_sec": 67.109,
+          "ms_per_win": 1.896,
+          "win_per_s": 527.0,
+          "inst_per_s": 1374.0,
+          "init_ms": 124.1,
+          "grid_blocks": 136,
+          "shadow_mismatches": 0,
+          "halted": true,
+          "a0": 1998231508,
+          "backend_id": 2,
+          "subprocess_wall_sec": 67.331,
+          "returncode": 0
+        },
+        "shadow_off": {
+          "raw_line": "[Lain-V Rust+CUDA W8A16] elf=examples/oi/build/rv32i/p18118_bomb.elf gpu='NVIDIA GeForce RTX 2060 SUPER' grid=136 init=130.6ms backend_id=2 | windows=35395 (cpu=35395 mdu_ops=0) cycles=92229 ipc=2.61 | wall_s=67.099 (1.896 ms/win, 528 win/s, ips=1375) | halted=true final_pc=0x0000000c a0=1998231508 shadow_mismatches=0 idle_pauses=0 idle_ms=0",
+          "windows": 35395,
+          "retired_insts": 92229,
+          "ipc": 2.61,
+          "elapsed_sec": 67.099,
+          "ms_per_win": 1.896,
+          "win_per_s": 528.0,
+          "inst_per_s": 1375.0,
+          "init_ms": 130.6,
+          "grid_blocks": 136,
+          "shadow_mismatches": 0,
+          "halted": true,
+          "a0": 1998231508,
+          "backend_id": 2,
+          "subprocess_wall_sec": 67.326,
+          "returncode": 0
+        },
+        "shadow_delta_exact_wall_us_per_win": 0.283,
+        "shadow_pct_exact_wall": 0.0149,
+        "shadow_delta_us_per_win": 0.0,
+        "shadow_pct_of_total": 0.0
+      }
+    }
+  },
+  "margins_by_precision": {
+    "fp32": {
+      "quicksort": {
+        "min_margin": 5.9168,
+        "margin_check_windows": 866,
+        "margin_check_sampled": false,
+        "margin_nonpos_count": 0,
+        "worst_window_idx": 0
+      },
+      "p7075_julian": {
+        "min_margin": 2.8063,
+        "margin_check_windows": 4484,
+        "margin_check_sampled": false,
+        "margin_nonpos_count": 0,
+        "worst_window_idx": 776
+      },
+      "p1219_nqueens": {
+        "min_margin": 4.5221,
+        "margin_check_windows": 8192,
+        "margin_check_sampled": true,
+        "margin_nonpos_count": 0,
+        "worst_window_idx": 39152
+      },
+      "p18118_bomb": {
+        "min_margin": 0.6354,
+        "margin_check_windows": 8192,
+        "margin_check_sampled": true,
+        "margin_nonpos_count": 0,
+        "worst_window_idx": 250
+      }
+    },
+    "fp16_amp": {
+      "quicksort": {
+        "min_margin": 5.9141,
+        "margin_check_windows": 866,
+        "margin_check_sampled": false,
+        "margin_nonpos_count": 0,
+        "worst_window_idx": 0
+      },
+      "p7075_julian": {
+        "min_margin": 2.8066,
+        "margin_check_windows": 4484,
+        "margin_check_sampled": false,
+        "margin_nonpos_count": 0,
+        "worst_window_idx": 776
+      },
+      "p1219_nqueens": {
+        "min_margin": 4.5,
+        "margin_check_windows": 8192,
+        "margin_check_sampled": true,
+        "margin_nonpos_count": 0,
+        "worst_window_idx": 39152
+      },
+      "p18118_bomb": {
+        "min_margin": 0.6504,
+        "margin_check_windows": 8192,
+        "margin_check_sampled": true,
+        "margin_nonpos_count": 0,
+        "worst_window_idx": 250
+      }
+    },
+    "fp16_pure": {
+      "quicksort": {
+        "min_margin": 5.918,
+        "margin_check_windows": 866,
+        "margin_check_sampled": false,
+        "margin_nonpos_count": 0,
+        "worst_window_idx": 0
+      },
+      "p7075_julian": {
+        "min_margin": 2.8027,
+        "margin_check_windows": 4484,
+        "margin_check_sampled": false,
+        "margin_nonpos_count": 0,
+        "worst_window_idx": 776
+      },
+      "p1219_nqueens": {
+        "min_margin": 4.5312,
+        "margin_check_windows": 8192,
+        "margin_check_sampled": true,
+        "margin_nonpos_count": 0,
+        "worst_window_idx": 39152
+      },
+      "p18118_bomb": {
+        "min_margin": 0.6504,
+        "margin_check_windows": 8192,
+        "margin_check_sampled": true,
+        "margin_nonpos_count": 0,
+        "worst_window_idx": 250
+      }
+    }
+  }
+}

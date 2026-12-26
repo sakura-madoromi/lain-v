@@ -1,0 +1,10 @@
+[package]
+name = "lainv-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+lainv-soc = { path = "../lainv-soc" }
+lainv-cuda = { path = "../lainv-cuda" }
+serde_json = "1.0"

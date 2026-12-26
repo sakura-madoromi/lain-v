@@ -1,0 +1,23 @@
+[package]
+name = "lainv-observatory"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "lainv_observatory"
+path = "src/lib.rs"
+
+[[bin]]
+name = "lainv-observatory-server"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1.0"
+axum = { version = "0.8", features = ["ws", "json"] }
+futures-util = "0.3"
+lainv-soc = { path = "../lainv-soc" }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1", features = ["full"] }
+tower-http = { version = "0.6", features = ["cors"] }

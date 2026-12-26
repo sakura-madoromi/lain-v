@@ -1,0 +1,511 @@
+@import "tailwindcss";
+
+@theme {
+  --font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei UI", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* =========================================================================
+ * Fluent UI 2 / WinUI 3 Design Tokens (Mica Layered Dual Theme)
+ * ========================================================================= */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Mica layered surfaces */
+  --mica-shell: #202020;
+  --mica-gradient: radial-gradient(ellipse at 12% 0%, rgba(96, 205, 255, 0.06), transparent 55%),
+    radial-gradient(ellipse at 88% 100%, rgba(0, 120, 212, 0.035), transparent 55%);
+  --canvas-bg: #272727;
+  --card-bg: #2d2d2d;
+  --card-bg-elevated: #323232;
+  --card-bg-hover: #353535;
+  --well-bg: #1c1c1c;
+  --well-bg-subtle: rgba(0, 0, 0, 0.24);
+  --nav-hover: rgba(255, 255, 255, 0.06);
+  --nav-active: rgba(255, 255, 255, 0.065);
+  --row-hover: rgba(255, 255, 255, 0.045);
+  --row-selected: rgba(96, 205, 255, 0.12);
+
+  /* Control surfaces & WinUI 3 directional ControlElevationBorder */
+  --control-bg: rgba(255, 255, 255, 0.06);
+  --control-bg-hover: rgba(255, 255, 255, 0.095);
+  --control-bg-active: rgba(255, 255, 255, 0.04);
+  --control-border: rgba(255, 255, 255, 0.07);
+  --control-border-top: rgba(255, 255, 255, 0.11);
+  --control-border-bottom: rgba(255, 255, 255, 0.05);
+  --divider: rgba(255, 255, 255, 0.075);
+  --divider-subtle: rgba(255, 255, 255, 0.05);
+
+  /* Typography — WCAG AA+ contrast */
+  --text-primary: #f3f3f3;
+  --text-secondary: #c2c7d0;
+  --text-muted: #8e95a2;
+  --text-disabled: #686e7a;
+
+  /* Single restrained Fluent 2 Accent */
+  --accent: #60cdff;
+  --accent-hover: #7ad6ff;
+  --accent-fill: #0078d4;
+  --accent-fill-hover: #1a86d9;
+  --accent-fill-active: #006cbe;
+  --accent-on-fill: #ffffff;
+  --accent-soft-bg: rgba(96, 205, 255, 0.12);
+  --accent-soft-border: rgba(96, 205, 255, 0.36);
+
+  /* Semantic StatusBadge tokens */
+  --emerald-fg: #6ccb5f;
+  --emerald-bg: rgba(108, 203, 95, 0.14);
+  --emerald-border: rgba(108, 203, 95, 0.34);
+
+  --amber-fg: #fce100;
+  --amber-text: #f9d849;
+  --amber-bg: rgba(245, 158, 11, 0.15);
+  --amber-border: rgba(245, 158, 11, 0.38);
+
+  --crimson-fg: #ff99a4;
+  --crimson-solid: #e81123;
+  --crimson-bg: rgba(232, 17, 35, 0.16);
+  --crimson-border: rgba(255, 153, 164, 0.38);
+
+  /* Terminal & charts */
+  --term-bg: #181818;
+  --term-text: #e6ebf2;
+  --term-muted: #8e95a2;
+  --chart-grid: rgba(255, 255, 255, 0.08);
+  --chart-zero: #8e95a2;
+  --chart-bg: #1c1c1c;
+
+  /* Lane semantic palette (high readability on dark) */
+  --lane-0: #60cdff;
+  --lane-1: #6ccb5f;
+  --lane-2: #f5b942;
+  --lane-3: #ff8a96;
+
+  /* Elevation shadows */
+  --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.18);
+  --shadow-popover: 0 8px 24px rgba(0, 0, 0, 0.36);
+  --scrollbar-thumb: rgba(255, 255, 255, 0.16);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.28);
+
+  /* Slider tokens */
+  --slider-track: rgba(255, 255, 255, 0.16);
+  --slider-thumb-ring: #3d3d3d;
+
+  /* WinUI 3 / Fluent 2 Motion curves */
+  --ease-decelerate: cubic-bezier(0.1, 0.9, 0.2, 1);
+  --ease-accelerate: cubic-bezier(0.7, 0, 1, 0.5);
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Mica layered surfaces */
+  --mica-shell: #f3f3f3;
+  --mica-gradient: radial-gradient(ellipse at 12% 0%, rgba(0, 103, 192, 0.05), transparent 55%),
+    radial-gradient(ellipse at 88% 100%, rgba(0, 103, 192, 0.03), transparent 55%);
+  --canvas-bg: #f9f9f9;
+  --card-bg: #ffffff;
+  --card-bg-elevated: #ffffff;
+  --card-bg-hover: #f5f7fa;
+  --well-bg: #f0f2f5;
+  --well-bg-subtle: rgba(0, 0, 0, 0.03);
+  --nav-hover: rgba(0, 0, 0, 0.045);
+  --nav-active: rgba(0, 0, 0, 0.055);
+  --row-hover: rgba(0, 0, 0, 0.035);
+  --row-selected: rgba(0, 103, 192, 0.09);
+
+  /* Control surfaces & WinUI 3 directional ControlElevationBorder */
+  --control-bg: #ffffff;
+  --control-bg-hover: #f6f7f9;
+  --control-bg-active: #eef0f3;
+  --control-border: rgba(0, 0, 0, 0.06);
+  --control-border-top: rgba(0, 0, 0, 0.06);
+  --control-border-bottom: rgba(0, 0, 0, 0.14);
+  --divider: rgba(0, 0, 0, 0.075);
+  --divider-subtle: rgba(0, 0, 0, 0.05);
+
+  /* Typography — WCAG AA+ contrast */
+  --text-primary: #1a1a1a;
+  --text-secondary: #525866;
+  --text-muted: #6e7687;
+  --text-disabled: #9aa1ad;
+
+  /* Single restrained Fluent 2 Accent */
+  --accent: #0067c0;
+  --accent-hover: #005a9e;
+  --accent-fill: #0067c0;
+  --accent-fill-hover: #005a9e;
+  --accent-fill-active: #004e8c;
+  --accent-on-fill: #ffffff;
+  --accent-soft-bg: rgba(0, 103, 192, 0.08);
+  --accent-soft-border: rgba(0, 103, 192, 0.28);
+
+  /* Semantic StatusBadge tokens (dark-on-tint pills) */
+  --emerald-fg: #0f7b0f;
+  --emerald-bg: #dff6dd;
+  --emerald-border: rgba(15, 123, 15, 0.24);
+
+  --amber-fg: #9d5d00;
+  --amber-text: #9d5d00;
+  --amber-bg: #fff4ce;
+  --amber-border: rgba(157, 93, 0, 0.24);
+
+  --crimson-fg: #c42b1c;
+  --crimson-solid: #c42b1c;
+  --crimson-bg: #fde7e9;
+  --crimson-border: rgba(196, 43, 28, 0.24);
+
+  /* Terminal & charts */
+  --term-bg: #f4f6f9;
+  --term-text: #1f2937;
+  --term-muted: #6b7280;
+  --chart-grid: rgba(0, 0, 0, 0.08);
+  --chart-zero: #6e7687;
+  --chart-bg: #f5f7fa;
+
+  /* Lane semantic palette (high contrast on light) */
+  --lane-0: #0067c0;
+  --lane-1: #0f7b0f;
+  --lane-2: #c27803;
+  --lane-3: #c42b1c;
+
+  /* Elevation shadows */
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-popover: 0 8px 24px rgba(0, 0, 0, 0.14);
+  --scrollbar-thumb: rgba(0, 0, 0, 0.2);
+  --scrollbar-thumb-hover: rgba(0, 0, 0, 0.34);
+
+  /* Slider tokens */
+  --slider-track: rgba(0, 0, 0, 0.16);
+  --slider-thumb-ring: #ffffff;
+}
+
+/* =========================================================================
+ * Base Layout & Typography
+ * ========================================================================= */
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--mica-shell);
+  background-image: var(--mica-gradient);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+::selection {
+  background: var(--accent-soft-bg);
+  color: var(--text-primary);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.mica-shell {
+  background-color: var(--mica-shell);
+  background-image: var(--mica-gradient);
+}
+
+.mica-canvas {
+  background-color: var(--canvas-bg);
+  border: 1px solid var(--divider);
+  border-radius: 10px;
+}
+
+/* =========================================================================
+ * Fluent 2 Surface Classes (ControlElevationBorder + Sunken Well)
+ * ========================================================================= */
+
+.fluent-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--control-border);
+  border-top-color: var(--control-border-top);
+  border-bottom-color: var(--control-border-bottom);
+  border-radius: 8px;
+  box-shadow: var(--shadow-card);
+}
+
+.fluent-card-interactive {
+  background-color: var(--card-bg);
+  border: 1px solid var(--control-border);
+  border-top-color: var(--control-border-top);
+  border-bottom-color: var(--control-border-bottom);
+  border-radius: 8px;
+  box-shadow: var(--shadow-card);
+  transition:
+    background-color 140ms var(--ease-decelerate),
+    border-color 140ms var(--ease-decelerate),
+    transform 140ms var(--ease-decelerate);
+}
+
+.fluent-card-interactive:hover:not(:disabled) {
+  background-color: var(--card-bg-hover);
+}
+
+.fluent-card-interactive:active:not(:disabled) {
+  transform: scale(0.992);
+}
+
+.fluent-well {
+  background-color: var(--well-bg);
+  border: 1px solid var(--divider-subtle);
+  border-radius: 6px;
+}
+
+.fluent-input {
+  background-color: var(--well-bg);
+  border: 1px solid var(--control-border);
+  border-bottom-color: var(--control-border-bottom);
+  border-radius: 6px;
+  color: var(--text-primary);
+  transition: border-color 140ms var(--ease-decelerate), background-color 140ms var(--ease-decelerate);
+}
+
+.fluent-input:hover:not(:disabled) {
+  border-color: var(--accent-soft-border);
+}
+
+.fluent-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  border-bottom-width: 2px;
+}
+
+.fluent-input::placeholder {
+  color: var(--text-muted);
+}
+
+/* Native select options follow theme */
+select.fluent-input option {
+  background-color: var(--card-bg);
+  color: var(--text-primary);
+}
+
+/* =========================================================================
+ * Fluent 2 ToggleSwitch (hover micro-scale + press horizontal stretch)
+ * ========================================================================= */
+
+.fluent-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 40px;
+  height: 20px;
+  padding: 2px;
+  border-radius: 9999px;
+  border: 1px solid var(--control-border-bottom);
+  background-color: var(--well-bg);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background-color 180ms var(--ease-decelerate),
+    border-color 180ms var(--ease-decelerate);
+}
+
+.fluent-switch[data-checked="true"] {
+  background-color: var(--accent-fill);
+  border-color: var(--accent-fill);
+}
+
+.fluent-switch-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background-color: var(--text-secondary);
+  transform: translateX(0);
+  transition:
+    transform 200ms var(--ease-spring),
+    width 140ms var(--ease-decelerate),
+    background-color 160ms var(--ease-decelerate);
+}
+
+.fluent-switch[data-checked="true"] .fluent-switch-thumb {
+  background-color: #ffffff;
+  transform: translateX(20px);
+}
+
+.fluent-switch:hover .fluent-switch-thumb {
+  transform: translateX(0) scale(1.1);
+}
+
+.fluent-switch[data-checked="true"]:hover .fluent-switch-thumb {
+  transform: translateX(20px) scale(1.1);
+}
+
+.fluent-switch:active .fluent-switch-thumb {
+  width: 18px;
+}
+
+.fluent-switch[data-checked="true"]:active .fluent-switch-thumb {
+  width: 18px;
+  transform: translateX(16px);
+}
+
+/* =========================================================================
+ * Collapsible SettingsExpander (CSS Grid 0fr -> 1fr)
+ * ========================================================================= */
+
+.fluent-expander-grid {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 210ms var(--ease-decelerate),
+    opacity 180ms var(--ease-decelerate);
+}
+
+.fluent-expander-grid[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.fluent-expander-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* =========================================================================
+ * Fluent 2 Range Sliders
+ * ========================================================================= */
+
+input[type="range"].fluent-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--slider-track);
+  height: 4px;
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].fluent-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--accent);
+  border: 3px solid var(--slider-thumb-ring);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+  cursor: pointer;
+  transition: transform 140ms var(--ease-spring), background-color 140ms var(--ease-decelerate);
+}
+
+input[type="range"].fluent-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
+  background: var(--accent-hover);
+}
+
+input[type="range"].fluent-slider::-webkit-slider-thumb:active {
+  transform: scale(0.96);
+}
+
+input[type="range"].fluent-slider::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: var(--accent);
+  border: 3px solid var(--slider-thumb-ring);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+  cursor: pointer;
+}
+
+/* Legacy alias kept harmlessly in case any sibling references it */
+input[type="range"].eda-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--slider-track);
+  height: 4px;
+  border-radius: 9999px;
+  outline: none;
+}
+
+input[type="range"].eda-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--accent);
+  border: 2px solid var(--slider-thumb-ring);
+  cursor: pointer;
+}
+
+/* =========================================================================
+ * Custom Subtle Scrollbars
+ * ========================================================================= */
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* =========================================================================
+ * WinUI 3 / Fluent 2 Transitions
+ * ========================================================================= */
+
+.layer-enter {
+  animation: entranceNavigationTransition 200ms var(--ease-decelerate) both;
+}
+
+@keyframes entranceNavigationTransition {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fluent-popover-enter {
+  animation: fluentPopoverEnter 180ms var(--ease-decelerate) both;
+}
+
+@keyframes fluentPopoverEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

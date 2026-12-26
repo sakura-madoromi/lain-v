@@ -1,0 +1,1457 @@
+{
+  "analysis": "part4_das_subspace",
+  "seed_base": 20260404,
+  "parameterization": "R = torch.linalg.matrix_exp(A - A.T) in O(256), model frozen",
+  "n_train": 1024,
+  "n_test": 512,
+  "carry_c16_site_b0_16": [
+    {
+      "t_loop": 4,
+      "d_sub": 1,
+      "ortho_max_err": 4e-05,
+      "no_iv_bit_iia": 0.0,
+      "no_iv_exact_iia": 0.0,
+      "das_bit_iia": {
+        "n": 512,
+        "estimate": 0.0,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "das_exact_iia": {
+        "n": 512,
+        "k": 0,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.007447
+        ]
+      },
+      "random_ortho_bit_iia_mean": 0.0,
+      "random_ortho_bit_iia_std": 0.0,
+      "random_ortho_exact_iia_mean": 0.0,
+      "token_site": "B_{0,16}"
+    },
+    {
+      "t_loop": 4,
+      "d_sub": 2,
+      "ortho_max_err": 3.6e-05,
+      "no_iv_bit_iia": 0.0,
+      "no_iv_exact_iia": 0.0,
+      "das_bit_iia": {
+        "n": 512,
+        "estimate": 0.0,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "das_exact_iia": {
+        "n": 512,
+        "k": 0,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.007447
+        ]
+      },
+      "random_ortho_bit_iia_mean": 0.0,
+      "random_ortho_bit_iia_std": 0.0,
+      "random_ortho_exact_iia_mean": 0.0,
+      "token_site": "B_{0,16}"
+    },
+    {
+      "t_loop": 4,
+      "d_sub": 4,
+      "ortho_max_err": 2.6e-05,
+      "no_iv_bit_iia": 0.0,
+      "no_iv_exact_iia": 0.0,
+      "das_bit_iia": {
+        "n": 512,
+        "estimate": 0.0,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "das_exact_iia": {
+        "n": 512,
+        "k": 0,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.007447
+        ]
+      },
+      "random_ortho_bit_iia_mean": 0.0,
+      "random_ortho_bit_iia_std": 0.0,
+      "random_ortho_exact_iia_mean": 0.0,
+      "token_site": "B_{0,16}"
+    },
+    {
+      "t_loop": 4,
+      "d_sub": 8,
+      "ortho_max_err": 3.2e-05,
+      "no_iv_bit_iia": 0.0,
+      "no_iv_exact_iia": 0.0,
+      "das_bit_iia": {
+        "n": 512,
+        "estimate": 0.0,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "das_exact_iia": {
+        "n": 512,
+        "k": 0,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.007447
+        ]
+      },
+      "random_ortho_bit_iia_mean": 0.0,
+      "random_ortho_bit_iia_std": 0.0,
+      "random_ortho_exact_iia_mean": 0.0,
+      "token_site": "B_{0,16}"
+    },
+    {
+      "t_loop": 4,
+      "d_sub": 16,
+      "ortho_max_err": 5e-05,
+      "no_iv_bit_iia": 0.0,
+      "no_iv_exact_iia": 0.0,
+      "das_bit_iia": {
+        "n": 512,
+        "estimate": 0.009766,
+        "mean": 0.009766,
+        "std": 0.098434,
+        "median": 0.0,
+        "min": 0.0,
+        "ci95": [
+          0.001953,
+          0.019531
+        ]
+      },
+      "das_exact_iia": {
+        "n": 512,
+        "k": 5,
+        "rate": 0.009766,
+        "ci95": [
+          0.004178,
+          0.022654
+        ]
+      },
+      "random_ortho_bit_iia_mean": 0.0,
+      "random_ortho_bit_iia_std": 0.0,
+      "random_ortho_exact_iia_mean": 0.0,
+      "token_site": "B_{0,16}"
+    },
+    {
+      "t_loop": 6,
+      "d_sub": 1,
+      "ortho_max_err": 2.8e-05,
+      "no_iv_bit_iia": 0.0,
+      "no_iv_exact_iia": 0.0,
+      "das_bit_iia": {
+        "n": 512,
+        "estimate": 0.474609,
+        "mean": 0.474609,
+        "std": 0.499843,
+        "median": 0.0,
+        "min": 0.0,
+        "ci95": [
+          0.431641,
+          0.517578
+        ]
+      },
+      "das_exact_iia": {
+        "n": 512,
+        "k": 243,
+        "rate": 0.474609,
+        "ci95": [
+          0.431706,
+          0.517891
+        ]
+      },
+      "random_ortho_bit_iia_mean": 0.0,
+      "random_ortho_bit_iia_std": 0.0,
+      "random_ortho_exact_iia_mean": 0.0,
+      "token_site": "B_{0,16}"
+    },
+    {
+      "t_loop": 6,
+      "d_sub": 2,
+      "ortho_max_err": 2e-05,
+      "no_iv_bit_iia": 0.0,
+      "no_iv_exact_iia": 0.0,
+      "das_bit_iia": {
+        "n": 512,
+        "estimate": 0.892578,
+        "mean": 0.892578,
+        "std": 0.309952,
+        "median": 1.0,
+        "min": 0.0,
+        "ci95": [
+          0.865234,
+          0.918018
+        ]
+      },
+      "das_exact_iia": {
+        "n": 512,
+        "k": 457,
+        "rate": 0.892578,
+        "ci95": [
+          0.862774,
+          0.916535
+        ]
+      },
+      "random_ortho_bit_iia_mean": 0.0,
+      "random_ortho_bit_iia_std": 0.0,
+      "random_ortho_exact_iia_mean": 0.0,
+      "token_site": "B_{0,16}"
+    },
+    {
+      "t_loop": 6,
+      "d_sub": 4,
+      "ortho_max_err": 2.1e-05,
+      "no_iv_bit_iia": 0.0,
+      "no_iv_exact_iia": 0.0,
+      "das_bit_iia": {
+        "n": 512,
+        "estimate": 0.990234,
+        "mean": 0.990234,
+        "std": 0.098434,
+        "median": 1.0,
+        "min": 0.0,
+        "ci95": [
+          0.982422,
+          0.998047
+        ]
+      },
+      "das_exact_iia": {
+        "n": 512,
+        "k": 507,
+        "rate": 0.990234,
+        "ci95": [
+          0.977346,
+          0.995822
+        ]
+      },
+      "random_ortho_bit_iia_mean": 0.0,
+      "random_ortho_bit_iia_std": 0.0,
+      "random_ortho_exact_iia_mean": 0.0,
+      "token_site": "B_{0,16}"
+    },
+    {
+      "t_loop": 6,
+      "d_sub": 8,
+      "ortho_max_err": 2.6e-05,
+      "no_iv_bit_iia": 0.0,
+      "no_iv_exact_iia": 0.0,
+      "das_bit_iia": {
+        "n": 512,
+        "estimate": 0.998047,
+        "mean": 0.998047,
+        "std": 0.044194,
+        "median": 1.0,
+        "min": 0.0,
+        "ci95": [
+          0.994141,
+          1.0
+        ]
+      },
+      "das_exact_iia": {
+        "n": 512,
+        "k": 511,
+        "rate": 0.998047,
+        "ci95": [
+          0.989021,
+          0.999655
+        ]
+      },
+      "random_ortho_bit_iia_mean": 0.0,
+      "random_ortho_bit_iia_std": 0.0,
+      "random_ortho_exact_iia_mean": 0.0,
+      "token_site": "B_{0,16}"
+    },
+    {
+      "t_loop": 6,
+      "d_sub": 16,
+      "ortho_max_err": 3.2e-05,
+      "no_iv_bit_iia": 0.0,
+      "no_iv_exact_iia": 0.0,
+      "das_bit_iia": {
+        "n": 512,
+        "estimate": 0.951172,
+        "mean": 0.951172,
+        "std": 0.215719,
+        "median": 1.0,
+        "min": 0.0,
+        "ci95": [
+          0.931641,
+          0.96875
+        ]
+      },
+      "das_exact_iia": {
+        "n": 512,
+        "k": 487,
+        "rate": 0.951172,
+        "ci95": [
+          0.928913,
+          0.966711
+        ]
+      },
+      "random_ortho_bit_iia_mean": 0.0,
+      "random_ortho_bit_iia_std": 0.0,
+      "random_ortho_exact_iia_mean": 0.0,
+      "token_site": "B_{0,16}"
+    },
+    {
+      "t_loop": 8,
+      "d_sub": 1,
+      "ortho_max_err": 6.4e-05,
+      "no_iv_bit_iia": 0.0,
+      "no_iv_exact_iia": 0.0,
+      "das_bit_iia": {
+        "n": 512,
+        "estimate": 1.0,
+        "mean": 1.0,
+        "std": 0.0,
+        "median": 1.0,
+        "min": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "das_exact_iia": {
+        "n": 512,
+        "k": 512,
+        "rate": 1.0,
+        "ci95": [
+          0.992553,
+          1.0
+        ]
+      },
+      "random_ortho_bit_iia_mean": 0.0,
+      "random_ortho_bit_iia_std": 0.0,
+      "random_ortho_exact_iia_mean": 0.0,
+      "token_site": "B_{0,16}"
+    },
+    {
+      "t_loop": 8,
+      "d_sub": 2,
+      "ortho_max_err": 3.9e-05,
+      "no_iv_bit_iia": 0.0,
+      "no_iv_exact_iia": 0.0,
+      "das_bit_iia": {
+        "n": 512,
+        "estimate": 0.998047,
+        "mean": 0.998047,
+        "std": 0.044194,
+        "median": 1.0,
+        "min": 0.0,
+        "ci95": [
+          0.994141,
+          1.0
+        ]
+      },
+      "das_exact_iia": {
+        "n": 512,
+        "k": 511,
+        "rate": 0.998047,
+        "ci95": [
+          0.989021,
+          0.999655
+        ]
+      },
+      "random_ortho_bit_iia_mean": 0.0,
+      "random_ortho_bit_iia_std": 0.0,
+      "random_ortho_exact_iia_mean": 0.0,
+      "token_site": "B_{0,16}"
+    },
+    {
+      "t_loop": 8,
+      "d_sub": 4,
+      "ortho_max_err": 5.8e-05,
+      "no_iv_bit_iia": 0.0,
+      "no_iv_exact_iia": 0.0,
+      "das_bit_iia": {
+        "n": 512,
+        "estimate": 1.0,
+        "mean": 1.0,
+        "std": 0.0,
+        "median": 1.0,
+        "min": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "das_exact_iia": {
+        "n": 512,
+        "k": 512,
+        "rate": 1.0,
+        "ci95": [
+          0.992553,
+          1.0
+        ]
+      },
+      "random_ortho_bit_iia_mean": 0.0,
+      "random_ortho_bit_iia_std": 0.0,
+      "random_ortho_exact_iia_mean": 0.0,
+      "token_site": "B_{0,16}"
+    },
+    {
+      "t_loop": 8,
+      "d_sub": 8,
+      "ortho_max_err": 2.3e-05,
+      "no_iv_bit_iia": 0.0,
+      "no_iv_exact_iia": 0.0,
+      "das_bit_iia": {
+        "n": 512,
+        "estimate": 1.0,
+        "mean": 1.0,
+        "std": 0.0,
+        "median": 1.0,
+        "min": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "das_exact_iia": {
+        "n": 512,
+        "k": 512,
+        "rate": 1.0,
+        "ci95": [
+          0.992553,
+          1.0
+        ]
+      },
+      "random_ortho_bit_iia_mean": 0.0,
+      "random_ortho_bit_iia_std": 0.0,
+      "random_ortho_exact_iia_mean": 0.0,
+      "token_site": "B_{0,16}"
+    },
+    {
+      "t_loop": 8,
+      "d_sub": 16,
+      "ortho_max_err": 2.3e-05,
+      "no_iv_bit_iia": 0.0,
+      "no_iv_exact_iia": 0.0,
+      "das_bit_iia": {
+        "n": 512,
+        "estimate": 1.0,
+        "mean": 1.0,
+        "std": 0.0,
+        "median": 1.0,
+        "min": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "das_exact_iia": {
+        "n": 512,
+        "k": 512,
+        "rate": 1.0,
+        "ci95": [
+          0.992553,
+          1.0
+        ]
+      },
+      "random_ortho_bit_iia_mean": 0.0,
+      "random_ortho_bit_iia_std": 0.0,
+      "random_ortho_exact_iia_mean": 0.0,
+      "token_site": "B_{0,16}"
+    }
+  ],
+  "carry_c16_site_b0_15_control": [
+    {
+      "t_loop": 4,
+      "d_sub": 4,
+      "ortho_max_err": 2.3e-05,
+      "no_iv_bit_iia": 0.0,
+      "no_iv_exact_iia": 0.0,
+      "das_bit_iia": {
+        "n": 512,
+        "estimate": 0.0,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "das_exact_iia": {
+        "n": 512,
+        "k": 0,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.007447
+        ]
+      },
+      "random_ortho_bit_iia_mean": 0.0,
+      "random_ortho_bit_iia_std": 0.0,
+      "random_ortho_exact_iia_mean": 0.0,
+      "token_site": "B_{0,15}"
+    },
+    {
+      "t_loop": 6,
+      "d_sub": 4,
+      "ortho_max_err": 5.1e-05,
+      "no_iv_bit_iia": 0.0,
+      "no_iv_exact_iia": 0.0,
+      "das_bit_iia": {
+        "n": 512,
+        "estimate": 0.003906,
+        "mean": 0.003906,
+        "std": 0.062439,
+        "median": 0.0,
+        "min": 0.0,
+        "ci95": [
+          0.0,
+          0.009766
+        ]
+      },
+      "das_exact_iia": {
+        "n": 512,
+        "k": 2,
+        "rate": 0.003906,
+        "ci95": [
+          0.001072,
+          0.014129
+        ]
+      },
+      "random_ortho_bit_iia_mean": 0.0,
+      "random_ortho_bit_iia_std": 0.0,
+      "random_ortho_exact_iia_mean": 0.0,
+      "token_site": "B_{0,15}"
+    },
+    {
+      "t_loop": 8,
+      "d_sub": 4,
+      "ortho_max_err": 3.3e-05,
+      "no_iv_bit_iia": 0.0,
+      "no_iv_exact_iia": 0.0,
+      "das_bit_iia": {
+        "n": 512,
+        "estimate": 0.097656,
+        "mean": 0.097656,
+        "std": 0.29714,
+        "median": 0.0,
+        "min": 0.0,
+        "ci95": [
+          0.072266,
+          0.123047
+        ]
+      },
+      "das_exact_iia": {
+        "n": 512,
+        "k": 50,
+        "rate": 0.097656,
+        "ci95": [
+          0.074861,
+          0.126444
+        ]
+      },
+      "random_ortho_bit_iia_mean": 0.0,
+      "random_ortho_bit_iia_std": 0.0,
+      "random_ortho_exact_iia_mean": 0.0,
+      "token_site": "B_{0,15}"
+    }
+  ],
+  "dual_raw_collision_lane2": [
+    {
+      "t_loop": 4,
+      "d_sub": 4,
+      "U0_lane0_val": {
+        "t_loop": 4,
+        "d_sub": 4,
+        "ortho_max_err": 2.5e-05,
+        "no_iv_bit_iia": 0.50293,
+        "no_iv_exact_iia": 0.0,
+        "das_bit_iia": {
+          "n": 512,
+          "estimate": 0.503418,
+          "mean": 0.503418,
+          "std": 0.093473,
+          "median": 0.5,
+          "min": 0.25,
+          "ci95": [
+            0.4953,
+            0.511359
+          ]
+        },
+        "das_exact_iia": {
+          "n": 512,
+          "k": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.007447
+          ]
+        },
+        "random_ortho_bit_iia_mean": 0.502991,
+        "random_ortho_bit_iia_std": 0.0,
+        "random_ortho_exact_iia_mean": 0.0
+      },
+      "U1_lane1_val": {
+        "t_loop": 4,
+        "d_sub": 4,
+        "ortho_max_err": 2.1e-05,
+        "no_iv_bit_iia": 0.495117,
+        "no_iv_exact_iia": 0.0,
+        "das_bit_iia": {
+          "n": 512,
+          "estimate": 0.494751,
+          "mean": 0.494751,
+          "std": 0.082408,
+          "median": 0.5,
+          "min": 0.25,
+          "ci95": [
+            0.487788,
+            0.50177
+          ]
+        },
+        "das_exact_iia": {
+          "n": 512,
+          "k": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.007447
+          ]
+        },
+        "random_ortho_bit_iia_mean": 0.494934,
+        "random_ortho_bit_iia_std": 6.1e-05,
+        "random_ortho_exact_iia_mean": 0.0
+      },
+      "grassmann_overlap": {
+        "d_sub": 4,
+        "cos_principal_angles": [
+          0.937003,
+          0.750293,
+          0.62699,
+          0.022549
+        ],
+        "mean_cos_theta": 0.584209,
+        "max_cos_theta": 0.937003,
+        "min_cos_theta": 0.022549,
+        "proj_frob_overlap": 0.458635,
+        "chordal_dist": 1.47155,
+        "random_ctrl_mean_cos_theta": 0.104921,
+        "random_ctrl_mean_cos_ci95": [
+          0.069455,
+          0.145142
+        ],
+        "random_ctrl_max_cos_theta": 0.195867,
+        "random_ctrl_max_cos_ci95": [
+          0.122634,
+          0.287339
+        ],
+        "random_ctrl_proj_frob_overlap": 0.01593
+      }
+    },
+    {
+      "t_loop": 4,
+      "d_sub": 8,
+      "U0_lane0_val": {
+        "t_loop": 4,
+        "d_sub": 8,
+        "ortho_max_err": 2.1e-05,
+        "no_iv_bit_iia": 0.50293,
+        "no_iv_exact_iia": 0.0,
+        "das_bit_iia": {
+          "n": 512,
+          "estimate": 0.503479,
+          "mean": 0.503479,
+          "std": 0.093317,
+          "median": 0.5,
+          "min": 0.25,
+          "ci95": [
+            0.49548,
+            0.511658
+          ]
+        },
+        "das_exact_iia": {
+          "n": 512,
+          "k": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.007447
+          ]
+        },
+        "random_ortho_bit_iia_mean": 0.503194,
+        "random_ortho_bit_iia_std": 0.000196,
+        "random_ortho_exact_iia_mean": 0.0
+      },
+      "U1_lane1_val": {
+        "t_loop": 4,
+        "d_sub": 8,
+        "ortho_max_err": 1.8e-05,
+        "no_iv_bit_iia": 0.495117,
+        "no_iv_exact_iia": 0.0,
+        "das_bit_iia": {
+          "n": 512,
+          "estimate": 0.494507,
+          "mean": 0.494507,
+          "std": 0.082832,
+          "median": 0.5,
+          "min": 0.25,
+          "ci95": [
+            0.487486,
+            0.501469
+          ]
+        },
+        "das_exact_iia": {
+          "n": 512,
+          "k": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.007447
+          ]
+        },
+        "random_ortho_bit_iia_mean": 0.494853,
+        "random_ortho_bit_iia_std": 0.000127,
+        "random_ortho_exact_iia_mean": 0.0
+      },
+      "grassmann_overlap": {
+        "d_sub": 8,
+        "cos_principal_angles": [
+          0.971819,
+          0.966002,
+          0.944948,
+          0.87502,
+          0.759606,
+          0.716677,
+          0.55721,
+          0.139893
+        ],
+        "mean_cos_theta": 0.741397,
+        "max_cos_theta": 0.971819,
+        "min_cos_theta": 0.139893,
+        "proj_frob_overlap": 0.619607,
+        "chordal_dist": 1.74446,
+        "random_ctrl_mean_cos_theta": 0.148294,
+        "random_ctrl_mean_cos_ci95": [
+          0.123941,
+          0.178928
+        ],
+        "random_ctrl_max_cos_theta": 0.302053,
+        "random_ctrl_max_cos_ci95": [
+          0.253044,
+          0.37054
+        ],
+        "random_ctrl_proj_frob_overlap": 0.031088
+      }
+    },
+    {
+      "t_loop": 4,
+      "d_sub": 16,
+      "U0_lane0_val": {
+        "t_loop": 4,
+        "d_sub": 16,
+        "ortho_max_err": 1.9e-05,
+        "no_iv_bit_iia": 0.50293,
+        "no_iv_exact_iia": 0.0,
+        "das_bit_iia": {
+          "n": 512,
+          "estimate": 0.503235,
+          "mean": 0.503235,
+          "std": 0.093449,
+          "median": 0.5,
+          "min": 0.25,
+          "ci95": [
+            0.494994,
+            0.51123
+          ]
+        },
+        "das_exact_iia": {
+          "n": 512,
+          "k": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.007447
+          ]
+        },
+        "random_ortho_bit_iia_mean": 0.503092,
+        "random_ortho_bit_iia_std": 3.5e-05,
+        "random_ortho_exact_iia_mean": 0.0
+      },
+      "U1_lane1_val": {
+        "t_loop": 4,
+        "d_sub": 16,
+        "ortho_max_err": 1.2e-05,
+        "no_iv_bit_iia": 0.495117,
+        "no_iv_exact_iia": 0.0,
+        "das_bit_iia": {
+          "n": 512,
+          "estimate": 0.494812,
+          "mean": 0.494812,
+          "std": 0.082447,
+          "median": 0.5,
+          "min": 0.25,
+          "ci95": [
+            0.488217,
+            0.502197
+          ]
+        },
+        "das_exact_iia": {
+          "n": 512,
+          "k": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.007447
+          ]
+        },
+        "random_ortho_bit_iia_mean": 0.494954,
+        "random_ortho_bit_iia_std": 0.000196,
+        "random_ortho_exact_iia_mean": 0.0
+      },
+      "grassmann_overlap": {
+        "d_sub": 16,
+        "cos_principal_angles": [
+          0.969383,
+          0.95384,
+          0.937946,
+          0.896561,
+          0.866237,
+          0.861993,
+          0.838271,
+          0.813024,
+          0.754102,
+          0.66346,
+          0.638439,
+          0.519331,
+          0.480022,
+          0.425749,
+          0.300745,
+          0.05228
+        ],
+        "mean_cos_theta": 0.685711,
+        "max_cos_theta": 0.969383,
+        "min_cos_theta": 0.05228,
+        "proj_frob_overlap": 0.536325,
+        "chordal_dist": 2.723746,
+        "random_ctrl_mean_cos_theta": 0.21143,
+        "random_ctrl_mean_cos_ci95": [
+          0.194276,
+          0.229385
+        ],
+        "random_ctrl_max_cos_theta": 0.453653,
+        "random_ctrl_max_cos_ci95": [
+          0.40557,
+          0.507025
+        ],
+        "random_ctrl_proj_frob_overlap": 0.062559
+      }
+    },
+    {
+      "t_loop": 6,
+      "d_sub": 4,
+      "U0_lane0_val": {
+        "t_loop": 6,
+        "d_sub": 4,
+        "ortho_max_err": 2.7e-05,
+        "no_iv_bit_iia": 0.50293,
+        "no_iv_exact_iia": 0.0,
+        "das_bit_iia": {
+          "n": 512,
+          "estimate": 0.503357,
+          "mean": 0.503357,
+          "std": 0.09326,
+          "median": 0.5,
+          "min": 0.25,
+          "ci95": [
+            0.494933,
+            0.511414
+          ]
+        },
+        "das_exact_iia": {
+          "n": 512,
+          "k": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.007447
+          ]
+        },
+        "random_ortho_bit_iia_mean": 0.503031,
+        "random_ortho_bit_iia_std": 3.5e-05,
+        "random_ortho_exact_iia_mean": 0.0
+      },
+      "U1_lane1_val": {
+        "t_loop": 6,
+        "d_sub": 4,
+        "ortho_max_err": 4e-05,
+        "no_iv_bit_iia": 0.495117,
+        "no_iv_exact_iia": 0.0,
+        "das_bit_iia": {
+          "n": 512,
+          "estimate": 0.526245,
+          "mean": 0.526245,
+          "std": 0.085071,
+          "median": 0.53125,
+          "min": 0.25,
+          "ci95": [
+            0.518555,
+            0.533386
+          ]
+        },
+        "das_exact_iia": {
+          "n": 512,
+          "k": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.007447
+          ]
+        },
+        "random_ortho_bit_iia_mean": 0.495056,
+        "random_ortho_bit_iia_std": 6.1e-05,
+        "random_ortho_exact_iia_mean": 0.0
+      },
+      "grassmann_overlap": {
+        "d_sub": 4,
+        "cos_principal_angles": [
+          0.887599,
+          0.789566,
+          0.585527,
+          0.152269
+        ],
+        "mean_cos_theta": 0.60374,
+        "max_cos_theta": 0.887599,
+        "min_cos_theta": 0.152269,
+        "proj_frob_overlap": 0.444318,
+        "chordal_dist": 1.490881,
+        "random_ctrl_mean_cos_theta": 0.101031,
+        "random_ctrl_mean_cos_ci95": [
+          0.067357,
+          0.139563
+        ],
+        "random_ctrl_max_cos_theta": 0.191749,
+        "random_ctrl_max_cos_ci95": [
+          0.118799,
+          0.268766
+        ],
+        "random_ctrl_proj_frob_overlap": 0.015012
+      }
+    },
+    {
+      "t_loop": 6,
+      "d_sub": 8,
+      "U0_lane0_val": {
+        "t_loop": 6,
+        "d_sub": 8,
+        "ortho_max_err": 2.4e-05,
+        "no_iv_bit_iia": 0.50293,
+        "no_iv_exact_iia": 0.0,
+        "das_bit_iia": {
+          "n": 512,
+          "estimate": 0.502502,
+          "mean": 0.502502,
+          "std": 0.092361,
+          "median": 0.5,
+          "min": 0.25,
+          "ci95": [
+            0.494322,
+            0.50977
+          ]
+        },
+        "das_exact_iia": {
+          "n": 512,
+          "k": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.007447
+          ]
+        },
+        "random_ortho_bit_iia_mean": 0.503092,
+        "random_ortho_bit_iia_std": 0.000141,
+        "random_ortho_exact_iia_mean": 0.0
+      },
+      "U1_lane1_val": {
+        "t_loop": 6,
+        "d_sub": 8,
+        "ortho_max_err": 9e-05,
+        "no_iv_bit_iia": 0.495117,
+        "no_iv_exact_iia": 0.0,
+        "das_bit_iia": {
+          "n": 512,
+          "estimate": 0.511475,
+          "mean": 0.511475,
+          "std": 0.082841,
+          "median": 0.5,
+          "min": 0.25,
+          "ci95": [
+            0.504822,
+            0.518555
+          ]
+        },
+        "das_exact_iia": {
+          "n": 512,
+          "k": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.007447
+          ]
+        },
+        "random_ortho_bit_iia_mean": 0.494975,
+        "random_ortho_bit_iia_std": 9.3e-05,
+        "random_ortho_exact_iia_mean": 0.0
+      },
+      "grassmann_overlap": {
+        "d_sub": 8,
+        "cos_principal_angles": [
+          0.914396,
+          0.876314,
+          0.81567,
+          0.75515,
+          0.580271,
+          0.396514,
+          0.180946,
+          0.076024
+        ],
+        "mean_cos_theta": 0.574411,
+        "max_cos_theta": 0.914396,
+        "min_cos_theta": 0.076024,
+        "proj_frob_overlap": 0.421509,
+        "chordal_dist": 2.151261,
+        "random_ctrl_mean_cos_theta": 0.148531,
+        "random_ctrl_mean_cos_ci95": [
+          0.119998,
+          0.177548
+        ],
+        "random_ctrl_max_cos_theta": 0.304953,
+        "random_ctrl_max_cos_ci95": [
+          0.235039,
+          0.368911
+        ],
+        "random_ctrl_proj_frob_overlap": 0.031262
+      }
+    },
+    {
+      "t_loop": 6,
+      "d_sub": 16,
+      "U0_lane0_val": {
+        "t_loop": 6,
+        "d_sub": 16,
+        "ortho_max_err": 1.8e-05,
+        "no_iv_bit_iia": 0.50293,
+        "no_iv_exact_iia": 0.0,
+        "das_bit_iia": {
+          "n": 512,
+          "estimate": 0.50415,
+          "mean": 0.50415,
+          "std": 0.092601,
+          "median": 0.5,
+          "min": 0.21875,
+          "ci95": [
+            0.49597,
+            0.511719
+          ]
+        },
+        "das_exact_iia": {
+          "n": 512,
+          "k": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.007447
+          ]
+        },
+        "random_ortho_bit_iia_mean": 0.503092,
+        "random_ortho_bit_iia_std": 9.3e-05,
+        "random_ortho_exact_iia_mean": 0.0
+      },
+      "U1_lane1_val": {
+        "t_loop": 6,
+        "d_sub": 16,
+        "ortho_max_err": 6.4e-05,
+        "no_iv_bit_iia": 0.495117,
+        "no_iv_exact_iia": 0.0,
+        "das_bit_iia": {
+          "n": 512,
+          "estimate": 0.526367,
+          "mean": 0.526367,
+          "std": 0.084785,
+          "median": 0.53125,
+          "min": 0.25,
+          "ci95": [
+            0.519223,
+            0.533388
+          ]
+        },
+        "das_exact_iia": {
+          "n": 512,
+          "k": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.007447
+          ]
+        },
+        "random_ortho_bit_iia_mean": 0.494975,
+        "random_ortho_bit_iia_std": 0.000254,
+        "random_ortho_exact_iia_mean": 0.0
+      },
+      "grassmann_overlap": {
+        "d_sub": 16,
+        "cos_principal_angles": [
+          0.92958,
+          0.876637,
+          0.861508,
+          0.809868,
+          0.757692,
+          0.730139,
+          0.660725,
+          0.626366,
+          0.602808,
+          0.553044,
+          0.512289,
+          0.393022,
+          0.366109,
+          0.281278,
+          0.215564,
+          0.014212
+        ],
+        "mean_cos_theta": 0.574428,
+        "max_cos_theta": 0.92958,
+        "min_cos_theta": 0.014212,
+        "proj_frob_overlap": 0.394547,
+        "chordal_dist": 3.112434,
+        "random_ctrl_mean_cos_theta": 0.212189,
+        "random_ctrl_mean_cos_ci95": [
+          0.193583,
+          0.230664
+        ],
+        "random_ctrl_max_cos_theta": 0.452308,
+        "random_ctrl_max_cos_ci95": [
+          0.403092,
+          0.513918
+        ],
+        "random_ctrl_proj_frob_overlap": 0.062753
+      }
+    },
+    {
+      "t_loop": 8,
+      "d_sub": 4,
+      "U0_lane0_val": {
+        "t_loop": 8,
+        "d_sub": 4,
+        "ortho_max_err": 2.6e-05,
+        "no_iv_bit_iia": 0.50293,
+        "no_iv_exact_iia": 0.0,
+        "das_bit_iia": {
+          "n": 512,
+          "estimate": 0.509399,
+          "mean": 0.509399,
+          "std": 0.095273,
+          "median": 0.5,
+          "min": 0.25,
+          "ci95": [
+            0.50164,
+            0.517949
+          ]
+        },
+        "das_exact_iia": {
+          "n": 512,
+          "k": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.007447
+          ]
+        },
+        "random_ortho_bit_iia_mean": 0.503011,
+        "random_ortho_bit_iia_std": 9.3e-05,
+        "random_ortho_exact_iia_mean": 0.0
+      },
+      "U1_lane1_val": {
+        "t_loop": 8,
+        "d_sub": 4,
+        "ortho_max_err": 3.1e-05,
+        "no_iv_bit_iia": 0.495117,
+        "no_iv_exact_iia": 0.0,
+        "das_bit_iia": {
+          "n": 512,
+          "estimate": 0.983459,
+          "mean": 0.983459,
+          "std": 0.055874,
+          "median": 1.0,
+          "min": 0.59375,
+          "ci95": [
+            0.978636,
+            0.988098
+          ]
+        },
+        "das_exact_iia": {
+          "n": 512,
+          "k": 424,
+          "rate": 0.828125,
+          "ci95": [
+            0.793033,
+            0.85833
+          ]
+        },
+        "random_ortho_bit_iia_mean": 0.4953,
+        "random_ortho_bit_iia_std": 0.000244,
+        "random_ortho_exact_iia_mean": 0.0
+      },
+      "grassmann_overlap": {
+        "d_sub": 4,
+        "cos_principal_angles": [
+          0.748187,
+          0.470058,
+          0.097974,
+          0.036703
+        ],
+        "mean_cos_theta": 0.338231,
+        "max_cos_theta": 0.748187,
+        "min_cos_theta": 0.036703,
+        "proj_frob_overlap": 0.197921,
+        "chordal_dist": 1.791177,
+        "random_ctrl_mean_cos_theta": 0.103857,
+        "random_ctrl_mean_cos_ci95": [
+          0.06491,
+          0.141669
+        ],
+        "random_ctrl_max_cos_theta": 0.193224,
+        "random_ctrl_max_cos_ci95": [
+          0.123787,
+          0.264169
+        ],
+        "random_ctrl_proj_frob_overlap": 0.015678
+      }
+    },
+    {
+      "t_loop": 8,
+      "d_sub": 8,
+      "U0_lane0_val": {
+        "t_loop": 8,
+        "d_sub": 8,
+        "ortho_max_err": 2.2e-05,
+        "no_iv_bit_iia": 0.50293,
+        "no_iv_exact_iia": 0.0,
+        "das_bit_iia": {
+          "n": 512,
+          "estimate": 0.507202,
+          "mean": 0.507202,
+          "std": 0.094721,
+          "median": 0.5,
+          "min": 0.21875,
+          "ci95": [
+            0.499019,
+            0.515262
+          ]
+        },
+        "das_exact_iia": {
+          "n": 512,
+          "k": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.007447
+          ]
+        },
+        "random_ortho_bit_iia_mean": 0.503011,
+        "random_ortho_bit_iia_std": 3.5e-05,
+        "random_ortho_exact_iia_mean": 0.0
+      },
+      "U1_lane1_val": {
+        "t_loop": 8,
+        "d_sub": 8,
+        "ortho_max_err": 2.7e-05,
+        "no_iv_bit_iia": 0.495117,
+        "no_iv_exact_iia": 0.0,
+        "das_bit_iia": {
+          "n": 512,
+          "estimate": 0.986389,
+          "mean": 0.986389,
+          "std": 0.049069,
+          "median": 1.0,
+          "min": 0.46875,
+          "ci95": [
+            0.98187,
+            0.990173
+          ]
+        },
+        "das_exact_iia": {
+          "n": 512,
+          "k": 432,
+          "rate": 0.84375,
+          "ci95": [
+            0.809752,
+            0.872628
+          ]
+        },
+        "random_ortho_bit_iia_mean": 0.494812,
+        "random_ortho_bit_iia_std": 0.000305,
+        "random_ortho_exact_iia_mean": 0.0
+      },
+      "grassmann_overlap": {
+        "d_sub": 8,
+        "cos_principal_angles": [
+          0.578312,
+          0.477577,
+          0.335601,
+          0.314635,
+          0.198902,
+          0.109871,
+          0.077449,
+          0.0213
+        ],
+        "mean_cos_theta": 0.264206,
+        "max_cos_theta": 0.578312,
+        "min_cos_theta": 0.0213,
+        "proj_frob_overlap": 0.104029,
+        "chordal_dist": 2.677268,
+        "random_ctrl_mean_cos_theta": 0.150566,
+        "random_ctrl_mean_cos_ci95": [
+          0.120615,
+          0.179885
+        ],
+        "random_ctrl_max_cos_theta": 0.308355,
+        "random_ctrl_max_cos_ci95": [
+          0.253694,
+          0.374736
+        ],
+        "random_ctrl_proj_frob_overlap": 0.032273
+      }
+    },
+    {
+      "t_loop": 8,
+      "d_sub": 16,
+      "U0_lane0_val": {
+        "t_loop": 8,
+        "d_sub": 16,
+        "ortho_max_err": 3.1e-05,
+        "no_iv_bit_iia": 0.50293,
+        "no_iv_exact_iia": 0.0,
+        "das_bit_iia": {
+          "n": 512,
+          "estimate": 0.507935,
+          "mean": 0.507935,
+          "std": 0.095807,
+          "median": 0.5,
+          "min": 0.25,
+          "ci95": [
+            0.500121,
+            0.515506
+          ]
+        },
+        "das_exact_iia": {
+          "n": 512,
+          "k": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.007447
+          ]
+        },
+        "random_ortho_bit_iia_mean": 0.503133,
+        "random_ortho_bit_iia_std": 0.000214,
+        "random_ortho_exact_iia_mean": 0.0
+      },
+      "U1_lane1_val": {
+        "t_loop": 8,
+        "d_sub": 16,
+        "ortho_max_err": 2.6e-05,
+        "no_iv_bit_iia": 0.495117,
+        "no_iv_exact_iia": 0.0,
+        "das_bit_iia": {
+          "n": 512,
+          "estimate": 0.989258,
+          "mean": 0.989258,
+          "std": 0.043177,
+          "median": 1.0,
+          "min": 0.59375,
+          "ci95": [
+            0.985286,
+            0.992859
+          ]
+        },
+        "das_exact_iia": {
+          "n": 512,
+          "k": 453,
+          "rate": 0.884766,
+          "ci95": [
+            0.854197,
+            0.909604
+          ]
+        },
+        "random_ortho_bit_iia_mean": 0.495117,
+        "random_ortho_bit_iia_std": 0.000601,
+        "random_ortho_exact_iia_mean": 0.0
+      },
+      "grassmann_overlap": {
+        "d_sub": 16,
+        "cos_principal_angles": [
+          0.824467,
+          0.670143,
+          0.544948,
+          0.52217,
+          0.469231,
+          0.384779,
+          0.285794,
+          0.266698,
+          0.259631,
+          0.198982,
+          0.160133,
+          0.128286,
+          0.101889,
+          0.087067,
+          0.046565,
+          0.018786
+        ],
+        "mean_cos_theta": 0.310598,
+        "max_cos_theta": 0.824467,
+        "min_cos_theta": 0.018786,
+        "proj_frob_overlap": 0.149318,
+        "chordal_dist": 3.689297,
+        "random_ctrl_mean_cos_theta": 0.211206,
+        "random_ctrl_mean_cos_ci95": [
+          0.194569,
+          0.230328
+        ],
+        "random_ctrl_max_cos_theta": 0.451389,
+        "random_ctrl_max_cos_ci95": [
+          0.403995,
+          0.51446
+        ],
+        "random_ctrl_proj_frob_overlap": 0.062289
+      }
+    }
+  ],
+  "elapsed_sec": 1431.120871
+}

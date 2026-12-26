@@ -1,0 +1,43 @@
+# Rust build outputs (root workspace + nested Tauri / NAVI OS crates)
+**/target/
+
+# Python virtualenvs, bytecode, native extensions, and test caches
+.venv/
+**/__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+.pytest_cache/
+
+# Frontend dependencies and Vite build outputs
+**/node_modules/
+apps/observatory/dist/
+*.tsbuildinfo
+
+# Trained model checkpoints and exported binary weight packs
+runs/
+*.pt
+*.pth
+*.safetensors
+*.npz
+*.bin
+*.lainv
+
+# Reproducible bare-metal / NAVI OS build artifacts, checkpoints, and captures
+examples/build/
+examples/net/build/
+examples/oi/build/
+navios/build/
+*.img
+*.lvcp
+*.pcap
+
+# Deferred articles and local archive bundles (kept locally on disk)
+articles/
+lain_v_experiments_bundle.zip
+*.zip
+
+# OS / editor scratch files
+.DS_Store
+*.tmp
+*.bak
